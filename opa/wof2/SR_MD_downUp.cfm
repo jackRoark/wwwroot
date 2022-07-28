@@ -139,7 +139,7 @@ Description:    download stock reserve (SR) and master cross reference (MD) from
                     <LI>go to <A HREF="https://acenet.aceservices.com/" target="_blank">Acenet</A>, "Manage Product", "Order Management", click "<B>Stock 
                     Reserve Listing</B></LI>
 
-                    <LI>click export excel icon <IMG src="excel-export.svg"></LI>
+                    <LI>click export excel icon <IMG src="excel-export.svg" width="26" height="35" style="vertical-align: text-top;"></LI>
                         <OL type="a">
                             <LI>select "<B>Text</B>" then hit <B>OK</B> button</LI>
                             <LI>bottom left: hit up arrow, click "<B>Show in folder</B>"</LI>
@@ -234,8 +234,8 @@ Description:    download stock reserve (SR) and master cross reference (MD) from
                                     LogonID           AS ahole
                                     
                                 FROM tb_SR_current
-                                WHERE ExpectedDeliveryDate = FORMAT(                CURRENT_TIMESTAMP ,'MM/dd/yyyy') --today
-                                OR    ExpectedDeliveryDate = FORMAT(DATEADD(hh, 24, CURRENT_TIMESTAMP),'MM/dd/yyyy') --tomorrow
+                                WHERE ExpectedDeliveryDate = FORMAT(                CURRENT_TIMESTAMP ,'MMM dd yyyy') --today
+                                OR    ExpectedDeliveryDate = FORMAT(DATEADD(hh, 24, CURRENT_TIMESTAMP),'MMM dd yyyy') --tomorrow
                                 -- WHERE [Expected Delivery Date] = '12/28/2018'
                                 -- OR    [Expected Delivery Date] = FORMAT(DATEADD(hh, 24, CURRENT_TIMESTAMP),'MM/dd/yyyy') --tomorrow
                                 -- ORDER BY dtSubmitted ASC

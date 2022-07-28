@@ -1,1 +1,5 @@
 CFIDE/
+WEB-INF/
+WEB-INF/**
+WEB-INF/cfclasses/
+WEB-INF/cfclasses/cfnotPublic2einc641010955.class
