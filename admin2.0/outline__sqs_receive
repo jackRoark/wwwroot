@@ -1,0 +1,8 @@
+get message
+    decode
+    parse
+
+if message has
+
+
+after file has been save, DeleteMessageBatch

@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<AmazonEnvelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="amzn-envelope.xsd">
+    <Header>
+        <DocumentVersion>1.01</DocumentVersion>
+        <MerchantIdentifier>M_BUYHARDWAR_462403</MerchantIdentifier>
+    </Header>
+    <MessageType>Product</MessageType>
+    <Message>
+        <MessageID>1</MessageID>
+        <PurgeAndReplace>true</PurgeAndReplace>
+        <!-- base -->
+        <Product>
+            <SKU>4293189</SKU> 
+            <StandardProductID>
+                <Type>UPC</Type>
+                <Value>082901233435</Value>
+            </StandardProductID> 
+            <ProductTaxCode>A_GEN_NOTAX</ProductTaxCode>
+            <LaunchDate>"2002-05-01T15:21:49-8:00"</LaunchDate>
+            <DiscontinueDate>"2102-05-01T15:21:49-8:00"</DiscontinueDate> 
+            <ReleaseDate>"2002-05-01T15:21:49-8:00"</ReleaseDate>  
+            <Condition>New</Condition>  
+            <DescriptionData>
+                <Title>Decorative Bell Aerator</Title>
+                <Brand>Danco</Brand><!-- 
+                <Designer>	</Designer> -->
+                <Description>Sold as 6 each. 1-1/8 oz. All purpose, easy-to-use dye can be safely used to color almost all fabrics as well as wood, wicker, paper and plastic. Dyes 1 lb. dry weight or about 3 yards of medium weight fabric. Golden yellow. Boxed. Manufacturer number: 83421. Buy Hardware Supplies SKU #: 1312958. Country of origin: United States. Distributed by .</Description>
+                <BulletPoint>1-1/8 oz. </BulletPoint>
+                <BulletPoint>All purpose, easy-to-use dye can be safely used to color almost all fabrics as well as wood, wicker, paper and plastic </BulletPoint>
+                <BulletPoint>Dyes 1 lb. dry weight or about 3 yards of medium weight fabric </BulletPoint>
+                <BulletPoint>Golden yellow </BulletPoint>
+	<BulletPoint>the</BulletPoint>
+                <ItemDimensions>
+                    <Weight unitOfMeasure="LB">0.67</Weight>
+                </ItemDimensions>
+                <ShippingWeight unitOfMeasure="LB">0.1</ShippingWeight>
+                <MerchantCatalogNumber>83421</MerchantCatalogNumber><!-- 
+                <MSRP>21.99</MSRP>
+                <MaxOrderQuantity>	</MaxOrderQuantity>
+                <SerialNumberRequired>	</SerialNumberRequired>
+                <Prop65>	</Prop65>
+                <LegalDisclaimer>	</LegalDisclaimer> -->
+                <Manufacturer> </Manufacturer>
+                <MfrPartNumber>83421 </MfrPartNumber>
+                <SearchTerms>purpose,safely,color,almost,fabrics,wicker,paper</SearchTerms>
+                <SearchTerms>plastic,weight,about,yards,medium,weight,fabric</SearchTerms>
+                <SearchTerms>golden,yellow,boxed</SearchTerms>
+                <SearchTerms>a</SearchTerms>
+                <SearchTerms>a</SearchTerms><!--  --><!-- 
+                <PlatinumKeywords>	</PlatinumKeywords> 
+                <Memorabilia>	</Memorabilia>
+                <Autographed>	</Autographed>
+                <UsedFor>	</UsedFor>--><!--
+                <ItemType>faucet-parts-and-attachments</ItemType> --><!-- 
+                <OtherItemAttributes>	</OtherItemAttributes>
+                <TargetAudience>	</TargetAudience>
+                <SubjectContent>	</SubjectContent> -->
+                <IsGiftWrapAvailable>false</IsGiftWrapAvailable>
+                <IsGiftMessageAvailable>false</IsGiftMessageAvailable><!-- 
+                <IsDiscontinuedByManufacturer>	</IsDiscontinuedByManufacturer>
+                <DeliveryChannel>	</DeliveryChannel>
+                <MaxAggregateShipQuantity>	</MaxAggregateShipQuantity> -->
+
+            
+            
+            </DescriptionData>  <!--
+            <ProductData>Tools</ProductData>   -->
+        </Product>
+    </Message>
+</AmazonEnvelope>
+  

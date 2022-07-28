@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<AmazonEnvelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="amzn-envelope.xsd">
+    <Header>
+        <DocumentVersion>1.01</DocumentVersion>
+        <MerchantIdentifier>Q_M_STORE_123</MerchantIdentifier>
+    </Header>
+    <MessageType>Product</MessageType>
+    <Message>
+        <MessageID>1</MessageID>
+        <OperationType>Update</OperationType>
+        <Product>
+            <SKU>4293189</SKU> 
+            <StandardProductID>
+                <Type>UPC</Type>
+                <Value>082901233435</Value>
+            </StandardProductID> 
+            <ProductTaxCode>A_GEN_NOTAX</ProductTaxCode>
+            <LaunchDate>2002-05-01T15:21:49-08:00</LaunchDate>
+            <DiscontinueDate>2102-05-01T15:21:49-08:00</DiscontinueDate> 
+            <ReleaseDate>2002-05-01T15:21:49-08:00</ReleaseDate>
+            <DescriptionData>
+                <MfrPartNumber>MPNA0089438</MfrPartNumber>
+            </DescriptionData>
+        </Product>
+    </Message>
+</AmazonEnvelope>
+  

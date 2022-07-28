@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!DOCTYPE web-app
+    PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+    "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<web-app>
+
+    <display-name>Browser</display-name>
+    <description>File Browsing Application for the Document Share TESTING OPA FOLDER STOP DIRECTORY BROWSING</description>
+
+    <!-- Enable directory listings by overriding the server default web.xml -->
+    <!-- definition for the default servlet -->
+    <servlet>
+        <servlet-name>DefaultServletOverride</servlet-name>
+        <servlet-class>org.apache.catalina.servlets.DefaultServlet</servlet-class>
+        <init-param>
+            <param-name>listings</param-name>
+            <param-value>true</param-value><!-- NOT WORKING 7/17/18 3:29A Tuesday  -->
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <!-- Add a mapping for our new default servlet -->
+    <servlet-mapping>
+        <servlet-name>DefaultServletOverride</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+</web-app>

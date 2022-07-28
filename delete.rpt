@@ -1,0 +1,5 @@
+pk_payment_id in_customer_id ch_card_type_id vc_card_number                                     in_exp_month in_exp_year 
+------------- -------------- --------------- -------------------------------------------------- ------------ ----------- 
+
+(0 row(s) affected)
+

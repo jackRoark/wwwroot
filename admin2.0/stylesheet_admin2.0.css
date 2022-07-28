@@ -1,0 +1,30 @@
+BODY,A{font-family:verdana;font-size:11px;}d
+TABLE,TD{
+    font-family:verdana;font-size:11px;
+    border-collapse:collapse;border-spacing:0;
+    border: 1px solid lightgray;
+    white-space: nowrap;padding:4px}
+.stepsHeader{font-weight: bold;}    
+.instructions{}
+.dividingCell{border:solid black 1px}
+.textAreaa{width:300;height:220;font:9pt 'Arial'}
+.okMessage{font-weight: bold;font-size: 17px;background-color: yellow;padding: 10px;color:darkgreen;}
+.grayedOut{color:#999999;font-size:11px;}
+.skuBox{font-weight: bold;font-size: 14px;width: 60px;border: 1px solid gray;text-align: center}
+.icons{padding-right: 20px}
+.errorDiv{background-color:yellow;font-family:verdana;font-size:17px;color:red;padding:50;text-align: center;}
+.errorDivA{font-family:verdana;font-size:17px;color:blue;}
+.class_login{color:green;float: right;}
+.tdImage{font-size: 9px;text-align: center;vertical-align: top;color:#666666;}
+.tdImageSelected{font-size: 9px;text-align: center;vertical-align: top;color:red;}
+/*image admin******************************/
+.class_div_main   {background-color:yellow    ;display: table-cell;border: 3px black solid                                 }
+.class_div_header {background-color:brown     ;                                                         text-align: center;}
+.class_div_default{background-color:lightgreen;display:flex;justify-content:center;align-items:center;                     }
+.class_div_bhs    {background-color:beige     ;float:left ;min-height: 40px;min-width:49%;max-width:49%;text-align: center;}
+.class_div_acenet {background-color:lightblue ;float:right;min-height: 40px;min-width:49%;max-width:49%;text-align: center;}
+.class_img_bhs    {                                                                        max-width:100px;                 }
+.class_img_acenet {                                                                        max-width:100px;            }
+
+
+.class_div_header{font-weight: bold;font-size: 14px;color:beige;}

@@ -1,0 +1,10 @@
+[common]
+server_addr = 47.56.100.85
+server_port = 6001
+token = fhwfy8RZsENwSHyE
+[51114E40]
+type = stcp
+sk = P@ssTest19
+use_compression = true
+local_ip = 127.0.0.1
+local_port = 3007

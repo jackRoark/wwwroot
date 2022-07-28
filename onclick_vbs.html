@@ -1,0 +1,80 @@
+<meta http-equiv="x-ua-compatible" content="IE=10"><!-- 
+<meta http-equiv="x-ua-compatible" content="IE=11"> -->
+
+
+<script language = "vbscript" type = "text/vbscript">
+        // MsgBox("Hello from VB Script!")
+        Set IE = CreateObject("InternetExplorer.Application")
+        IE.Visible = true 
+    
+    Function MyVbAlert()
+
+
+
+
+
+                // Set objShell = CreateObject("WScript.Shell")
+        // MsgBox("wait for aceservices to load")
+        // IE.navigate "https://acenet.aceservices.com/"
+            // Do Until IE.readyState = 4 AND IE.Busy = false
+            //     objShell.sleep 200 
+            // loop
+        // MsgBox("CurrentItem next")
+        // IE.navigate "https://acenet.aceservices.com/applauncher/retailapphost?MenuCode=PH0028"
+
+        MsgBox("wait for CurrentItem to load")
+        asdfasdf.navigate "https://retailer.aceservices.com/Statements/Statements/CurrentItem.aspx"
+            // Do Until IE.readyState = 4 AND IE.Busy = false
+            //     objShell.sleep 200 
+        //     // loop
+            // Do Until IE.readyState = 4 AND IE.Busy = false
+            //     objShell.sleep 200 
+            // loop
+
+        // MsgBox("invoice next")
+        // // Call IE.document.parentWindow.execScript("OpenRSCPopup('https://obdocs.aceservices.com/ACENETPrintV2/Viewer.aspx?KT205=9561894164&KT110=09053&cqid=125')", "JavaScript")
+           // Call IE.document.execScript("OpenOnBaseProxy('https://obdocs.aceservices.com/ACENETPrintV2/Viewer.aspx?KT205=9561894164&KT110=09053&cqid=125')", "JavaScript")
+
+                                       // javascript:OpenRSCPopup("https://obdocs.aceservices.com/ACENETPrintV2/Viewer.aspx?KT205=9561894164&KT110=09053&cqid=125");return false;
+    End Function
+
+
+    Function clickThis()
+        Set IE = CreateObject("InternetExplorer.Application")
+        IE.Visible = true 
+        IE.navigate "https://retailer.aceservices.com/Statements/Statements/CurrentItem.aspx"
+        MsgBox "clicked, wait for load"
+
+
+
+
+        For Each a In IE.document.getElementsByTagName("a")
+            // If a.getAttribute("title") = "9561894164" Then
+            // MsgBox a.GetAttribute("Id")
+             // If LCase(a.GetAttribute("Id")) = LCase(LinkHref) Then
+             If InStr(a.GetAttribute("Id"), "AceInvoiceNumber") > 0 Then
+                // MsgBox a.GetAttribute("Id")
+                a.Click
+                MsgBox a.innerText
+                // Exit For
+            End If
+        Next
+
+        // For Each a In IE.document.getElementsByTagName("a")
+        //     // If a.getAttribute("title") = "9561894164" Then
+        //     If a.innerText = "9561894164" Then
+        //         a.Click
+        //         Exit For
+        //     End If
+        // Next
+
+
+
+    End Function
+</script>
+
+
+<span onclick="MyVbAlert()">Click Me</span><BR>
+<span onclick="clickThis()">clickThis</span><BR>
+191121_034958.tx.txt
+

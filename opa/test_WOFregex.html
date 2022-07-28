@@ -1,0 +1,21 @@
+<SCRIPT>
+    function fn_CF_checkregex(object_value, regex)
+    {
+        //return regex.test(object_value);
+        return(object_value);
+    }
+    
+    function validate_form_login_new(formObject){
+        //if this value passes this test, then
+        if(!fn_CF_checkregex(formObject.textBox_opaRetail.value, /^[a-zA-Z0-9._-]+@([a-zA-Z0-9.-]+\.)+[a-zA-Z0-9.-]{2,4}$/)){
+            alert(formObject.textBox_opaRetail.value);
+            return false;
+        }else{
+            alert(formObject.textBox_opaRetail.value)
+        }
+    }
+</SCRIPT>    
+
+ <FORM NAME="form_login_new" xACTION="<CFOUTPUT>#thisTemplate#</CFOUTPUT>" METHOD="post" ONSUBMIT="return validate_form_login_new(this)">
+    <INPUT type="text" name="textBox_opaRetail">
+</FORM>

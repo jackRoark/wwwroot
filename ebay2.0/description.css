@@ -1,0 +1,107 @@
+<STYLE>
+.ab3Table{
+    border-collapse: collapse;
+    width: 800px;
+    min-width: 575px;/*1060;*/
+    max-width: 1290px;
+    width: 100%;
+    border: 1px solid #6c71c4;
+}
+/*all cells*/
+.ab3TD{/*
+    border: 1px solid #6c71c4;*/
+    padding: 10;
+    background-color: #fdf6e3;
+    color: 268bd2;
+    font-family: verdana;
+    border: 1px solid #6c71c4;
+}
+/*individual cells--------------------------------------------*/
+#ab3TdHeader{
+    background-color: white ;/*#002b36*/
+    color: b58900;
+}
+#ab3TitleItem{
+    background-color: #fdf6e3;
+    font-size: 19px;
+    font-weight: bold;
+    color: green;
+
+}
+#ab3TdImage{ /***************main image CELL*******/
+    background-color: white;
+    width: 40%;
+    text-align: center;
+}
+#ab3IdDesc{
+    background-color: #fdf6e3;
+    color: #268bd2;
+    vertical-align: top;
+}
+#ab3TdImagesMore{ /*additional images CELL**********/
+    background-color: white;
+}
+/*individual divs/images--------------------------------------*/
+.ab3Title{
+    font-family: Impact;
+    font-size: 36px;
+    text-align: center;
+}
+.ab3Subtitle{
+    color: cb4b16;
+    font-size: 14px;
+    font-style: oblique;
+    text-align: center;
+    font-weight: bold;
+}
+#ab3Image{ /*******  *main image itself**************/
+  /*width:     100%;*/
+  /*width:     auto;*/
+    height:    auto;
+  /*min-width: 100;*/
+  /*max-width: 400;*/
+    max-width: 100%;
+}
+#ab3SoldAs{
+    color: #93a1a1;
+    font-size: 13px;
+    font-weight: bold;
+}
+#ab3Omtext{
+    color: #cb4b16;
+    font-size: 15px;
+    font-weight: bold;
+}
+#ab3IDbullets{
+    color: #268bd2;
+    font-size: 13px;
+    font-weight: bold;
+}
+#ab3IdAdditionalImg{
+    color: #2aa198;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+}
+#ab3IDimagesList{ 
+    text-align:center;
+    padding-left: 100px;
+    padding-right: 100px;
+}
+#ab3ImagesMore{ /*additional images each image itself*****/
+    max-width: 100%;/*keeps it's own max size the max, doesn't zoom like "width=100%"*/
+    height: auto;/*
+    restrict the width with the padding of the div above
+    max-width: 550px;*/
+    text-align: center;
+    background-color: white;
+}
+#ab3IDadditionalQty{
+    background-color: white;/*darker beige*/
+    font-size: 11px; 
+    color: #859900;/*green*/
+    padding:10;
+    border:1px solid #002b36;
+    width: 75%;
+}
+</STYLE>

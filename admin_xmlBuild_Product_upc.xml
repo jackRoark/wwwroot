@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<AmazonEnvelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="amzn-envelope.xsd">
+    <Header>
+        <DocumentVersion>1.01</DocumentVersion>
+        <MerchantIdentifier>Q_M_STORE_123</MerchantIdentifier>
+    </Header>
+    <MessageType>Product</MessageType>
+    <Message>
+        <MessageID>1</MessageID>
+        <OperationType>PartialUpdate</OperationType>
+        <Product>
+            <SKU>8098378</SKU> 
+            <StandardProductID>
+                <Type>UPC</Type>
+                <Value>098213107036</Value>
+            </StandardProductID> 
+            <ProductTaxCode>A_GEN_NOTAX</ProductTaxCode>
+        </Product>
+    </Message>
+</AmazonEnvelope>
+  

@@ -1,0 +1,21 @@
+test_jqueryBlur.html
+
+<SCRIPT src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></SCRIPT>
+<form>
+  <input id="id_qty" type="text" value="Field 1">
+  <input id="id_frt" type="text" value="Field 2">
+</form>
+<div id="other">
+  Trigger the handler
+</div>
+The event handler can be bound to the first input field:
+<SCRIPT>
+    $( "#target" ).blur(function() {
+               var thisQty   = $("#id_qty").val();
+               var thisFruit = $("#id_frt").val();
+               $("#stage").load('admin_WOF_ajax_insertUpdate.cfm', {"name":thisQty,"value":thisFruit} );
+        //alert( "Handler for .blur() called." );
+    });
+</SCRIPT>
+
+<DIV ID="stage" style="border:1px solid black">asdf</DIV>

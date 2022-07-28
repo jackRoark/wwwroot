@@ -1,0 +1,1 @@
+using mws_competitionPricing_receiveNotifications.cfm  instead

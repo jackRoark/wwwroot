@@ -1,0 +1,57 @@
+{
+    "availableQuantity": "integer",
+    "categoryId": "string",
+    "listingDescription": "string",
+    "listingPolicies": {
+        "paymentPolicyId": "string",
+        "returnPolicyId": "string",
+        "shippingCostOverrides": [
+            {
+                "surcharge": {
+                    "value": "string",
+                    "currency": "string"
+                },
+                "additionalShippingCost": {
+                    "value": "string",
+                    "currency": "string"
+                },
+                "priority": "integer",
+                "shippingCost": {
+                    "value": "string",
+                    "currency": "string"
+                },
+                "shippingServiceType": "ShippingServiceTypeEnum : [DOMESTIC,INTERNATIONAL]"
+            }
+        ],
+        "fulfillmentPolicyId": "string"
+    },
+    "merchantLocationKey": "string",
+    "pricingSummary": {
+        "minimumAdvertisedPrice": {
+            "value": "string",
+            "currency": "string"
+        },
+        "pricingVisibility": "MinimumAdvertisedPriceHandlingEnum : [NONE,PRE_CHECKOUT,DURING_CHECKOUT]",
+        "originallySoldForRetailPriceOn": "SoldOnEnum : [ON_EBAY,OFF_EBAY,ON_AND_OFF_EBAY]",
+        "originalRetailPrice": {
+            "value": "string",
+            "currency": "string"
+        },
+        "price": {
+            "value": "string",
+            "currency": "string"
+        }
+    },
+    "quantityLimitPerBuyer": "integer",
+    "tax": {
+        "applyTax": "boolean",
+        "thirdPartyTaxCategory": "string",
+        "vatPercentage": "number"
+    },
+    "storeCategoryNames": [
+        "string"
+    ],
+    "sku": "string",
+    "marketplaceId": "MarketplaceEnum : [EBAY_US,EBAY_MOTORS,EBAY_CA,EBAY_GB,EBAY_AU,EBAY_AT,EBAY_BE_FR,EBAY_FR,EBAY_DE,EBAY_IT,EBAY_BE_NL,EBAY_NL,EBAY_ES,EBAY_CH,EBAY_TW,EBAY_CZ,EBAY_DK,EBAY_FI,EBAY_GR,EBAY_HK,EBAY_HU,EBAY_IN,EBAY_ID,EBAY_IE,EBAY_IL,EBAY_MY,EBAY_NZ,EBAY_NO,EBAY_PH,EBAY_PL,EBAY_PT,EBAY_PR,EBAY_RU,EBAY_SG,EBAY_ZA,EBAY_SE,EBAY_TH,EBAY_VN,EBAY_CN,EBAY_PE,EBAY_CA_FR,EBAY_JP]",
+    "format": "FormatTypeEnum : [FIXED_PRICE]"
+}

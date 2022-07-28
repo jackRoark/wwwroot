@@ -1,0 +1,12 @@
+/*  styleSheet_admin.css    */
+TD,BODY{font-family:tahoma;font-size:11px}
+A,A:visited{color:navy}
+A:hover{color:red;text-decoration:none}
+A.linkCommentBHS,A.linkCommentBHS:visited{color:black;text-decoration:none}
+A.linkCommentBHS:hover{color:red;text-decoration:none}
+A.linkCommentOpa,A.linkCommentOpa:visited{color:aaaaaa;text-decoration:none}
+A.linkCommentOpa:hover{color:red;text-decoration:none}
+.tableHeaders{font-family:tahoma, verdana;font-size:11px;bold;text-align:center;font-weight:bold;padding:3px;}
+.updateHeaders{font-family:verdana;font-size:10px;bold;text-align:right;font-weight:bold}
+
+.header{font-size:17px;font-weight:bold}

@@ -1,0 +1,75 @@
+
+<LINK REL="STYLESHEET" TYPE="text/css" HREF="styleSheet_admin2.0.css">
+
+<SCRIPT src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></SCRIPT>
+<SCRIPT>
+     $(document).ready(function() {
+        $(".class_acenet").click(function(){
+            $(this).clone().prependTo(".class_div_bhs");
+            thisID = $(this).attr("id");
+            thisSKU = thisID.substring(12,7432);
+            alert("send " + thisSKU + " to get downloaded from acenet.");
+
+        });
+        $(".class_bhs").click(function(){
+            alert("id: " + this.id + " class: " + this.class);
+            $(".class_div_default").child().detach();
+            $(this).clone().prependTo(".class_div_default");
+           //alert($(this).class(););
+            // thisDefaultDiv =   
+          //  $(this).clone().appendTo("#id_div_default"); 
+           // $("#id_div_default").replaceWith(this);  
+
+
+        });
+     });
+</SCRIPT>
+
+<div id="id_div_main" class="class_div_main">
+    <div id="id_div_header" class="class_div_header">
+        2356545
+    </div>
+
+    <div id="id_div_default" class="class_div_default" valign="middle">
+        default: 
+        <img src="http://assets.zuhof.com/3529872a.jpg" width="100" align="">
+    </div>
+
+    <div id="id_div_bhs" class="class_div_bhs">bhs<BR>
+        <img src="http://assets.zuhof.com/3529872a.jpg" width="100" ID="id_bhsbhs_a_2356545" class="class_bhs">
+        <img src="http://assets.zuhof.com/3529872b.jpg" width="100" ID="id_bhsbhs_b_2356545" class="class_bhs">
+        <img src="http://assets.zuhof.com/3529872c.jpg" width="100" ID="id_bhsbhs_c_2356545" class="class_bhs">
+        <img src="http://assets.zuhof.com/3529872d.jpg" width="100" ID="id_bhsbhs_d_2356545" class="class_bhs">
+        <img src="http://assets.zuhof.com/3529872e.jpg" width="100" ID="id_bhsbhs_d_2356545" class="class_bhs">
+        <img src="http://assets.zuhof.com/3529872f.jpg" width="100" ID="id_bhsbhs_f_2356545" class="class_bhs">
+        <img src="http://assets.zuhof.com/3529872g.jpg" width="100" ID="id_bhsbhs_g_2356545" class="class_bhs">
+        <img src="http://assets.zuhof.com/3529872h.jpg" width="100" ID="id_bhsbhs_h_2356545" class="class_bhs">
+        <img src="http://assets.zuhof.com/3529872i.jpg" width="100" ID="id_bhsbhs_i_2356545" class="class_bhs">
+    <button id="btnSuccess" onclick="moveButton(this)" type="button" class="clas_2356545s_bhs">Success</button>
+    </div>
+    <div id="id_div_acenet" class="class_div_acenet">acenet<BR>
+        <img src="http://assets.zuhof.com/7435936a.jpg" width="100" ID="id_acenet_a_2356545" class="class_acenet">
+        <img src="http://assets.zuhof.com/7435936b.jpg" width="100" ID="id_acenet_b_2356545" class="class_acenet">
+        <img src="http://assets.zuhof.com/7435936c.jpg" width="100" ID="id_acenet_c_2356545" class="class_acenet">
+        <img src="http://assets.zuhof.com/7435936d.jpg" width="100" ID="id_acenet_d_2356545" class="class_acenet">
+        <img src="http://assets.zuhof.com/7435936e.jpg" width="100" ID="id_acenet_e_2356545" class="class_acenet">
+    <button id="btnSuccess" onclick="moveButton(this)" type="button" class="class_acenet">Success</button>
+    </div>
+</div><BR>
+
+
+
+
+
+<iframe src="https://docs.google.com/document/d/1nO8KTX-Sxn-muTEU4uvqWZHuNnABKAdFTrBHvjxH9Ow/edit#" 
+    ID="id_iframe_generateEndFeed" 
+    FRAMEBORDER="1" 
+    HEIGHT="1200" WIDTH="800" SCROLLING="yes" 
+    TITLE="title of iframe" 
+    VSPACE="5">
+</iframe>
+
+
+
+
+

@@ -1,0 +1,1 @@
+<CFDUMP VAR="#session#"></CFDUMP>

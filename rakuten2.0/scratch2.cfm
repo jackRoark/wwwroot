@@ -1,0 +1,2 @@
+
+UPDATE tb_rakutenTitle SET vc_title_fixedOver80 = Replace(vc_title_fixedOver80,SUBSTRING(vc_title_fixedOver80,PATINDEX('% [0-9],[0-9][0-9][0-9] pk%'  ,vc_title_fixedOver80),  9),'')      WHERE vc_title_fixedOver80 LIKE'% [0-9],[0-9][0-9][0-9] pk%'

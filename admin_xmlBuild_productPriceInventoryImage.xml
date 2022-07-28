@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<AmazonEnvelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="amzn-envelope.xsd">
+    <Header>
+        <DocumentVersion>1.01</DocumentVersion>
+        <MerchantIdentifier>M_BUYHARDWAR_462403</MerchantIdentifier>
+    </Header>
+    <MessageType>Product</MessageType>
+    <Message>
+        <MessageID>1</MessageID>
+        <OperationType>Update</OperationType>
+        <Product>
+            <SKU>4293189</SKU> 
+            <StandardProductID>
+                <Type>UPC</Type>
+                <Value>082901233435</Value>
+            </StandardProductID> 
+            <ProductTaxCode>A_GEN_NOTAX</ProductTaxCode>
+            <LaunchDate>2002-05-01T15:21:49-08:00</LaunchDate>
+            <DiscontinueDate>2102-05-01T15:21:49-08:00</DiscontinueDate> 
+            <ReleaseDate>2002-05-01T15:21:49-08:00</ReleaseDate>  
+            <Condition>
+                <ConditionType>New</ConditionType>
+            </Condition>  
+            <DescriptionData>
+                <Title>Decorative Bell Aerator (17)</Title>
+                <Brand>Danco</Brand>
+                <Description>Decor Aerator Chrome. Bell shaped. 15/16" male-female thread. Fits most faucets. Carded. Chrome. Made in Taiwan by Danco Corp. Sold as 2 each.</Description>
+                <BulletPoint>Bell shaped</BulletPoint>
+                <BulletPoint>15/16" male-female thread  </BulletPoint>
+                <BulletPoint>Fits most faucets  </BulletPoint>
+                <BulletPoint>Carded </BulletPoint>
+                <ShippingWeight unitOfMeasure="LB">2.5</ShippingWeight>
+                <Manufacturer>Danco Corp.</Manufacturer>
+                <MfrPartNumber>A0089438 </MfrPartNumber>
+                <SearchTerms>shaped,female,thread,faucets,carded,chrome</SearchTerms>
+                <ItemType>faucet-parts-and-attachments</ItemType>
+                <IsGiftWrapAvailable>false</IsGiftWrapAvailable>
+                <IsGiftMessageAvailable>false</IsGiftMessageAvailable>
+            </DescriptionData>  <!--
+            <ProductData>
+                <Tools>
+                    <NumberOfItemsInPackage>21</NumberOfItemsInPackage>
+                    <GritRating>22</GritRating>
+                    <Diameter>23</Diameter>
+                </Tools>
+            </ProductData> -->
+        </Product>
+    </Message>
+    <MessageType>Price</MessageType>
+    <Message>
+        <MessageID>2</MessageID>
+        <Price>
+            <SKU>4293189</SKU>
+            <StandardPrice currency="USD">55.00</StandardPrice>
+            <Sale>
+                <StartDate>2002-06-01T00:00:01-08:00</StartDate>
+                <EndDate>2012-06-08T00:00:01-08:00</EndDate>
+                <SalePrice currency="USD">30.00</SalePrice>
+            </Sale>
+        </Price>
+    </Message>
+</AmazonEnvelope>
+  

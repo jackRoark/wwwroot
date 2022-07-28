@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AmazonEnvelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="amzn-envelope.xsd">
+            <Header>
+                <DocumentVersion>1.01</DocumentVersion>
+                <MerchantIdentifier>M_BUYHARDWAR_462403</MerchantIdentifier>
+            </Header>
+            <MessageType>Product</MessageType>
+                
+                        <Message>
+                            <MessageID>1</MessageID>
+                            <OperationType>PartialUpdate</OperationType>
+                            <Product>
+                                <SKU>8098378</SKU> 
+                                <StandardProductID>
+                                    <Type>UPC</Type>
+                                    <Value>098213107036</Value>
+                                </StandardProductID> 
+                                <ProductTaxCode>A_GEN_NOTAX</ProductTaxCode>
+                                <LaunchDate>2004-10-03T15:21:49-08:00</LaunchDate>
+                                <DiscontinueDate>2102-05-01T15:21:49-08:00</DiscontinueDate> 
+                                <ReleaseDate>2004-10-03T15:21:49-08:00</ReleaseDate>  
+                                <DescriptionData>
+                                    <MfrPartNumber>10703WR</MfrPartNumber>
+                                </DescriptionData>  
+                            </Product>
+                        </Message>
+                    
+        </AmazonEnvelope>

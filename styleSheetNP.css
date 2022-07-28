@@ -1,0 +1,216 @@
+/*<!--- ==========================================================================
+
+Template:           styleSheet.css
+Author:             Tony Bilbao (tony@networkpackaging.com)
+Site:               networkpackaging.com
+Date:               4/14/2002
+
+Description:        
+
+Notes:              FFFFDE pale yellow'
+                    F5FAB9 medium yellow
+                    FFFF00 bright yellow
+                    02A181 medium green (nav divider)
+                    E3D9BA light brown
+                    F0EBDE lighter brown
+                    735028 dark brown (link)
+
+
+=========================================================================== --->*/
+
+BODY{margin : 0 0 0 0}
+.yourAccountCart, .yourAccountCart:visited, .content:link, .content:visited{font-family:verdana;font-size:11px;color:navy;text-decoration:underline}
+                    .yourAccountCart:hover, .content:hover{font-family:verdana;font-size:11px;text-decoration:none}
+A.footer, A.footer:visited                {font-family:verdana;font-size:11px;color:navy;text-decoration:underline}
+           A.footer:hover                 {font-family:verdana;font-size:11px;text-decoration:none}
+           
+.nav                {padding-bottom:1}
+A.nav, A.nav:visited{font-family:tahoma,trebuchet ms,verdana;font-size:11px;color:#FFFFDE;text-decoration:none;font-weight:bold}
+A.nav:hover         {font-family:tahoma,trebuchet ms,verdana;font-size:11px;color:#FFFF00;text-decoration:none;font-weight:bold}
+.navDivider   {font-family:verdana;font-size:11px;color:#000000}
+.subNav       {font-family:verdana;font-size:10px;background:#DAF1EC}
+.subNavDivider{font-family:verdana;font-size:10px;color:#84D1C1}
+.search       {font-family:verdana;font-size:10px;font-weight:bold}
+.textBox_search{font-family:verdana;font-size:11px;width:140;border:1px solid #008C72}
+.subNavLine, .rightLine{background-color:#008C72}
+.loggedInLine{font-family:verdana;font-size:10px;font-weight:normal;color:#FFFFDE;background-color:#754D28}
+A.logout, A.logout:visited{color:#FFFFDE;text-decoration:underline;position:relative;top:-1}
+A.logout:hover            {color:#FFFF00;text-decoration:none     }
+
+.listTable_ALL{border:1px solid #735028}/*735028-brown*/
+.listTable_customerService{border:1px solid #008C72}
+.listTable_PS{border:1px solid gray}/*3A7F2E-green*/
+.listTable_JM{border:1px solid gray}/*008C72-customerService green*/
+.listTable_MHS{border:1px solid gray}
+.listTable_FSB, .listTable_ssl, .listTable_creditCards{border:1px solid gray}
+.boxHeaderBrown         {font-family:tahoma,trebuchet ms,verdana;font-size:11px;font-weight:bold;padding:2px;text-align:center;background-image:url("images/bg_headerDrillDown_brown.gif")}
+.boxHeaderGreen         {font-family:tahoma,trebuchet ms,verdana;font-size:11px;font-weight:bold;padding:2px;text-align:center;background-image:url("images/bg_headerDrillDown_green.gif")}
+.boxHeader_PS           {font-family:tahoma,trebuchet ms,verdana;font-size:11px;font-weight:bold;padding:2px;text-align:center;background-image:url("images/bg_headerDrillDown_green2.gif")}
+.boxHeader_JM, .boxHeader_creditCards{font-family:tahoma,trebuchet ms,verdana;font-size:11px;font-weight:bold;padding:2px;text-align:center;background-image:url("images/bg_headerDrillDown_blue.gif")}
+.boxHeader_MHS, .boxHeader_ssl{font-family:tahoma,trebuchet ms,verdana;font-size:11px;font-weight:bold;padding:2px;text-align:center;background-image:url("images/bg_headerDrillDown_brown2.gif")}
+.boxHeader_FSB          {font-family:tahoma,trebuchet ms,verdana;font-size:11px;font-weight:bold;padding:2px;text-align:center;background-image:url("images/bg_headerDrillDown_red.gif")}
+.boxHeader_flatPolyBags {font-family:tahoma,trebuchet ms,verdana;font-size:11px;font-weight:bold;padding:2px;text-align:center;background-image:url("images/bg_headerDrillDown_gold.gif")}
+.deptHeader             {font-family:verdana;font-weight:bold;  font-size:10px;color:#000000;                           text-indent:-5px  }
+.deptList               {font-family:verdana;font-size:10px;padding-left:10px;padding-right:10px;padding-top:10px;padding-bottom:15px   }
+
+.listFlatPolyBags         {font-family:verdana;font-size:10px;padding-left:10px;padding-right:10px;padding-top:7px;padding-bottom:10px   }
+.listSSL, .listCreditCards{font-family:verdana;font-size:10px;padding-left:10px;padding-right:10px;padding-top:5px;padding-bottom:5   }
+A.link_listFlatPolyBags, A.link_listFlatPolyBags:visited{font-family:verdana;font-size:10px;color:navy;text-decoration:underline}
+A.link_listFlatPolyBags:hover             {font-family:verdana;font-size:10px;color:#735028;text-decoration:none}
+
+
+A.deptListON:visited    {font-family:verdana;font-size:10px;color:red;text-decoration:none}/*greeen #00613F*/
+.customerServiceList    {font-family:verdana;font-size:10px;padding-left:10px;padding-right:10px;padding-top:10px;;padding-bottom:15px;line-height:15px   }
+
+
+a, a:visited{ color:000000;text-decoration:none }
+a:hover { color:#735028;text-decoration:underline }
+TD, .small{font-family:verdana;font-size:10px;background-color:white}
+.smallBold {font-family:verdana;font-size:10px;font-weight:bold}
+.medium{font-size:13px;}
+.mediumBold{font-size:13px;font-weight:bold}
+.content{font-family:verdana;font-size:11px}
+
+.smallerFormElements{font-size: 10px; font-family: verdana}
+
+.error{color:red}
+
+/*drillDown5*/
+.d5_lineMedium{background-color:#055287}
+.d5_lineLite{background-color:#CCCCCC}
+.lineItem_header_PS,
+.lineItem_header_nonPS_itemN,
+.lineItem_header_nonPS_unit,
+.lineItem_header_nonPS_price14,
+.lineItem_header_nonPS_price5,
+.lineItem_header_nonPS_shoppingCart {font-family:verdana;font-size:10px;font-weight:bold  ;color:#0000A0;text-align:center}
+.lineItem_header_nonPS_description  {font-family:verdana;font-size:10px;font-weight:bold  ;color:#0000A0;text-align:left  ;padding-left:35}
+.lineItem_header_PS_qty,
+.lineItem_header_nonPS_qty          {font-family:verdana;font-size:10px;font-weight:bold  ;color:#0000A0;text-align:right }
+.lineItem_header_PS_addToCart,       
+.lineItem_header_nonPS_addToCart    {font-family:verdana;font-size:10px;font-weight:bold  ;color:#0000A0;text-align:center;line-height:10px}
+
+.lineItem_subHeader   {font-family:verdana;font-size:10px;font-weight:normal;color:black  ;text-align:center}
+.lineItem_subSubHeader{font-family:arial  ;font-size:10px;font-weight:normal;color:black  ;text-align:center}
+
+.lineItem_itemNumber  {color:navy;text-align:center}
+.lineItem_description{text-align:center}
+.lineItem_nonPS_description{text-align:left;padding-left:10}
+.lineItem_qty{color:navy;text-align:center}
+.lineItem_price1{text-align:center}
+.lineItem_price5{color:navy;text-align:center}
+.lineItem_textBox{text-align:right}
+.lineItem_button {text-align:center}
+
+
+.catalogHeader{font-size:13px;font-weight:bold}
+.catalogItem{font-size:13px;}
+
+.categoryList{font-size:13px;line-height:20px;padding-left:30px}
+A.more, A.more:visited{width:150;text-align:right;text-decoration:underline;font-weight:bold}
+
+.header{font-family:verdana;font-size:17px;font-weight:bold}
+.brand{font-family:arial;font-size:10px}
+
+A.moreInfo:link, A.moreInfo:visited{font-family:verdana;font-size:10px;font-weight:bold;color:#058EBC;text-decoration:underline}
+A.moreInfo:hover                   {font-family:verdana;font-size:10px;font-weight:bold;color:#735028;text-decoration:none}
+
+A.polyBagsLink:link, A.polyBagsLink:visited{font-family:verdana;font-size:10px;font-weight:normal;color:navy;text-decoration:underline}
+A.polyBagsLink:hover                       {font-family:verdana;font-size:10px;font-weight:normal;color:navy;text-decoration:none}
+
+
+.cookieCrumb         {font-family:verdana;font-size:10px}
+A.cookieCrumb:visited, A.cookieCrumb:link{font-family:verdana;font-size:10px;text-decoration:underline}
+A.cookieCrumb:hover  {font-family:verdana;font-size:10px;text-decoration:none}
+
+.introItems_dividerLines   {background-color:gray}
+.introItems_underTitleLines{background-color:#dddddd}
+.introItem_className          {font-family:verdana;font-size:14px;font-weight:bold;  text-decoration:none}
+.introItem_classDescription   {font-family:verdana;font-size:10px;font-weight:bold;  text-decoration:none}
+.introItem_price              {font-family:verdana;font-size:11px;font-weight:bold;  text-decoration:none;color:#CC0033}
+.introItem_itemDescription    {font-family:verdana;font-size:11px;font-weight:bold;  text-decoration:none}
+.introItems_moreFromDepartment{font-family:verdana;font-size:10px;font-weight:normal;text-decoration:none}
+
+.introItems_tableDividers{background-color:gray}
+
+
+/*shopping cart*/
+.sc_boxLabel    {background-image:url("images/bg_boxLabel_shoppingCart.gif");font-family:verdana;font-size:10px;font-weight:bold;color:white;Xheight:21;padding-top:2;padding-bottom:4;padding-left:12}
+.sc_headers{font-family:verdana;font-size:10px;font-weight:bold;height:20;background-color:#84BFF7;text-align:center}
+.sc_lineDark{background-color:black}
+.sc_lineMedium{background-color:#055287}
+.sc_lineLite{background-color:#CCCCCC}
+.sc_itemNumber      {font-family:verdana;font-size:10px;text-align:center;height:37}
+.sc_description     {font-family:verdana;font-size:10px;}
+.sc_unitPrice       {font-family:verdana;font-size:10px;text-align:right;padding-right:7}
+.sc_qty{text-align:center}
+.sc_formQty{text-align:center;font-family:verdana;font-size:10px;width:30}
+.sc_lineTotal       {font-family:verdana;font-size:10px;text-align:right;padding-right:10}
+.sc_subtotalHeaders {font-family:verdana;font-size:10px;text-align:right;padding-right:10;background-color:#EEEEEE;font-weight:normal} 
+.sc_subtotals       {font-family:verdana;font-size:10px;text-align:right;padding-right:10;height:25;background-color:#FFFFFF}
+.sc_emptyCart       {font-family:verdana;font-size:10px;text-align:center;padding-right:0;height:25;background-color:#FFFFFF;color:#000000}
+
+/*checkout2*/
+.co_boxLabel    {background-image:url("images/bg_boxLabel_shoppingCart.gif");font-family:verdana;font-size:10px;font-weight:bold;color:white;Xheight:21;padding-bottom:4;padding-left:12}
+.co_leftColumn  {font-family:verdana;font-size:10px;font-weight:normal;padding-left:15px;padding-right:6px ;white-space:nowrap;text-align:right;xbackground-color:#84BFF7}
+.co_rightColumn {font-family:verdana;font-size:10px;font-weight:normal;padding-left:6px;padding-right:15px;white-space:nowrap;text-align:left ;xbackground-color:#EEEEEE}
+.formElements__text_poNumber                        {width:140          ;font-family:verdana;font-size:10px}
+.formElements__textArea_specialInstructions         {width:140;height:91;font-family:verdana;font-size:10px}
+.co_tables      {border:1px solid black;width:290}
+
+/*checkout3*/
+.co3_tables{border:1px solid black;width:200}
+.co3_boxes{padding:10}
+.formElements__textArea_specialInstructions_display {width:178;height:100;font-family:verdana;font-size:10px;color:gray;border:1px solid #c9c9c9}
+A.co3_linkEdit:visited, A.co3_linkEdit:link,
+A.ya_linkEdit:visited, A.ya_linkEdit:link,
+A.forgotPasswordErrorMessage:visited, A.forgotPasswordErrorMessage:link
+{font-family:verdana;font-size:10px;text-decoration:underline;color:navy}
+A.co3_linkEdit:hover,
+A.ya_linkEdit:hover,
+A.forgotPasswordErrorMessage:hover
+{font-family:verdana;font-size:10px;text-decoration:none}
+
+/*thankYou*/
+.headers_email{color:black;font-weight:bold;background-color:#eeeeee}
+.none{color:gray}
+.printThisInvoice:link, .printThisInvoice:visited{font-family:verdana;font-size:10px;font-weight:bold;color:navy   ;text-decoration:underline}
+.printThisInvoice:hover                          {font-family:verdana;font-size:10px;font-weight:bold;color:#735028;text-decoration:none}
+
+/*search*/
+.searchLine{background-color:#CCCCCC}
+.searchIntroText{font-size:11px}
+.searchIntroText_criteria{font-weight:bold;color:black}
+.search_title{font-weight:bold;font-size:11px}
+.search_description{color:#333333}
+
+
+a.linkFAQs, a:visited.linkFAQs{color:Navy;text-decoration:underline;font-weight:bold}
+a:hover.linkFAQs {color:#735028;text-decoration:none }
+.shippingChargesHeader{background-color:#DAF1EC}
+.shippingChargesLine{background-color:#008C72}
+
+.copyright{color:#999999}
+
+/*from RPC for contactUs*/
+.formLabels{color:black;font-family:verdana;font-size:10px;text-align:right}
+.formElements{font-family:verdana;font-size:11px}
+
+.instapakSteps    {padding-right:35;padding-top:30;background-color:white;}
+.instapakStepsText{padding-right:30;background-color:white;vertical-align:top}
+.tablecell{text-align:center;background-color:white;}
+.tablecellbold{text-align:center;font-weight:bold;color:charcoal;background-color:white;}
+.call{font-family:verdana;font-size:13px;font-weight:bold;color:navy}
+
+/*admin*/
+.cybercashList{font-family:tahoma,trebuchet ms,verdana;font-size:11px}
+
+.buttons{HEIGHT:20px;BORDER:1px solid #000000;TEXT-DECORATION:none;BACKGROUND-IMAGE:url(http://64.4.55.45/bgcolor.gif)}
+
+.errorMessage       {font-family:verdana;font-size:10px;font-weight:normal;color:red;padding-bottom:30;padding-left:50}
+.confirmationMessage{font-family:verdana;font-size:10px;font-weight:bold;  color:darkgreen;padding-bottom:30;padding-left:50}
+
+.ya_tables{border:1px solid black}
+.ya_boxLabel{background-image:url("images/bg_headerDrillDown_brown.gif");font-family:verdana;font-size:10px;font-weight:bold;color:black;Xheight:21;padding-bottom:4;padding-left:12}
+.ya_boxes{padding:10}
+.ya_orderHistoryHeaders{color:black;border-bottom:1px solid #CCCCCC}

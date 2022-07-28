@@ -1,0 +1,118 @@
+<!--- ==========================================================================
+
+Template:           admin_noUPStrackingnumber.cfm  
+Author:             Tony Bilbao (tony@tonybilbao.com) 
+Site:               buyHardwareSupplies.com 
+Date:               7/10/2005 
+
+Description:        find out which orders don't have UPS numbers and may not
+                    shipped
+
+Notes:              
+                        
+=========================================================================== --->
+<CFINCLUDE TEMPLATE="notPublic.inc">
+<CFINCLUDE TEMPLATE="udf_cleanFormat.cfm">
+<CFINCLUDE TEMPLATE="udf_businessDaysAdd.inc">
+<CFIF IsDefined("FORM.text_upsTrackingN")>
+    <CFQUERY Name="q_updateAMZ1" Datasource="#application.bhsOrderInfo1#">
+        UPDATE tb_specialOrderListings
+        SET ch_upsTrackingN = '#Replace(FORM.text_upsTrackingN," ", "", "ALL")#'
+        WHERE vc_stockNumber = '#FORM.hidden_vc_stockNumber#'
+        AND   ch_orderNumber = '#FORM.hidden_ch_orderNumber#'
+    </CFQUERY>
+</CFIF>
+<CFQUERY NAME="q_noTrackingNumbers" DATASOURCE="#application.bhsOrderInfo1#">
+    SELECT *
+    FROM tb_specialOrderListings
+    WHERE Left(ch_upsTrackingN,2) <> '1Z'
+    AND dt_createDate > #DateAdd("D",-10 ,Now())#
+    -- AND dt_createDate < '2018-11-29'
+    -- AND vc_shippingMethod <> 'Ace Fleet'
+    -- AND vc_logonID <> 'Master'
+    -- AND (b_tNrequestSent <> 1 OR b_tNrequestSent IS NULL)
+    ORDER BY ch_rsc, dt_createDate
+</CFQUERY><!--- 
+<cfdump var="#q_noTrackingNumbers#"> --->
+<TITLE>No UPS Tracking Numbers</TITLE>
+<STYLE>
+    BODY, TD,input,SELECT{font-family:tahoma;font-size:11px}
+</STYLE>
+<CFOUTPUT>#q_noTrackingNumbers.RecordCount#</CFOUTPUT><BR><!--- 
+<SPAN STYLE="color:red">click <A HREF="http://buyhardwaresupplies.com/admin_xmlBuild_OrderFulfillment.cfm">order fulfillment XML</A> if you entered at least one new t#</SPAN> --->
+<TABLE CELLPADDING="0" CELLSPACING="0" BORDER="1">
+        <TR>
+            <TD>#</TD><!---
+            <TD>Stock Number</TD>--->
+            <TD>RSC</TD><!---
+            <TD>Ord Qty</TD>
+            <TD>Create Date</TD>--->
+            <TD>Extract Date</TD>
+            <TD><!---Shipping Method---></TD>
+            <TD><!---UPS Code---></TD>
+            <TD>UPS Tracking #</TD><!---
+            <TD>Total Cost</TD>
+            <TD>Shipping/Pickup Info</TD>
+            <TD>Order Num</TD>--->
+            <TD>Customer PO</TD><!---
+            <TD>Logon ID</TD>
+            <TD>Ace Invoice #</TD>
+            <TD>prepare t# request</TD>--->
+            <TD>Comments</TD>
+        </TR>
+    <CFOUTPUT QUERY="q_noTrackingNumbers">
+        <TR ONCLICK="this.style.backgroundColor = 'ffffc0'" ONDBLCLICK="this.style.backgroundColor = 'white';" STYLE="border-color:<CFIF ch_rsc IS "E">blue<CFELSEIF ch_rsc IS "E">fushia</CFIF>">
+               
+            <TD>#CurrentRow#</TD><!---
+            <TD>#vc_stockNumber#</TD>--->
+        	<TD>#ch_rsc#</TD><!---
+        	<TD>#in_ordQty#</TD>
+        <TD>#DateFormat(dt_createDate,"mm/dd/yy")#</TD>--->
+        <TD>#DateFormat(dt_ExtractDate,"mm/dd/yy")#</TD>
+        	<TD><!--- <CFIF vc_shippingMethod NEQ "UPS to Customer"><B STYLE="color:red">ERROR</B></CFIF> ---></TD>
+        	<TD<!--- <CFIF ch_upsCode NEQ 0> STYLE="color:red;font-weight:bold"</CFIF> --->><!--- #ch_upsCode# ---></TD>
+            <FORM METHOD="post">
+        	<TD>
+                <INPUT TYPE="Text" NAME="text_upsTrackingN" VALUE="#ch_upsTrackingN#" STYLE="width:120"><INPUT TYPE="Submit" STYLE="width:30" value="go">
+                <INPUT TYPE="Hidden" NAME="hidden_vc_stockNumber" VALUE="#vc_stockNumber#">
+                <INPUT TYPE="Hidden" NAME="hidden_ch_orderNumber" VALUE="#ch_orderNumber#"><!--- 
+                <INPUT TYPE="Hidden" NAME="hidden_vc_shippingPickupInfo" VALUE="#vc_shippingPickupInfo#"> ---></TD>
+            </FORM><!---
+        	<TD>#cleanFormat(sm_totalCost)#</TD>
+        	<TD>#vc_shippingPickupInfo#</TD>
+        	<TD>#ch_orderNumber#</TD>--->
+        	<TD>
+            <INPUT TYPE="Text" value="#vc_customerPON#" ONCLICK="this.select();">
+            <!--- <A HREF="http://www.buyhardwaresupplies.com/admin_orders.cfm?thisInvoiceNumber=#vc_commentsStorePON#&dontLoad" TARGET="frame_admin">#vc_commentsStorePON#</A> ---><!---
+        	<TD>#vc_logonID#</TD>
+        	<TD>#vc_aceInvoiceNumber_generated#</TD>
+            <TD ALIGN="center"><A HREF="admin_upsTnRequest.cfm?thisInvoiceNumber=#vc_commentsStorePON#" TARGET="_blank">email detail</A>---></TD>
+            <TD>
+            <INPUT TYPE="Text" value="#vc_commentsStorePON#" ONCLICK="this.select();"></TD>
+       </TR>
+    </CFOUTPUT>
+</TABLE>
+
+
+<CFQUERY NAME="q_noTrackingNumbers_rscs" DATASOURCE="#application.bhsOrderInfo1#">
+    SELECT DISTINCT ch_rsc
+    FROM tb_specialOrderListings
+    WHERE ch_upsTrackingN = ''
+    AND dt_createDate > #DateAdd("D",-10 ,Now())#
+    AND dt_createDate < '2018-11-29'
+    AND vc_shippingMethod <> 'Ace Fleet'
+    AND vc_logonID <> 'Master'
+    AND (b_tNrequestSent <> 1 OR b_tNrequestSent IS NULL)
+    ORDER BY ch_rsc
+</CFQUERY>
+<br /><br />
+Select an rsc to generate a list of orders missing tracking numbers for that rsc:
+<FORM METHOD="post" ACTION="admin_noUPStrackingnumber2.cfm"<!---  TARGET="_blank" --->>
+    <SELECT NAME="select_thisRSC" ONCHANGE="this.form.submit()">
+        <OPTION>
+        <CFLOOP QUERY="q_noTrackingNumbers_rscs">
+            <CFOUTPUT><OPTION>#ch_rsc#</CFOUTPUT>
+        </CFLOOP>
+        
+    </SELECT>
+</FORM><br /><br />

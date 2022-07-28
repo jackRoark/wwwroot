@@ -1,0 +1,48 @@
+
+
+if Len UPC NEQ 12
+    if len=10
+        check if right 7 in (do the whole thingg but with sku)
+
+
+<!--- first see if it's already in WOF --->
+if not in wof
+    <!--- checkFirst tb_detail4 rsc-F--->
+    if yes rsc-F
+        get all
+        details
+        from  tb_detial4
+    if no rsc-F
+        <!--- if not in tb_detail4 rsc-F, check tb_detail4 rsc-X--->
+        if yes rsc-X
+            get all
+            details
+            from  tb_detial4
+        if no rsc-X
+            <!--- if not in neither rsc, check remaining RSCs--->
+            if yes rsc-A-Z
+                get all
+                details
+                from  tb_detial4
+            if not rsc-A-Z
+                <!--- if not in tb_detail4 at all, check if it was canceled at tb_detail_newDeleted--->
+                if yes canceled
+                    get all
+                    details
+                    TURN RED
+                if not canceleld
+                    check tb_detail3
+                    check tb_detail2
+                    check tb_detail1
+                    check [tb_detail_newDeleted]
+                    check [tb_detail_canceledNew
+                    if len = 8 OR len=10
+                        check if right 5 or right 7 is in tb_detail4
+
+if yes in wof
+    update QOH
+end if
+
+
+
+ 

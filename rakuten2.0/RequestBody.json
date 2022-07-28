@@ -1,0 +1,66 @@
+
+   {
+      "baseSku":"456TEST",
+      "variants":[
+         {
+            "sku":"456TEST",
+            "manufacturerPartNumber":"22812",
+            "globalTradeItems":{
+               "UPC":"190198373977"
+            },
+            "shippingPackage":{
+               "weight":{
+                  "unit":"lb",
+                  "value":19.90
+               }
+            },
+            "inventory":{
+               "quantity":0,
+               "returnQuantityOnCancel":true
+            }
+         }
+      ],
+      "productListedShops":[
+         {
+            "shopKey":{
+               "marketplaceIdentifier":"us",
+               "shopUrl":"jejco"
+            },
+            "title":{
+               "en_US":"PUT snissle 456TEST no a -- Bissel Pet Hair Eraser Bagless "
+            },
+            "description":{
+               "en_US":"444.06 456TEST<SPAN style='font-size:135%;font-weight:bold'>Bissel Pet Hair Eraser Bagless Upright Vacuum 7 amps Allergen Multicolored</SPAN><BR><BR><B>PRODUCT DETAILS</B><BR><BR><UL><LI>Collection Type: Bagless</LI><LI>Amps: 7 amps</LI><LI>Filtration Type: Allergen</LI><LI>Color: Multicolored</LI><LI>Cord Length: 30 ft.</LI><LI>Adjustable Height: Self-Adjusting</LI><LI>Brush Type: Roll</LI><LI>Height: 44.8 in.</LI><LI>Corded</LI><LI>Hose Length: 7 ft.</LI><LI>Accessories: Crevice Tool and Brush Tool</LI><LI>Width: 15.8 in.</LI><LI>Depth: 13.0 in.</LI><LI>SurfType: All Surface</LI><LI>Cleaning path width: 12 inch</LI><LI>Cleaning system: Multi-cyclonic</LI><LI>Dirt cup capacity: 0.75 liter</LI></UL><BR><BR>"
+            },
+            "brand":"Bissel",
+            "manufacturer":"Bissell Homecare International",
+            "marketplaceRakutenCategoryId":941,
+            "tagline":{
+               "en_US":"Tagline, a short summary of this product"
+            },
+            "images":[
+               {
+                  "url":"http://assets.zuhof.com/1000559b.jpg",
+                  "alt":"Free Shipping!"
+               }
+            ],
+            "variantInfos":{
+               "456TEST":{
+                  "pricing":{
+                     "price":444.06,
+                     "currencyCode":"USD"
+                  }
+               }
+            },
+            "displayPeriod":{
+               "startTime":"1970-01-01T00:00:00.000Z",
+               "endTime":"9999-12-31T23:59:59.000Z"
+            },
+            "availablePeriod":{
+               "startTime":"1970-01-01T00:00:00.000Z",
+               "endTime":"9999-12-31T23:59:59.000Z"
+            },
+            "conditionType":"cond_1"
+         }
+      ]
+   }

@@ -1,0 +1,118 @@
+
+                        <div class="productDetailRow">
+                            <div class="ProductDetailsLabel floatleft">Case Pack:</div>
+                            <div class="ProductDetailsData" style="text-align: right;"1>2654</div>
+                            <div class="clearboth"></div>
+
+lookahead (in front of):
+    [0-9]+(?=<\/div>\n\s+<div class="clearboth)
+look ahead of (in front of):
+    <\/div>\n\s+<div class="clearboth
+to get:
+    [0-9]+ 
+
+
+lookbehind (after):
+    (?<=Case Pack:<\/div>\n\s+<div class="ProductDetailsData" style="text-align: right;"1>)[0-9]+
+look behind of (after it):
+    Case Pack:<\/div>\n\s+<div class="ProductDetailsData" style="text-align: right;"1>
+to get:
+    [0-9]+ 
+
+============================================================================================================================
+
+                        <div class="productDetailRow">
+                            
+                            <div class="ProductDetailsLabel floatleft">OM:</div>
+                            <div class="ProductDetailsData" id="divOM" style="text-align: right;">1</div>
+                            <div class="clearboth"></div>
+                            
+                            <div id="divorderMultiple" style="display: none;">1</div>
+                        </div>
+                        <div class="productDetailRow">
+                            <div class="ProductDetailsLabel floatleft">UOM:</div>
+                            <div class="ProductDetailsData" id="divUnitOfMeasure" style="text-align: right;">PK/2</div>
+                            <div class="clearboth"></div>
+                        </div>
+                        <div class="productDetailRow">
+                            <div class="ProductDetailsLabel floatleft">Case Pack:</div>
+                            <div class="ProductDetailsData" style="text-align: right;">12</div>
+                            <div class="clearboth"></div>
+                        </div>
+                        <div class="productDetailRow">
+                            <div class="ProductDetailsLabel floatleft">OM Weight:</div>
+                            <div class="ProductDetailsData" style="text-align: right;">0.1</div>
+                            <div class="clearboth"></div>
+                        </div>
+
+
+lookahead (in front of):
+    [0-9]+(?=<\/div>\n\s+<div class="clearboth"></div>\n\s+<div id="divorderMultiple" style="display: none;">[0-9]+<\/div>\n\s+</div>\n\s+<div class="productDetailRow">\n\s+<div class="ProductDetailsLabel floatleft">UO)
+look ahead of (in front of):
+
+                                                                                 7432</div>
+                            <div class="clearboth"></div>
+                        </div>
+                        <div class="productDetailRow">
+                            <div class="ProductDetailsLabel floatleft">OM W
+
+    which is:
+        <\/div>\n\s+<div class="clearboth"></div>\n\s+<div id="divorderMultiple" style="display: none;">1<\/div>\n\s+</div>\n\s+<div class="productDetailRow">\n\s+<div class="ProductDetailsLabel floatleft">UO
+
+to get:
+    [0-9]+                     
+
+
+
+
+
+    [0-9]+(?=<\/div>\n\s+<div class=""clearboth""></div>\n\s+<div id=""divorderMultiple"" style=""display: none;"">[0-9]+<\/div>\n\s+</div>\n\s+<div class=""productDetailRow"">\n\s+<div class=""ProductDetailsLabel floatleft"">UO)
+
+
+
+
+
+
+
+
+this works (case pack) and was working (om) in uom_CaseQuantity_ProductOverview_Description.vbs inder comment:
+"all item detail under image in middle section"
+
+
+    ' -------------all item detail under image in middle section--------------------------------
+    Set thisItemDetail_obj   = IE.document.getelementbyid("colAceOnlyAceData")
+        thisItemDetail_dirty = thisItemDetail_obj.outerHTML
+    ' let see what it has
+    ' (https://docs.microsoft.com/en-us/office/vba/language/reference/user-interface-help/opentextfile-method)
+    Const ForReading = 1, ForWriting = 2, ForAppending = 8
+    Dim fs, f
+    Set fs = CreateObject("Scripting.FileSystemObject")
+    Set f = fs.OpenTextFile("c:\temp\testfile.txt", ForWriting)
+    f.Write thisItemDetail_dirty
+    f.Close
+    ' -------------case pack--------------------------------------------------------------------
+    Set regex_casepack = New RegExp
+    With regex_casepack
+      .Pattern = "[0-9]+(?=<\/div>\n\s+<div class=""clearboth""><\/div>\n\s+<\/div>\n\s+<div class=""productDetailRow"">\n\s+<div class=""ProductDetailsLabel floatleft"">OM W)"
+      .Global = false
+      .IgnoreCase = True
+    End With 
+    'http://www.herongyang.com/VBScript/RegExp-MatchCollection-and-SubMatches-Collection-Object.html
+    Set collectionMatch_casepack = regex_casepack.Execute(thisItemDetail_dirty)
+    MsgBox thisSKU & "_1"
+    MsgBox thisSKU & "'s casepack is: " & collectionMatch_casepack.Item(0) 
+
+    ' -------------om---------------------------------------------------------------------------
+    Set regex_om = New RegExp
+    With regex_om
+      .Pattern = "[0-9]+(?=<\/div>\n\s+<div class=""clearboth""><\/div>\n\s+<div id=""divorderMultiple"" style=""display: none;"">[0-9]+<\/div>\n\s+</div>\n\s+<div class=""productDetailRow"">\n\s+<div class=""ProductDetailsLabel floatleft"">UO)"
+      .Global = false
+      .IgnoreCase = True
+    End With 
+
+    Set collectionMatch_om = regex_om.Execute(thisItemDetail_dirty)
+    MsgBox thisSKU & "_2"
+    MsgBox thisSKU & "'s om is: " & collectionMatch_om.Item(0)
+    regex_om = "reset"
+    MsgBox thisSKU & "_3"
+    MsgBox thisSKU & "'s om is RESET regex_om: " & regex_om

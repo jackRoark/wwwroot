@@ -1,0 +1,140 @@
+[
+   {
+      "baseSku":"n45q4dczl",
+      "variants":[
+         {
+            "sku":"n45q4dczl",
+            "manufacturerPartNumber":"123456789",
+            "globalTradeItems":{
+               "UPC":"190198373977"
+            },
+            "shippingPackage":{
+               "weight":{
+                  "unit":"lb",
+                  "value":40.000
+               },
+               "dimensions":{
+                  "unit":"inch",
+                  "depth":10.000,
+                  "width":20.000,
+                  "height":30.000
+               }
+            },
+            "inventory":{
+               "quantity":100,
+               "alertThreshold":10,
+               "returnQuantityOnCancel":true
+            }
+         }
+      ],
+      "productListedShops":[
+         {
+            "shopKey":{
+               "marketplaceIdentifier":"us",
+               "shopUrl":"idp-us-eupdm-only"
+            },
+            "title":{
+               "en_US":"Test product - required fields, all optional fields, no variant attribute"
+            },
+            "description":{
+               "en_US":"<p>The description of this product. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.<p>"
+            },
+            "brand":"Brand, the name the manufacturer uses for this line of product",
+            "manufacturer":"Manufacturer, the name of the company that makes the product",
+            "marketplaceRakutenCategoryId":3,
+            "legalInformation":{
+               "en_US":"Legal information about this product. If your product has the California's Proposition 65 label, you must enter the product's chemicals in this field."
+            },
+            "tagline":{
+               "en_US":"Tagline, a short summary of this product"
+            },
+            "images":[
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               },
+               {
+                  "url":"http://shop.r10s.com/80f/20b/3017/cc53/3070/837a/40b1/1140e88c6754ab3a29584f.jpg",
+                  "alt":"Test product - required fields, all optional fields, no variant attribute"
+               }
+            ],
+            "productModifier":[
+               "FREE_SHIPPING"
+            ],
+            "variantInfos":{
+               "n45q4dczl":{
+                  "pricing":{
+                     "price":123.45,
+                     "listPrice":456.78,
+                     "currencyCode":"USD",
+                     "mapType":"map_2"
+                  },
+                  "purchaseQuantityLimit":{
+                     "max":5
+                  },
+                  "shippingPreparationTime":"3d",
+                  "recyclingFeeType":"fee_1"
+               }
+            },
+            "labels":[
+               1,
+               2,
+               3,
+               4,
+               5,
+               6,
+               7,
+               8
+            ],
+            "shippingMethods":[
+               "Standard",
+               "Expedited"
+            ],
+            "displayPeriod":{
+               "startTime":"2018-07-01T15:30:00.000Z",
+               "endTime":"2018-08-01T03:30:00.000Z"
+            },
+            "availablePeriod":{
+               "startTime":"2018-07-01T16:30:00.000Z",
+               "endTime":"2018-08-01T02:30:00.000Z"
+            },
+            "internalNotes":{
+               "SHIPPING_NOTE":"Internal shipping instructions for this product. You can enter special shipping reminders for the product here. This information is not displayed to customers."
+            },
+            "conditionType":"cond_1"
+         }
+      ]
+   }
+]

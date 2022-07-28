@@ -1,0 +1,108 @@
+qtys============================================
+
+if coming from FORM ~~~~~~~~~~~~~~~
+
+
+
+    else all ok ~~~~~~~~~~~~~~~~~~~~~
+
+        loop
+            grab values
+        /loop
+
+        insert/update tb_qtys
+            sku,qty,date
+
+        update tb_canceledNew_admin
+            if ship-to-customer FALSE
+                update tb_canceledNew_admin
+                    Hs
+            if hazmat 
+                update tb_canceledNew_admin
+                    Hh (but shipt-to-customer was TRUE)
+            if manualDelete
+                update tb_canceledNew_admin
+                    Hm
+            if restricted (does it ever come to this?)-->yes, if ship-to-customer is still active
+                update tb_canceledNew_admin
+                    Hr
+            else, all good
+                update tb_canceledNew_admin
+                    Hl
+        insert/update tb_detail2
+            longTitle,imageDefault,imageGT1,rscFill,casePack,omCost,uom
+
+        say "OK"
+
+
+
+
+else DEFAULT (process next one)~~~~~~
+
+
+[FIRST!!!!!!!!!!!!!!!!!!!]
+    CFQUERY getNextSku tb_canceledNew
+        qty=0
+        not in tb_classesNotUsed
+        no one's SKU
+        <> #application.tonysSku#
+        <> useOther 
+
+    FORM
+
+qtys end========================================
+
+
+
+
+
+
+
+
+
+
+desc============================================
+
+
+if coming from FORM ~~~~~~~~~~~~~~~
+
+
+    if thisLine says "closeout"|"canceled"
+            Hc
+
+    else all ok ~~~~~~~~~~~~~~~~~~~~~
+
+        loop
+            grab values
+        /loop
+
+        insert/update tb_qtys
+            sku,qty,date
+
+        update tb_canceledNew_admin
+            Hl harperLive
+        
+    /else
+
+
+    say "OK"
+
+
+
+desc end========================================
+
+
+dontUseSKU1
+dontUseSKU2
+application.tonysSKU
+
+
+
+
+
+
+
+
+
+
+

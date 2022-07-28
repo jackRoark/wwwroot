@@ -1,0 +1,65 @@
+<CFIF IsDefined("FORM.name_QOH")>
+    <!--- first get sku and details with upc, cascading the source (for old UPCs) --->
+    
+    <!--- checkFirst tb_detail4 --->
+    <CFQUERY NAME="q_checkFirst_tbDetail4" DATASOURCE="#application.bhsOrderInfo1#">
+        SELECT *
+        FROM tb_opaWOF
+        WHERE dt_tuesdayOrder = '#tuesdayOrder#'
+        AND (b_moved <> 1 OR b_moved IS NULL)
+    </CFQUERY>
+
+    else checkSecond tb_detail
+    else checkThird tb_detail_newDeleted
+    else checkFourth tb_detail2 (for sku only, at least)
+
+    then check if it was already entered in this week's WOF
+
+    if yes, update QOH, and spacetime only
+
+    if not, insert
+
+    <CFSCRIPT>
+        thisGTIN = ;
+        thisQOH  = ;
+        thisAhole = ;
+        thisSku
+
+vc_sku,
+in_qty,
+vc_desc,
+dt_lineInserted,
+dt_tuesdayOrder,
+in_OM,
+sm_OMcost,
+vc_gtin,
+in_QOH,
+vc_ahole
+    </CFSCRIPT>
+
+
+    <CFQUERY NAME="i_opaWOF" DATASOURCE="#application.bhsOrderInfo1#">
+        INSERT INTO tb_opaWOF(
+            
+vc_sku,
+in_qty,
+vc_desc,
+dt_lineInserted,
+dt_tuesdayOrder,
+in_OM,
+sm_OMcost,
+vc_gtin,
+in_QOH,
+vc_ahole
+            )VALUES(
+              #CreateODBCDateTime(Now())#,
+              '#FORM.hidden_upc#', 
+
+              #FORM.name_QOH#,
+              '#SESSION.ahole#',
+              '2016-08-23 00:00:00.000'
+
+            )
+    </CFQUERY>
+    <CFLOCATION URL="zxing://scan/?ret=http%3A%2F%2F54.165.169.31%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D">
+</CFIF>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AmazonEnvelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="amzn-envelope.xsd">
+    <Header>
+        <DocumentVersion>1.01</DocumentVersion>
+        <MerchantIdentifier>M_BUYHARDWAR_462403</MerchantIdentifier>
+    </Header>
+    <MessageType>Inventory</MessageType>
+    <Message>
+        <MessageID>1</MessageID>
+        <OperationType>Update</OperationType><!-- update/delete (use <SKU> only)/partial update -->
+        <Inventory>
+            <SKU>2127280</SKU>
+            <Quantity>274</Quantity>
+        </Inventory>
+    </Message>            
+</AmazonEnvelope>

@@ -1,0 +1,64 @@
+{
+  "baseSku": "4CNETAYF19",
+  "variants": [
+    {
+      "sku": "4CNETAYF19a",
+      "manufacturerPartNumber": "60022",
+      "globalTradeItems": {
+        "UPC": "093335600229"
+      },
+      "shippingPackage": {
+        "weight": {
+          "unit": "lb",
+          "value": 10.6
+        }
+      },
+      "inventory": {
+        "quantity": 0,
+        "alertThreshold": 0,
+        "returnQuantityOnCancel": true
+      }
+    }
+  ],
+  "productListedShops": [
+    {
+      "shopKey": {
+        "marketplaceIdentifier": "us",
+        "shopUrl": "jejco"
+      },
+      "title": {
+        "en_US": "PUT & removed some, COPied static POST [6-pack]  "
+      },
+      "description": {
+        "en_US": "Funny little gnomes."
+      },
+      "brand": "Exhart",
+      "manufacturer": "Exhart Greenday",
+      "marketplaceRakutenCategoryId": 2943,
+      "images": [
+        {
+          "url": "https://shop.r10s.com/063/f4f/15d3/df81/4089/bc93/e9db/11d2e8869f2c600c737442.jpg",
+          "alt": "Free shipping!"
+        }
+      ],
+      "variantInfos": {
+        "4CNETAYF19a": {
+          "pricing": {
+            "price": 90.28,
+            "currencyCode": "USD"
+          },
+          "shippingPreparationTime": "3d"
+        }
+      },
+      "displayPeriod": {
+        "startTime": "1970-01-01T00:00:00.000Z",
+        "endTime": "9999-12-31T23:59:59.000Z"
+      },
+      "availablePeriod": {
+        "startTime": "1970-01-01T00:00:00.000Z",
+        "endTime": "9999-12-31T23:59:59.000Z"
+      },
+      "conditionType": "cond_1"
+    }
+  ]
+}
