@@ -33,6 +33,7 @@ Notes:              Tony 12/05/14 3:53P Friday
     AND CGI.REMOTE_ADDR NEQ "18.212.84.157"<!--- ec2c 10/06/19 3:02P Sunday --->
     AND CGI.REMOTE_ADDR NEQ "3.81.221.252"<!--- ec2D1 5/31/20 7:15A Sunday --->
     AND CGI.REMOTE_ADDR NEQ "107.194.9.45"<!--- opa att 4/14/22 6:10A Thursday --->
+    AND CGI.REMOTE_ADDR NEQ "70.255.103.193"<!--- opa att fiber 7/28/22 6:19A Thursday --->
     > <!---
     <CFMAIL
         TO="6179708111@tmomail.net"
