@@ -139,7 +139,7 @@ Description:    download stock reserve (SR) and master cross reference (MD) from
                     <LI>go to <A HREF="https://acenet.aceservices.com/" target="_blank">Acenet</A>, "Manage Product", "Order Management", click "<B>Stock 
                     Reserve Listing</B></LI>
 
-                    <LI>hit <B>Export</B></LI>
+                    <LI>click export excel icon <IMG src="excel-export.svg"></LI>
                         <OL type="a">
                             <LI>select "<B>Text</B>" then hit <B>OK</B> button</LI>
                             <LI>bottom left: hit up arrow, click "<B>Show in folder</B>"</LI>
