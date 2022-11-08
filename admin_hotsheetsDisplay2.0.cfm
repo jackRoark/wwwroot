@@ -23,7 +23,7 @@ Notes:
     <CFSET thisFullPath = "C:\buyHardwareSupplies\acenet\hotsheets\" & thisFileName>
 <CFELSE> ---><!---
     <CFSET thisFullPath = "E:\sites\buyHardwareSupplies\acenet\hotsheets\aceFTP\fromAceFTP\HS\" & thisFileName> --->
-    <CFSET thisFullPath = "Z:\hotsheets\received\HS\" & thisFileName><!---
+    <CFSET thisFullPath = "C:\Z\hotsheets\received\HS\EHTS_EVND_EHT2_ERTL\done\" & thisFileName><!---
     <CFSET thisFullPath = "E:\sites\buyHardwareSupplies\acenet\hotsheets\aceFTP\fromAceFTP\HS\HSDs\done\" & thisFileName> --->
 <!--- </CFIF> --->
 
@@ -152,7 +152,7 @@ Notes:
 
             </TR>
         </CFOUTPUT>
-        <CFIF NOT currentRow MOD 20>
+        <CFIF currentRow MOD 20>
             <CFINCLUDE TEMPLATE="admin_hotsheetsDisplayHeaders_EHTS.inc">
             <CFFLUSH INTERVAL="100">
         </CFIF>

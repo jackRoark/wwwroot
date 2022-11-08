@@ -236,8 +236,9 @@ Description:    download stock reserve (SR) and master cross reference (MD) from
                                 FROM tb_SR_current
                                 WHERE ExpectedDeliveryDate = FORMAT(                CURRENT_TIMESTAMP ,'MMM dd yyyy') --today
                                 OR    ExpectedDeliveryDate = FORMAT(DATEADD(hh, 24, CURRENT_TIMESTAMP),'MMM dd yyyy') --tomorrow
+                                -- OR    ExpectedDeliveryDate = 'SEP 29 2022' --custom
                                 -- WHERE [Expected Delivery Date] = '12/28/2018'
-                                -- OR    [Expected Delivery Date] = FORMAT(DATEADD(hh, 24, CURRENT_TIMESTAMP),'MM/dd/yyyy') --tomorrow
+                                -- OR    [Expected Delivery Date] = FORMAT(DATEADD(hh, 24, '9/29/2022'),'MM/dd/yyyy') --tomorrow
                                 -- ORDER BY dtSubmitted ASC
                                 ORDER BY CAST(DateSubmitted AS datetime) ASC
                             </CFQUERY>
@@ -270,7 +271,7 @@ Description:    download stock reserve (SR) and master cross reference (MD) from
                                             <TD class="thisOneD">
                                                <INPUT type="checkbox" xstyle="position:relative;top:0px"></TD>
                                             <TD class="thisOneD">
-                                                #sku# </TD>
+                                                #sku#</TD>
                                             <TD class="thisOneD" align="center" style="padding-left:4;padding-right:4">
                                                 &nbsp;#qoo# </TD>
                                             <TD class="thisOneD" style="padding-left:4;padding-right:4">

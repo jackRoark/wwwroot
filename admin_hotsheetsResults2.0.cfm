@@ -8,12 +8,13 @@ Date:               11/23/2004
 Description:        
 
 Notes:              PART I   **EHTS** SKU changes (hotsheets)
-                        tb_GTINmfg
-                        tb_canceledNew_admin
+                        ==>tb_GTINmfg
+                        ==>tb_canceledNew_admin
+                        ==>tb_detail2-----------------------------------------------------NEW
                     PART II  **ERTL** Brand, Consumer Unit, MSU 
-                        tb_detail2
+                        ==>tb_detail2
                     PART III **EHT2** UPC changes
-                        tb_GTINmfg
+                        ==>tb_GTINmfg
                     PART IV  **EVND** Vendor Changes
                         deprecated vendors table
                      
@@ -232,7 +233,9 @@ Notes:              PART I   **EHTS** SKU changes (hotsheets)
                                 vc_BrandName            = '#BrandName#',
                                 de_ConsumerUnitQuantity = '#ConsumerUnitQuantity#',
                                 vc_ConsumerUnittext     = '#ConsumerUnittext#',
-                                dt_updatedHOT           = #CreateODBCDateTime(Now())#
+                                dt_updatedHOT           = #CreateODBCDateTime(Now())#, 
+
+                                vc_longTitle            = '#description#'
 
                             WHERE vc_AceStockNumber = '#AceStockNumber#'
                         </CFQUERY>
@@ -256,7 +259,9 @@ Notes:              PART I   **EHTS** SKU changes (hotsheets)
                                 vc_BrandName,
                                 de_ConsumerUnitQuantity,
                                 vc_ConsumerUnittext,
-                                dt_updatedHOT
+                                dt_updatedHOT,  
+
+                                vc_longTitle
                                 )
                             VALUES(
                                 '#AceStockNumber#',
@@ -269,7 +274,9 @@ Notes:              PART I   **EHTS** SKU changes (hotsheets)
                                 '#BrandName#',
                                 '#ConsumerUnitQuantity#',
                                 '#ConsumerUnittext#',
-                                <cfqueryparam cfsqltype="cf_sql_timestamp" value="#Now()#">
+                                <cfqueryparam cfsqltype="cf_sql_timestamp" value="#Now()#">, 
+
+                                '#description#'
                                 )
                         </CFQUERY>
                         <TR ONCLICK="this.style.backgroundColor = 'mistyrose'" ONDBLCLICK="this.style.backgroundColor = 'FFFFFF'">

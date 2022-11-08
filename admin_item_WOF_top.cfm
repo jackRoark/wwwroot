@@ -87,12 +87,24 @@ Notes:
     SELECT 
         *
     FROM tb_detail4
-    WHERE vc_sku = '#thisSKU#'<!--- 
-    -- AND (
-    --     ch_rsc = 'FL01' OR
-    --     ch_rsc = 'AL01' OR
-    --     ch_rsc = 'FL02')  --->
+    WHERE vc_sku = '#thisSKU#'
+    AND (
+        -- ch_rsc = 'FL01' OR
+        ch_rsc = 'AL01' OR
+        ch_rsc = 'FL02')  
 </CFQUERY>
+<CFIF q_detail4.RecordCount EQ 0>
+    <CFQUERY name="q_detail4" datasource="#application.bhs_inventory1#">
+        SELECT 
+            *
+        FROM tb_detail4
+        WHERE vc_sku = '#thisSKU#'<!--- 
+        -- AND (
+        --     ch_rsc = 'FL01' OR
+        --     ch_rsc = 'AL01' OR
+        --     ch_rsc = 'FL02')  --->
+    </CFQUERY>
+</CFIF>    
 
 <CFIF q_detail4.RecordCount EQ 0>   
     <!--- NOT FOUND, show old info------------------------------------------------------------------------------ --->
