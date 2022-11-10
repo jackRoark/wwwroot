@@ -88,21 +88,25 @@ Notes:
         *
     FROM tb_detail4
     WHERE vc_sku = '#thisSKU#'
-    AND (
-        -- ch_rsc = 'FL01' OR
-        ch_rsc = 'AL01' OR
-        ch_rsc = 'FL02')  
+    AND ch_rsc = 'FL02'
 </CFQUERY>
+<!--- if no plant city, then loxley --->
 <CFIF q_detail4.RecordCount EQ 0>
     <CFQUERY name="q_detail4" datasource="#application.bhs_inventory1#">
         SELECT 
             *
         FROM tb_detail4
-        WHERE vc_sku = '#thisSKU#'<!--- 
-        -- AND (
-        --     ch_rsc = 'FL01' OR
-        --     ch_rsc = 'AL01' OR
-        --     ch_rsc = 'FL02')  --->
+        WHERE vc_sku = '#thisSKU#'
+        AND ch_rsc = 'AL02'
+    </CFQUERY>
+</CFIF>    
+<!--- if no loxley, then anywhere --->
+<CFIF q_detail4.RecordCount EQ 0>
+    <CFQUERY name="q_detail4" datasource="#application.bhs_inventory1#">
+        SELECT 
+            *
+        FROM tb_detail4
+        WHERE vc_sku = '#thisSKU#'
     </CFQUERY>
 </CFIF>    
 
@@ -221,7 +225,7 @@ Notes:
         </cfscript>
     </cfoutput>
 
-    <CFIF rscFqty + rscXqty + rscYqty EQ 0>
+    <CFIF rscXqty + rscYqty EQ 0>
         <SCRIPT>
             $(function(){
                 // $('body').css('background-color', 'blue');
@@ -252,9 +256,9 @@ Notes:
                         <TR><TD style="font-size:23px;" class="skuDEsc">#vc_sku#</TD>
                             <TD style="font-size:17px;" class="skuDEsc">#Replace("#vc_shortDesc#", '""',  "&quot;",  "all")#&nbsp;&nbsp;&nbsp;</TD></TR></TABLE>   
                     <cfflush> 
-                    <TABLE class="detail4Table">  
-                        <TR><TD CLASS="hide"></TD>                                  <TD style="border: 1px" CLASS="hide"></TD>                                  <TD style="border: 1px solid black" CLASS="qtys">rsc-Y</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscYqty#</TD></TR>    
-                        <TR><TD style="border: 1px solid black;">eachCost</TD>      <TD style="border: 1px solid black">#cleanFormat(sm_eachCost)#</TD>         <TD style="border: 1px solid black" CLASS="qtys">rsc-F</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscFqty#</TD></TR>          
+                    <TABLE class="detail4Table">  <!--- 
+                        <TR><TD CLASS="hide"></TD>                                  <TD style="border: 1px" CLASS="hide"></TD>                                  <TD style="border: 1px solid black" CLASS="qtys">rsc-Y</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscYqty#</TD></TR>   --->  
+                        <TR><TD style="border: 1px solid black;">eachCost</TD>      <TD style="border: 1px solid black">#cleanFormat(sm_eachCost)#</TD>         <TD style="border: 1px solid black" CLASS="qtys">rsc-Y</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscYqty#</TD></TR>          
                         <TR><TD style="border: 1px solid black">aceRetail</TD>      <TD style="border: 1px solid black">#cleanFormat(sm_aceRetail)#</TD>        <TD style="border: 1px solid black" CLASS="qtys">rsc-X</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscXqty#</TD></TR>          
                         <TR><TD style="border: 1px solid black">level1</TD>         <TD style="border: 1px solid black">#cleanFormat(sm_level1)#</TD>           <TD style="border: 1px solid black">lastPurchaseDate</TD>       <TD style="border: 1px solid black">#ch_lastPurchaseDate#</TD></TR>          
                         <TR><TD style="border: 1px solid black">level2</TD>         <TD style="border: 1px solid black">#cleanFormat(sm_level2)#</TD>           <TD style="border: 1px solid black">expectedArrivalDate</TD>    <TD style="border: 1px solid black">#ch_expectedArrivalDate#</TD></TR>          
