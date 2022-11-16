@@ -35,15 +35,9 @@ Notes:
 </CFIF>
 
 
-<CFINCLUDE TEMPLATE="udf_titleCase.inc">
-<CFINCLUDE TEMPLATE="udf_description.inc"><!--- 
-<CFINCLUDE TEMPLATE="udf_bullets.inc"> --->
-<CFINCLUDE TEMPLATE="udf_getImageSize2.inc">
 <CFINCLUDE TEMPLATE="udf_fixPrice_minUnits.inc">
 <CFINCLUDE TEMPLATE="udf_buildOMtext.inc">
 <CFINCLUDE TEMPLATE="udf_listLeft.inc">
-<CFINCLUDE TEMPLATE="trackMarketing.inc">
-<CFINCLUDE TEMPLATE="udf_keywords.inc">
 <CFINCLUDE TEMPLATE="opa/nextTuesday.inc">
 
 <TITLE>WOF top</TITLE>
@@ -82,7 +76,7 @@ Notes:
     <BODY ONLOAD="document.getElementById('id_text_sku').select();"> --->
 </CFIF>
 
-<!--- MAIN SKU LOOKUP-----------------------------------------------------------------------------------------  --->
+<!--- MAIN SKU LOOKUP---------------------------------------------------------------------------------------------  --->
 <CFQUERY name="q_detail4" datasource="#application.bhs_inventory1#">
     SELECT 
         *
@@ -110,8 +104,8 @@ Notes:
     </CFQUERY>
 </CFIF>    
 
+<!--- NOT FOUND, show old info------------------------------------------------------------------------------ --->
 <CFIF q_detail4.RecordCount EQ 0>   
-    <!--- NOT FOUND, show old info------------------------------------------------------------------------------ --->
     <DIV style="font-weight:bold;font-size:15px"><CFOUTPUT>"#thisSKU#"</CFOUTPUT> NOT FOUND in current database.<!---  !; 
          goto acenet for replacement.   ---><BR>(<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go back</A>)  
      </DIV>
@@ -152,55 +146,28 @@ Notes:
         ORDER BY [dt_tuesdayOrder] DESC
     </CFQUERY>
 
-     <cfif q_detail6.RecordCount GT 0 OR q_longDesc.RecordCount GT 0 OR q_rakTitles.RecordCount GT 0 OR q_wof.RecordCount GT 0>
-                        <TABLE BORDER="0" WIDTH="500">
-                            <TR>
 
-                                <!--- image column ------------------------------------------------------------------------------------------- --->
-                                <TD VALIGN="top" WIDTH="280">
-                                    <br />
-                                    <CFOUTPUT>
-                                        <IMG src="https://images.aceservices.com/#Left(thisSKU,2)#/#Mid(thisSKU,3,2)#/#Trim(thisSKU)#_A.eps_High.jpg" width="100"><BR><BR>
-                                    </CFOUTPUT></TD>
-
-
-                                <!--- detail table  column ------------------------------------------------------------------------------------ --->
-                                <TD VALIGN="top">
-                                 <DIV style="padding-left: 30;padding-top: 20">
-                                    old data:
-                                    <DIV style="padding-left:50; color: blue;">
-                                        <CFOUTPUT query="q_detail6">
-                                            #vc_shortDesc#<BR>
-                                            #vc_gtin#<BR>
-                                            tb6<BR>
-                                        </CFOUTPUT>
-                                        <CFOUTPUT query="q_longDesc">
-                                            #bullet_text#<BR>
-                                            tbld<BR>
-                                        </CFOUTPUT>
-                                        <CFOUTPUT query="q_rakTitles">
-                                            #vc_title_original#<BR>
-                                            tbrt<BR>
-                                        </CFOUTPUT>
-                                        <CFOUTPUT query="q_wof" maxrows="1">
-                                            #replaceNoCase(desc, "not found: ", "")#<BR>
-                                            #Left(date,10)#<BR>
-                                            tbw
-                                        </CFOUTPUT>
-                                    </DIV>
-                                </DIV>
-     
-                                </TD>
-                            </TR>
-                        </TABLE>
-     </cfif>
+<!--- FOUND, show table-------------------------------------------------------------------------------------------- --->    
 <CFELSE>
-    <!--- FOUND, show table---------------------------------------------------------------------------------------- --->
-        <cfscript>
-            rscFqty= 0;
-            rscXqty= 0;
-            rscYqty= 0;
-        </cfscript>
+    <cfscript>
+        rscXqty= 0;
+        rscYqty= 0;
+    </cfscript>
+    <CFQUERY name="q_rscX" datasource="#application.bhs_inventory1#">
+        SELECT si_rscQty from tb_detail4 WHERE ch_rsc = 'AL01' AND vc_sku = '#thisSKU#'
+    </CFQUERY>
+    <CFIF q_rscX.si_rscQty NEQ ''>
+        <CFSET rscXqty = q_rscX.si_rscQty>
+    </CFIF>    
+    <CFQUERY name="q_rscY" datasource="#application.bhs_inventory1#">
+        SELECT si_rscQty from tb_detail4 WHERE ch_rsc = 'FL02' AND vc_sku = '#thisSKU#'
+    </CFQUERY>
+    <CFIF q_rscY.si_rscQty NEQ ''>
+        <CFSET q_rscY = q_rscY.si_rscQty>
+    </CFIF>    
+
+
+
     <cfoutput query="q_detail4">
         <cfscript>
 
@@ -245,9 +212,18 @@ Notes:
                 <CFOUTPUT>
                     <IMG src="https://images.aceservices.com/#Left(q_detail4.vc_sku,2)#/#Mid(q_detail4.vc_sku,3,2)#/#Trim(q_detail4.vc_sku)#_A.eps_High.jpg" width="100"><BR><BR><!--- 
                     <IMG SRC="http://assets.zuhof.com/#Trim(q_detail4.vc_sku)#a.jpg" BORDER="0" WIDTH="100" HEIGHT=""><BR> --->
-                </CFOUTPUT>
-                <B>Open <A HREF="javascript:openAcenet('https://acenet.aceservices.com','win_acenet')">Acenet</A> on the right.</B></TD>
 
+                    <CFSCRIPT>
+                        this_sku  = "8888888";
+                        this_desc = "<A HREF=https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
+                                    q_detail4.vc_sku & 
+                                    "%22%7D target=_blank>acenet</A>";
+                    </CFSCRIPT>
+
+                    <B>Open this SKU in #this_desc#.</B>
+                </CFOUTPUT>
+
+            </TD>
 
             <!--- detail table  column ------------------------------------------------------------------------------------ --->
             <TD VALIGN="top">
