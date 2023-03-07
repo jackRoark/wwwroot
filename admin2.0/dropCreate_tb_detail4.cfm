@@ -109,6 +109,7 @@ Notes:              like this:
             ch_rsc                 char     (4),
             ch_articleStatus       char     (1),
             vc_shortDesc           varchar (50),
+            vc_mfg                 varchar (50),
             si_om                  smallint,
             si_retailUnits         smallint,
 
