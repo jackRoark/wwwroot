@@ -36,6 +36,8 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
             ONCHANGE="location.href='?thisAhole=' + this.options[this.selectedIndex].value;this.disable = true"
             CLASS="select_aholes">
             <OPTION <CFIF SESSION.ahole IS "no_one"> SELECTED </CFIF>VALUE="no_one">(tap here)</OPTION>
+            <OPTION <CFIF SESSION.ahole IS "Marlon">  SELECTED </CFIF>VALUE="Marlon">Howie</OPTION>
+            <OPTION <CFIF SESSION.ahole IS "Eduardo">  SELECTED </CFIF>VALUE="Eduardo">Howie</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Howie">  SELECTED </CFIF>VALUE="Howie">Howie</OPTION>
             <OPTION <CFIF SESSION.ahole IS "KK">     SELECTED </CFIF>VALUE="KK">KK</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Robert"> SELECTED </CFIF>VALUE="Robert">Robert</OPTION>
