@@ -84,7 +84,8 @@ this was supposed to be "1/4/11"!--update database
     BODY{10 10 10 10;font-family:tahoma;font-size:11px}
     TABLE{border-collapse: collapse;}
     TD  {padding:4;font-family:tahoma;font-size:11px;xtext-align:center;border:1px solid gray}
-    .TDmoney{padding:4;font-family:tahoma;font-size:11px;text-align:right}
+    .TDmoney{padding-left:10px; padding-right:4;font-family:tahoma;font-size:11px;text-align:right}
+    .TDlastRetail{padding-left:5;padding-top:5;width:128px}
     .textBox_small,.textBox_smallQOO{font-size:11px;font-family:tahoma;text-align:right;
                             border-left:1px solid black;
                             border-top:1px solid black;
@@ -279,7 +280,7 @@ other action-----other action-----other action-----other action-----other action
     </CFQUERY>
     drei
 </CFIF>
-
+<!--- these two aren't even used, right?
 <!--- when quantity is changed --->
 <CFIF IsDefined("FORM.text_qtyNew")>
     <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
@@ -289,7 +290,6 @@ other action-----other action-----other action-----other action-----other action
     </CFQUERY>
     <CFLOCATION URL="admin_item_WOF_bottom.cfm?##currentOrder#FORM.hidden_position#" ADDTOKEN="No">
 </CFIF>
-
 <!--- when opaRetail & min is changed --->
 <CFIF IsDefined("FORM.text_opaRetail")>
     <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
@@ -299,7 +299,7 @@ other action-----other action-----other action-----other action-----other action
         WHERE pk_orderLineID = #FORM.hidden_pk#
     </CFQUERY>
     <CFLOCATION URL="admin_item_WOF_bottom.cfm?##currentOrder#FORM.hidden_position#" ADDTOKEN="No">
-</CFIF>
+</CFIF> --->
 
 <!--- default: display this week's order*********************************** --->
 <!---
@@ -637,6 +637,9 @@ off --->
                     $("##id_QOO#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
                     $("##id_sku#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
                     $(window.parent.frames["frame_top"].document.location).attr("href","admin_item_WOF_top.cfm?lookup=#vc_sku#");
+                    $("##id_lastRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
+                    // $("##id_lastRetail#CurrentRow#").html('asdf'); works
+                    // document.getElementById('##id_lastRetail#CurrentRow#').innerHTML = 'hi'; doesn't work
                 });
                 $( "##id_QOO#CurrentRow#" ).blur(function() {
                     var thisQOO = $("##id_QOO#CurrentRow#").val();
@@ -697,7 +700,7 @@ off --->
                     $("##id_opaRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
                     $("##id_min#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
                     var thisAceRetail =  $("##id_aceRetail#CurrentRow#").html();
-                    alert(thisAceRetail);
+                    // alert(thisAceRetail);
                     //id_opaRetail#CurrentRow#.val() = thisAceRetail;
                     //turning off $("##id_opaRetail#CurrentRow#").val(thisAceRetail)  ;
                     $("##id_opaRetail#CurrentRow#").select(); //has to go before focus
@@ -732,22 +735,17 @@ off --->
                     $("##id_min#CurrentRow#").focus();
                 });
             </SCRIPT>
-
-            <!--- make past orders read-only ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ --->
-            <CFIF IsDefined("thisOrderIsPast")>
-                $()
-            </CFIF>    
            
             <!--- eachCost ----------------------------- --->
             <TD CLASS="TDmoney">#cleanFormat(sm_eachCost)#</TD>
 
-            <!--- OMcost ----------------------------- --->
-<!---             <TD CLASS="TDmoney">#cleanFormat(sm_OMcost)#</TD>  --->
-
-            <!--- total cost ----------------------------- --->
-<!---             <TD CLASS="TDmoney">#cleanFormat(total_line)#</TD> --->
 <!--- $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ --->
-            <TD NOWRAP>last retail/cost/date</TD>
+            <!--- last retail/cost/date------------------------------------ --->
+            <TD NOWRAP ID="id_lastRetail#CurrentRow#" class="TDlastRetail">
+                <IFRAME width="100%" height="15" frameborder="0" 
+                    marginheight="0" marginwidth="0" 
+                    scrolling="no"
+                    src="admin_WOF_historicalOpaRetails.cfm">insdie iframe</iframe></TD>
 
 
             <!--- delete/move --------------------------------------------- --->
