@@ -5,7 +5,8 @@ Author:         Tony Bilbao (tony@tonybilbao.com)
 Site:           buyhardwaresupplies.com
 Date:           Tony 10/26/14 7:23P Sunday 
 
-Description:    goto this after scanning a barcode
+Description:    ***scan.aceopa.com***
+                goto this after scanning a barcode
 
 Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D';"
 
@@ -172,7 +173,7 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
     </CFSCRIPT> 
 
 
-         ----------------------------------------------------------------------------------------------------------------------------------already in this weeks WOF via UPC?
+         ------------------------------------------------------------------------------------------------already in this weeks WOF via UPC?
     <CFQUERY NAME="q_checkFirst_WOF" DATASOURCE="#application.bhsOrderInfo1#">
         SELECT TOP 1 1
         FROM tb_opaWOF
@@ -180,7 +181,7 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
         AND dt_tuesdayOrder = '#currentTuesday#'
     </CFQUERY>
 
-         ----------------------------------------------------------------------------------------------------------------------------------not in this weeks WOF via UPC, so insert (if not found already there by SKU)
+         ------------------------------------------------------------------------------------------------not in this week's WOF via UPC, so insert (if not found already there by SKU)
     <CFIF q_checkFirst_WOF.RecordCount EQ 0>
                             <!--- first get sku and details with upc, cascading the source (for old UPCs) --->
                             
@@ -206,8 +207,7 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
                                     this_articleStatus    = q_checkFirst_tbDetail4_rscF.ch_articleStatus;
                                     this_lastPurchaseDate = q_checkFirst_tbDetail4_rscF.ch_lastPurchaseDate;
 
-                                 // this_aceRetail        = q_checkFirst_tbDetail4_rscF.sm_aceRetail;
-                                    this_aceRetail        = q_checkFirst_tbDetail4_rscF.sm_level1;
+                                    this_aceRetail        = q_checkFirst_tbDetail4_rscF.sm_level2;
                                     this_eachCost         = q_checkFirst_tbDetail4_rscF.sm_eachCost;          
                                 </CFSCRIPT>
                              -------------------------------------------------------------------------------------------------not in tb4, so data from older WOFs, tb6, tb3, tb2, tb1
@@ -356,8 +356,6 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
 
 
 
-
-
                             <!--- now that there's a value for sku, check if it had already been entered manually --->
                             <CFQUERY NAME="q_checkFirst" DATASOURCE="#application.bhsOrderInfo1#" MAXROWS="1">
                                 SELECT TOP 1 *
@@ -408,6 +406,7 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
                                     <CFSET this_vcMin = q_min.vc_min>
                                 </CFIF>
                                 <CFQUERY NAME="i_opaWOF" DATASOURCE="#application.bhsOrderInfo1#">
+                                    -- remember, this is inserting after a scan
                                     INSERT INTO tb_opaWOF(            
                                         vc_sku,
                                         vc_desc,
