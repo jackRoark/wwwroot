@@ -124,9 +124,9 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
     <BODY ONLOAD=refreshAt(8,00,0)>
 </CFIF>    
 
-<!--- when 'add' is attempted ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    
-ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    
-ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    --->
+<!--- when 'add' is attempted from admin_item_WOF_top.cfm    ADD    ADD    ADD    ADD    ADD     ADD   
+ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    
+ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD       --->
 <CFIF IsDefined("FORM.hidden_sku_add")>
     <CFIF Now() GT thisOrdersDeadline1055>
         <DIV style="background-color:yellow;padding:50;">
@@ -212,6 +212,7 @@ ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    A
                 <CFSET this_vcMin = q_min.vc_min>
             </CFIF>
             <CFQUERY NAME="i_opaWOF" DATASOURCE="#application.bhsOrderInfo1#">
+                -- remember, this is inserting after an add from the top
                 INSERT INTO tb_opaWOF(
                      vc_sku,
                      in_qty,
@@ -232,7 +233,7 @@ ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    A
                       #FORM.hidden_OM_add#,
                       #FORM.hidden_this_OMcost_add#,
                       #FORM.hidden_eachCost_add#,
-                      <!--- level1 value was assigned to this var --->
+                      <!--- level2 value was assigned to this var --->
                       #FORM.hidden_aceRetail_add#,
                       '#this_vcMin#'
                     )
@@ -396,44 +397,6 @@ DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUER
     </CFQUERY>
 </CFIF> --->
 
-
-<!--- order total $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$--->
-<!--- <CFQUERY NAME="q_WOF_math" DATASOURCE="#application.bhsOrderInfo1#">
-    SELECT SUM(in_qty / in_om * sm_OMcost) AS orderTotal
-    FROM tb_opaWOF
-    WHERE dt_tuesdayOrder = '#tuesdayOrder#'
-    AND (b_moved <> 1 OR b_moved IS NULL)
-</CFQUERY>
-<CFIF q_WOF_math.orderTotal EQ "">
-    <CFSET orderTotal = 0>
-<CFELSE>
-    <CFSET orderTotal = q_WOF_math.orderTotal>
-</CFIF> ---><!--- 
-<CFQUERY NAME="q_WOF_math_movedOut" DATASOURCE="#application.bhsOrderInfo1#">
-    SELECT SUM(in_qty / in_om * sm_OMcost) AS orderTotal
-    FROM tb_opaWOF<!---
-    WHERE dt_tuesdayOrder = '#tuesdayOrder#' --->
-    WHERE 1 = 1
-    AND b_moved= 1
-</CFQUERY>
-<CFIF q_WOF_math_movedOut.orderTotal EQ "">
-    <CFSET orderTotal_movedOut = 0>
-<CFELSE>
-    <CFSET orderTotal_movedOut = q_WOF_math_movedOut.orderTotal>
-</CFIF>
-<CFSCRIPT>
-    orderSubTotal   = orderTotal;
-    stockReserve  = 0;
-    quikrete        = 0;
-    aljoma          = 0;
-    danco           = 0;
-    primeSource     = 0;
-    bluelinx        = 0;
-    lastWeekOverage = 0;
-    other           = stockReserve + quikrete + aljoma + danco + primeSource + bluelinx + lastWeekOverage;
-    orderTotal      = orderSubTotal + other;
-</CFSCRIPT> --->
-
 <!--- dates table---------------------------------------------------------- --->
 <CFQUERY NAME="q_tuesdays" DATASOURCE="#application.bhsOrderInfo1#" CACHEDWITHIN="#CreateTimeSpan(1,0,0,0)#">
     SELECT DISTINCT dt_tuesdayOrder
@@ -565,15 +528,17 @@ table   table   table   table   table   table   table   table   table   table   
     padding-top: 100px;
     }
 </STYLE>
-<!--- lock past orders' tables-------------------------------------------------------------------------- --->
+<!--- lock past orders' tables--------------------------------------------- --->
 <!--- thisOrdersDeadline = tuesdayOrder + 11a --->
 <!--- moved to top --->
 
-<!--- only show this for past orders, to prevent editing before tney get switched off --->
+<!--- only show this for past orders, to prevent editing before they get switched 
+off --->
 <CFIF Now() GT thisOrdersDeadline1055>
     <DIV CLASS="id_oneSec" Xstyle="display:none;">one sec...</DIV>
 </CFIF>
 <TABLE CELLPADDING="0" CELLSPACING="0" ID="id_table_main" style="display:none;">
+    <!--- start top row======================================================================== --->
     <TR>
         <TD><A HREF="?sortSKU">sku</A></TD>
         <TD>min</TD>
@@ -585,21 +550,22 @@ table   table   table   table   table   table   table   table   table   table   
             date<BR>inserted<BR>
             <A HREF="?sortDateA">asc</A>
             <A HREF="admin_item_WOF_bottom.cfm?sortDateD">desc</A></TD>
-        <TD align="right">opa retail</TD>
+        <TD align="right">opaRetail</TD>
         <TD>min</TD>
     <CFIF tuesdayOrder GT '05/30/19'>
-        <TD  align="right" TITLE='formerly "ace retail"' bgcolor="aliceblue">level1</TD>
+        <TD  align="right" bgcolor="#FDF2D3">level2</TD>
     <CFELSE>
         <TD  align="right" TITLE='chaged to level1 on 5/30/19' bgcolor="white">ace retail</TD>
     </CFIF>    
         <TD align="right"><A HREF="?sortEachCost">each cost</A></TD>
-        <TD align="right">OM cost</TD>
-        <TD>total cost</TD>
-        <TD NOWRAP><!--- <SPAN STYLE="color:red">delete</SPAN>/<BR><SPAN STYLE="color:orange"><U>M</U></SPAN>ove out ---></TD>
+        <TD NOWRAP>last<BR>opaRetail/cost (date)</TD>
+        <TD NOWRAP><!--- <SPAN STYLE="color:red">delete</SPAN>/<BR><SPAN 
+        STYLE="color:orange"><U>M</U></SPAN>ove out ---></TD>
         <TD><A HREF="?sortAhole">ahole</A></TD>
         <TD ALIGN="center">line<BR>#</TD><!--- 
         <TD>canceled?</TD> --->
     </TR>
+    <!--- end top row========================================================================== --->
     <CFLOOP QUERY="q_WOF">
         <CFSET total_line = 0>
 
@@ -609,13 +575,14 @@ table   table   table   table   table   table   table   table   table   table   
         <CFSET thisTabIndex_QOO       = CurrentRow & "2">
 
         <CFOUTPUT>
-            <!--- for otherVendors --->
+            <!--- for otherVendors----------------------------------------- --->
             <CFIF isDefined("URL.otherVendors") IS true>
                 <CFSET q_WOF.vc_sku = vc_GTIN>
             <CFELSEIF isDefined("URL.expiredBinTags")>                
                 <CFSET q_WOF.vc_sku = "?">           
                 <CFSET q_WOF.vc_desc = vc_GTIN>
             </CFIF>
+    <!--- start subsequent rows================================================================ --->
             <TR ONCLICK="this.style.backgroundColor = 'ffffc0'" ONDBLCLICK="this.style.backgroundColor = 'FFFFFF'" 
             <CFSET listOfSeconds = "188187,188223,188218,188219,188252,188254,188253,188222,188220,188221,188255,188256">
             <CFIF vc_ahole EQ "was in 12/20">
@@ -626,11 +593,12 @@ table   table   table   table   table   table   table   table   table   table   
                 STYLE = "background-color:##ffffc0;"
             </CFIF>  
                 >
-            <!--- SKU ----------------------------- --->
+            <!--- SKU ----------------------------------------------------- --->
             <TD ID="id_sku#CurrentRow#"<CFIF isDefined("URL.otherVendors") IS true> ALIGN="right"</CFIF>><<CFIF isDefined("URL.expiredBinTags")>x</CFIF>A HREF="admin_item_WOF_top.cfm?lookup=#vc_sku#" TARGET="frame_top" STYLE="color:black" 
             Xtabindex="#thisTabIndex_sku#">#vc_sku#</A></TD>
 
-            <!--- min ---------------------------- ---><!--- 
+            <!--- min ----------------------------------------------------- --->
+            <!--- 
             <CFIF vc_sku EQ "8888888" OR vc_min >
                 <CFSET this_vcMin = "">
             <CFELSE>
@@ -645,16 +613,16 @@ table   table   table   table   table   table   table   table   table   table   
                 </CFIF> --->
                 >
                 #vc_min#</TD>
-            <!--- QOH ---------------------------- --->
+            <!--- QOH ----------------------------------------------------- --->
             <TD align=center>#in_QOH#</TD>
 
-            <!--- OM ---------------------------- --->            
+            <!--- OM ------------------------------------------------------ --->            
             <TD STYLE="color:gray" align=center>#in_OM#</TD>
 
-            <!--- QOO ---------------------------- --->
+            <!--- QOO (input 1of3)----------------------------------------- --->
             <xFORM>
             <TD ID="id_cellWithQOO" CLASS="class_cellWithQOO">
-                <INPUT TYPE="Text" NAME="text_qtyNew" VALUE="#in_qty#" CLASS="textBox_smallQOO" ####################################################
+                <INPUT TYPE="Text" NAME="text_qtyNew" VALUE="#in_qty#" CLASS="textBox_smallQOO" 
                 STYLE="width:28"
                 TABINDEX="#thisTabIndex_QOO#"
                 ID="id_QOO#currentRow#">
@@ -662,6 +630,8 @@ table   table   table   table   table   table   table   table   table   table   
                 <INPUT TYPE="Hidden" NAME="hidden_pk" VALUE="#pk_orderLineID#">
                 <INPUT TYPE="Hidden" NAME="hidden_position" VALUE="#CurrentRow#">
             </xFORM>
+            <!--- send QOO to admin_WOF_ajax_insertUpdate to UPDATE in_qty $$$$$$$$$$$$$$$$$$$$$$$$$
+            $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$--->
             <SCRIPT>
                 $( "##id_QOO#CurrentRow#" ).focus(function() {
                     $("##id_QOO#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
@@ -682,33 +652,29 @@ table   table   table   table   table   table   table   table   table   table   
                 });
             </SCRIPT>
 
-            <!--- desc ----------------------------- --->
+            <!--- desc ---------------------------------------------------- --->
             <TD STYLE="white-space: nowrap;">#vc_desc#</TD>
 
-            <!--- date inserted ----------------------------- --->
+            <!--- date inserted ------------------------------------------- --->
             <TD STYLE="text-align:center;font-size:10px;color:gray;white-space: nowrap;">
                 #DateFormat(dt_lineInserted,"m/d")#
                 #TimeFormat(dt_lineInserted,"hMMt")#</SPAN></TD>
 
-            <!--- opaRetail ---------------------------- --->
+            <!--- opaRetail (input 2of3)----------------------------------- --->
             <xFORM>
             <TD ID="id_cellWithOpaRetail" CLASS="class_opaRetailAndMin">
-                <INPUT TYPE="Text" VALUE="#vc_opaRetail#" CLASS="textBox_small" ####################################################
+                <INPUT TYPE="Text" VALUE="#vc_opaRetail#" CLASS="textBox_small" 
                 STYLE="width:70"
                 MAXLENGTH="12"
                 TABINDEX="#thisTabIndex_opaRetail#"
                 ID="id_opaRetail#CurrentRow#">
             </TD>
-            <!--- min ---------------------------- --->
-             <TD ID="id_cellWithMin" CLASS="class_opaRetailAndMin"><!--- 
-                <CFIF vc_min EQ "0" OR vc_sku EQ "8888888" OR vc_min EQ "N">
-                    <CFSET vc_min2 = "">
-                <CFELSE>
-                    <CFSET vc_min2 = "#vc_min#">
-                </CFIF>     --->
+
+            <!--- min (input 3of3)----------------------------------------- --->
+             <TD ID="id_cellWithMin" CLASS="class_opaRetailAndMin">
                 <INPUT TYPE="Text" 
                 VALUE="#vc_min#" 
-                CLASS="textBox_small" ####################################################
+                CLASS="textBox_small" 
                 STYLE="width:18;text-align:center"                 
                 MAXLENGTH="2"
                 TABINDEX="#thisTabIndex_min#"
@@ -718,22 +684,20 @@ table   table   table   table   table   table   table   table   table   table   
                 ID="id_hidden_pk#CurrentRow#">                
                 <INPUT TYPE="Hidden" NAME="hidden_position" VALUE="#CurrentRow#">
             </xFORM>
-            <!--- ace retail ----------------------------- --->
-            <CFIF tuesdayOrder GT '05/30/19'>
-                <TD CLASS="TDmoney" TITLE="Click to accept 'level1' as opa retail."     bgcolor="aliceblue"><SPAN 
-            <CFELSE>
-                <TD CLASS="TDmoney" TITLE="Click to accept 'ace retail' as opa retail." bgcolor="white"><SPAN 
-            </CFIF>    
-                ID="id_aceRetail#CurrentRow#">#DecimalFormat(sm_aceRetail)#</SPAN><DIV 
+
+            <!--- level2 (formerly ace retail, level1)--------------------- --->
+            <TD CLASS="TDmoney" TITLE="Click to accept 'level2' as opa retail."
+                bgcolor="##FDF2D3"><SPAN ID="id_aceRetail#CurrentRow#">#DecimalFormat(sm_aceRetail)#</SPAN><DIV 
                 ID=stage#CurrentRow# style="position:absolute;left:-1000px"></DIV></TD>
            
-            <!--- send to admin_WOF_ajax_insertUpdate.cfm$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ --->
+            <!--- send opaRetail, min to admin_WOF_ajax_insertUpdate.cfm to UPDATE vc_min, vc_opaRetail
+            $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ --->
             <SCRIPT>
                 $( "##id_opaRetail#CurrentRow#" ).focus(function() {
                     $("##id_opaRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
                     $("##id_min#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
                     var thisAceRetail =  $("##id_aceRetail#CurrentRow#").html();
-                    //alert(thisAceRetail);
+                    alert(thisAceRetail);
                     //id_opaRetail#CurrentRow#.val() = thisAceRetail;
                     //turning off $("##id_opaRetail#CurrentRow#").val(thisAceRetail)  ;
                     $("##id_opaRetail#CurrentRow#").select(); //has to go before focus
@@ -755,8 +719,7 @@ table   table   table   table   table   table   table   table   table   table   
                     $("##id_min#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
                 });
             </SCRIPT>
-
-            <!--- make aceRetail the opaRetail ````````````````````````````````````````````````````````````` --->
+            <!--- make level2 (formerly ace retail, level1 ) the opaRetail $$$$$$$$$$$$$$$$$$$$ --->
             <SCRIPT>
                 $("##id_aceRetail#CurrentRow#").click(function () {
                     var thisAceRetail =  $(this).html();
@@ -775,18 +738,19 @@ table   table   table   table   table   table   table   table   table   table   
                 $()
             </CFIF>    
            
-
-
             <!--- eachCost ----------------------------- --->
             <TD CLASS="TDmoney">#cleanFormat(sm_eachCost)#</TD>
 
             <!--- OMcost ----------------------------- --->
-            <TD CLASS="TDmoney">#cleanFormat(sm_OMcost)#</TD> 
+<!---             <TD CLASS="TDmoney">#cleanFormat(sm_OMcost)#</TD>  --->
 
             <!--- total cost ----------------------------- --->
-            <TD CLASS="TDmoney">#cleanFormat(total_line)#</TD>
+<!---             <TD CLASS="TDmoney">#cleanFormat(total_line)#</TD> --->
+<!--- $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ --->
+            <TD NOWRAP>last retail/cost/date</TD>
 
-            <!--- delete/move ----------------------------- --->
+
+            <!--- delete/move --------------------------------------------- --->
             <TD ALIGN="center"><!--- 
                 <A NAME="currentOrder#CurrentRow#">
                 <A HREF="?delete=#pk_orderLineID###currentOrder#CurrentRow#" STYLE="font-weight:bold;color:red" 
@@ -796,10 +760,10 @@ table   table   table   table   table   table   table   table   table   table   
                 <A HREF="?moveOut=#pk_orderLineID###currentOrder#CurrentRow#" STYLE="font-weight:bold;color:orange" 
                 TITLE="Move out of this week's order, but don't delete from database" ID="id_M" CLASS="class_M">M</A></TD>
 
-            <!--- ahole ----------------------------- --->
-            <TD>#vc_ahole#</TD>
+            <!--- ahole --------------------------------------------------- --->
+            <TD NOWRAP>#vc_ahole#</TD>
 
-            <!--- line # ----------------------------- --->
+            <!--- line # -------------------------------------------------- --->
             <TD ALIGN="center">#CurrentRow#</TD><!--- 
             <TD><CFIF ch_articleStatus NEQ "A" AND ch_articleStatus NEQ "A">#ch_articleStatus#</CFIF></TD> --->
         </TR>

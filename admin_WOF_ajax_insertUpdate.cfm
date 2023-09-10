@@ -21,16 +21,16 @@ Notes:          still need to do validation
     <CFDUMP VAR="#FORM.json_opaRetail#">
     <CFDUMP VAR="#FORM.json_min#">
     <CFDUMP VAR="#FORM.json_pk#"> --->
-<CFEXIT>
+    <CFEXIT>
 <CFELSEIF IsDefined("FORM.json_QOO")>
     <!--- boss enters qty------------ --->
-        <CFQUERY NAME="u_WOF" DATASOURCE="#application.bhsOrderInfo1#"<!---  RESULT="result__u_WOF" --->>
-            UPDATE tb_opaWOF
-            SET in_qty     = #Trim(FORM.json_QOO)#
-            WHERE pk_orderLineID = #FORM.json_pk#
-        </CFQUERY><!--- 
+    <CFQUERY NAME="u_WOF" DATASOURCE="#application.bhsOrderInfo1#"<!---  RESULT="result__u_WOF" --->>
+        UPDATE tb_opaWOF
+        SET in_qty     = #Trim(FORM.json_QOO)#
+        WHERE pk_orderLineID = #FORM.json_pk#
+    </CFQUERY><!--- 
     <CFDUMP VAR="#result__u_WOF#"> --->
-<CFEXIT>
+    <CFEXIT>
 <CFELSE>
 
     EWRROR

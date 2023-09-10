@@ -233,16 +233,16 @@ Notes:
                             <TD style="font-size:17px;" class="skuDEsc">#Replace("#vc_shortDesc#", '""',  "&quot;",  "all")#&nbsp;&nbsp;&nbsp;</TD></TR></TABLE>   
                     <cfflush> 
                     <TABLE class="detail4Table">  <!--- 
-                        <TR><TD CLASS="hide"></TD>                                  <TD style="border: 1px" CLASS="hide"></TD>                                  <TD style="border: 1px solid black" CLASS="qtys">rsc-Y</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscYqty#</TD></TR>   --->  
-                        <TR><TD style="border: 1px solid black;">eachCost</TD>      <TD style="border: 1px solid black">#cleanFormat(sm_eachCost)#</TD>         <TD style="border: 1px solid black" CLASS="qtys">rsc-Y</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscYqty#</TD></TR>          
-                        <TR><TD style="border: 1px solid black">aceRetail</TD>      <TD style="border: 1px solid black">#cleanFormat(sm_aceRetail)#</TD>        <TD style="border: 1px solid black" CLASS="qtys">rsc-X</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscXqty#</TD></TR>          
-                        <TR><TD style="border: 1px solid black">level1</TD>         <TD style="border: 1px solid black">#cleanFormat(sm_level1)#</TD>           <TD style="border: 1px solid black">lastPurchaseDate</TD>       <TD style="border: 1px solid black">#ch_lastPurchaseDate#</TD></TR>          
-                        <TR><TD style="border: 1px solid black">level2</TD>         <TD style="border: 1px solid black">#cleanFormat(sm_level2)#</TD>           <TD style="border: 1px solid black">expectedArrivalDate</TD>    <TD style="border: 1px solid black">#ch_expectedArrivalDate#</TD></TR>          
-                        <TR><TD style="border: 1px solid black">ahCom</TD>          <TD style="border: 1px solid black">#cleanFormat(sm_ahCom)#</TD>            <TD style="border: 1px solid black">l x w x h</TD>              <TD style="border: 1px solid black" class="rightPad">#dc_length# x #dc_width# x #dc_height#</TD></TR>          
-                        <TR><TD style="border: 1px solid black">articleStatus</TD>  <TD style="border: 1px solid black">#ch_articleStatus#</TD>                 <TD style="border: 1px solid black">cubic</TD>                  <TD style="border: 1px solid black">#dc_cubic#</TD></TR> 
-                        <TR><TD style="border: 1px solid black">om</TD>             <TD style="border: 1px solid black">#si_om#</TD>                            <TD style="border: 1px solid black">weight</TD>                 <TD style="border: 1px solid black">#dc_weight#</TD></TR>            
-                        <TR><TD style="border: 1px solid black">retailUnits</TD>    <TD style="border: 1px solid black">#si_retailUnits#</TD>                   <TD style="border: 1px solid black">velocity</TD>               <TD style="border: 1px solid black">#ch_velocity#</TD></TR>                 
-                        <TR><TD style="border: 1px solid black">GTIN</TD>           <TD style="border: 1px solid black" class="rightPad">#vc_GTIN#</TD>         <TD style="border: 1px solid black">countryOfOrigin</TD>        <TD style="border: 1px solid black">#ch_countryOfOrigin#</TD></TR>             
+                        <TR><TD CLASS="hide"></TD>                                                <TD style="border: 1px" CLASS="hide"></TD>                                              <TD style="border: 1px solid black" CLASS="qtys">rsc-Y</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscYqty#</TD></TR>   --->  
+                        <TR><TD style="border: 1px solid black;">eachCost</TD>                    <TD style="border: 1px solid black">#cleanFormat(sm_eachCost)#</TD>                     <TD style="border: 1px solid black" CLASS="qtys">rsc-Y</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscYqty#</TD></TR>          
+                        <TR><TD style="border: 1px solid black">aceRetail</TD>                    <TD style="border: 1px solid black">#cleanFormat(sm_aceRetail)#</TD>                    <TD style="border: 1px solid black" CLASS="qtys">rsc-X</TD>     <TD style="border: 1px solid black" CLASS="qtys">#rscXqty#</TD></TR>          
+                        <TR><TD style="border: 1px solid black">level1</TD>                       <TD style="border: 1px solid black">#cleanFormat(sm_level1)#</TD>                       <TD style="border: 1px solid black">lastPurchaseDate</TD>       <TD style="border: 1px solid black">#ch_lastPurchaseDate#</TD></TR>          
+                        <TR><TD style="border: 1px solid black;background-color:##FDF2D3">level2</TD><TD style="border: 1px solid black;background-color:##FDF2D3">#cleanFormat(sm_level2)#</TD><TD style="border: 1px solid black">expectedArrivalDate</TD>    <TD style="border: 1px solid black">#ch_expectedArrivalDate#</TD></TR>          
+                        <TR><TD style="border: 1px solid black">ahCom</TD>                        <TD style="border: 1px solid black">#cleanFormat(sm_ahCom)#</TD>                        <TD style="border: 1px solid black">l x w x h</TD>              <TD style="border: 1px solid black" class="rightPad">#dc_length# x #dc_width# x #dc_height#</TD></TR>          
+                        <TR><TD style="border: 1px solid black">articleStatus</TD>                <TD style="border: 1px solid black">#ch_articleStatus#</TD>                             <TD style="border: 1px solid black">cubic</TD>                  <TD style="border: 1px solid black">#dc_cubic#</TD></TR> 
+                        <TR><TD style="border: 1px solid black">om</TD>                           <TD style="border: 1px solid black">#si_om#</TD>                                        <TD style="border: 1px solid black">weight</TD>                 <TD style="border: 1px solid black">#dc_weight#</TD></TR>            
+                        <TR><TD style="border: 1px solid black">retailUnits</TD>                  <TD style="border: 1px solid black">#si_retailUnits#</TD>                               <TD style="border: 1px solid black">velocity</TD>               <TD style="border: 1px solid black">#ch_velocity#</TD></TR>                 
+                        <TR><TD style="border: 1px solid black">GTIN</TD>                         <TD style="border: 1px solid black" class="rightPad">#vc_GTIN#</TD>                     <TD style="border: 1px solid black">countryOfOrigin</TD>        <TD style="border: 1px solid black">#ch_countryOfOrigin#</TD></TR>             
                     </TABLE>
                 </CFOUTPUT>
 
@@ -264,6 +264,7 @@ Notes:
                             <INPUT TYPE="Submit" VALUE="look up">
                         </FORM>
                         <DIV style="padding-top:8px">
+                        <!--- send asfd, asfd to admin_item_WOF_bottom.cfm to INSERT/UPDATE in tb_opaWOF --->
                         <FORM METHOD="post" ACTION="admin_item_WOF_bottom.cfm" NAME="form_add" TARGET="frame_bottom" ONSUBMIT="return validateOM()" style="display: inline">
                             Qty:<INPUT TYPE="text" NAME="text_qty" ID="id_text_qty" VALUE="#Trim(si_om)#"
                             STYLE="width:40;font-size:10px;font-family:verdana" ONCLICK="this.select()" MAXLENGTH="3">
@@ -272,11 +273,14 @@ Notes:
                             <INPUT TYPE="Hidden" NAME="hidden_sku_add"          VALUE="#Trim(vc_sku)#">
                             <INPUT TYPE="Hidden" NAME="hidden_OM_add"           VALUE="#Trim(si_om)#">
                             <INPUT TYPE="Hidden" NAME="hidden_desc_add"         VALUE="#Replace("#vc_shortDesc#", '""',  '&quot;',  "all")#">
-                            <INPUT TYPE="Hidden" NAME="hidden_eachCost_add"     VALUE="#Trim(sm_eachCost)#"><!--- 
+                            <INPUT TYPE="Hidden" NAME="hidden_eachCost_add"     VALUE="#Trim(sm_eachCost)#">
+                            <!--- ------------------------------------------------------------------
                             5/30/19 4:32A Thursday
                             only had to change from ace retail to level1 here and in table column 
-                            header --- no...also when scanned --->
-                            <INPUT TYPE="Hidden" NAME="hidden_aceRetail_add"    VALUE="#Trim(sm_level1)#">
+                            header-->no...also when scanned 
+                            9/10/23 6:10A Sunday
+                            now it's level2-------------------------------------------------------->
+                            <INPUT TYPE="Hidden" NAME="hidden_aceRetail_add"    VALUE="#Trim(sm_level2)#">
 
                             <INPUT TYPE="Submit" VALUE="add" 
                                 ONCLICK="document.getElementById('id_text_sku').focus();
