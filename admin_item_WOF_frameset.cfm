@@ -40,7 +40,7 @@ which is WOF's new home.<BR><BR>
 		    alert("You should use Internet Explorer instead of this browser for WOF.")
 		}*/
     </SCRIPT>
-<FRAMESET ROWS="260,*">
+<FRAMESET ROWS="260,*" border=1>
     <FRAME NAME="frame_top"    ID="frame_top"    SRC="admin_item_WOF_top.cfm"    MARGINWIDTH="0" MARGINHEIGHT="0" SCROLLING="auto" FRAMEBORDER="1">
     <FRAME NAME="frame_bottom" ID="frame_bottom" SRC="admin_item_WOF_bottom.cfm" MARGINWIDTH="0" MARGINHEIGHT="0" SCROLLING="auto" FRAMEBORDER="0">
 </FRAMESET>

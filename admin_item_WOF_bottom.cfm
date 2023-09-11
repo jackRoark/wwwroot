@@ -81,11 +81,11 @@ this was supposed to be "1/4/11"!--update database
 
 <TITLE>WOF bottom</TITLE>
 <STYLE>
-    BODY{10 10 10 10;font-family:tahoma;font-size:11px}
+    BODY{100 10 10 10;font-family:tahoma;font-size:11px}
     TABLE{border-collapse: collapse;}
     TD  {padding:4;font-family:tahoma;font-size:11px;xtext-align:center;border:1px solid gray}
     .TDmoney{padding-left:10px; padding-right:4;font-family:tahoma;font-size:11px;text-align:right}
-    .TDlastRetail{padding-left:5;padding-top:5;width:128px}
+    .TDlastRetail{padding-left:5;padding-top:5;width:142px}
     .textBox_small,.textBox_smallQOO{font-size:11px;font-family:tahoma;text-align:right;
                             border-left:1px solid black;
                             border-top:1px solid black;
@@ -412,7 +412,7 @@ DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUER
 </CFQUERY>
 <TABLE CELLPADDING="0" CELLSPACING="0" BORDER="0" WIDTH="560" BGCOLOR="White">
     <TR>
-        <TD <!--- STYLE="color:charcoal;font-weight:bold;padding-right:20;font-size:13px;" --->>
+        <TD STYLE="color:charcoal;font-weight:bold;padding-right:20;font-size:13px;">
 
             <TABLE CELLPADDING="0" CELLSPACING="0" BORDER="0">
                 <TR>
@@ -558,7 +558,7 @@ off --->
         <TD  align="right" TITLE='chaged to level1 on 5/30/19' bgcolor="white">ace retail</TD>
     </CFIF>    
         <TD align="right"><A HREF="?sortEachCost">each cost</A></TD>
-        <TD NOWRAP>last<BR>opaRetail/cost (date)</TD>
+        <TD NOWRAP>last opaRetail<span style=color:blue>/cost</span> (date)</TD>
         <TD NOWRAP><!--- <SPAN STYLE="color:red">delete</SPAN>/<BR><SPAN 
         STYLE="color:orange"><U>M</U></SPAN>ove out ---></TD>
         <TD><A HREF="?sortAhole">ahole</A></TD>
@@ -637,9 +637,10 @@ off --->
                     $("##id_QOO#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
                     $("##id_sku#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
                     $(window.parent.frames["frame_top"].document.location).attr("href","admin_item_WOF_top.cfm?lookup=#vc_sku#");
-                    $("##id_lastRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                    // $("##id_lastRetail#CurrentRow#").html('asdf'); works
+                    // $("##id_lastRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"}); works
+                    // $("##id_lastRetail#CurrentRow#").innerHTML('asdf'); doesn't works
                     // document.getElementById('##id_lastRetail#CurrentRow#').innerHTML = 'hi'; doesn't work
+                    // $("##id_lastRetail#CurrentRow#").html('asdf'); works
                 });
                 $( "##id_QOO#CurrentRow#" ).blur(function() {
                     var thisQOO = $("##id_QOO#CurrentRow#").val();
@@ -742,10 +743,11 @@ off --->
 <!--- $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ --->
             <!--- last retail/cost/date------------------------------------ --->
             <TD NOWRAP ID="id_lastRetail#CurrentRow#" class="TDlastRetail">
+                <!--- width managed in style css --->
                 <IFRAME width="100%" height="15" frameborder="0" 
                     marginheight="0" marginwidth="0" 
                     scrolling="no"
-                    src="admin_WOF_historicalOpaRetails.cfm">insdie iframe</iframe></TD>
+                    src="admin_WOF_historicalOpaRetails.cfm?thisSKU=#vc_sku#&thisTuesdayOrder=#dateFormat(tuesdayOrder, "m/d/yy")#">insdie iframe</iframe></TD>
 
 
             <!--- delete/move --------------------------------------------- --->
