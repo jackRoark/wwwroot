@@ -28,8 +28,8 @@ Notes:          still need to do validation
         UPDATE tb_opaWOF
         SET in_qty     = #Trim(FORM.json_QOO)#
         WHERE pk_orderLineID = #FORM.json_pk#
-    </CFQUERY>
-    <CFDUMP VAR="#result__u_WOF#">
+    </CFQUERY><!--- 
+    <CFDUMP VAR="#result__u_WOF#"> --->
     <CFEXIT>
 <CFELSE>
 
