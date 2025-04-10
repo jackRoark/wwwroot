@@ -89,8 +89,11 @@ Description:    download stock reserve (SR) and master cross reference (MD) from
 
             <!--- drop tables, no, empty them (does both, actually) --------------------------->
             <CFQUERY NAME="q_drop" DATASOURCE="#application.bhsOrderInfo1#">
-                DELETE FROM tb_SR_current
-                DELETE FROM tb_MD_current
+                -- IF OBJECT_ID('tb_SR_current', 'U') IS NOT NULL --I had only used this when I was testing a lot. I want to raise the error otherwise
+                DELETE FROM tb_SR_current;
+
+                -- IF OBJECT_ID('tb_MD_current', 'U') IS NOT NULL --I had only used this when I was testing a lot. I want to raise the error otherwise
+                DELETE FROM tb_MD_current;
             </CFQUERY>
 
             <!--- bcp ------------------------------------------------------------------------->
