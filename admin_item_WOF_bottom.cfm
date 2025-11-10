@@ -74,7 +74,7 @@ this was supposed to be "1/4/11"!--update database
 
 <CFSET MDthursdayMorning_day   = DateAdd("d",2 ,tuesdayOrder)><!--- 2 days after tue: thu ---><!--- 
 <CFSET MDthursdayMorning_day   = DateAdd("d",5 ,tuesdayOrder)> ---><!--- 4 days after tue: sat (christmas) --->
-<CFSET MDthursdayMorning_hour  = DateAdd("h",5 ,MDthursdayMorning_day)><!--- 8a thu morning: print MD -->changed it to 5a --->
+<CFSET MDthursdayMorning_hour  = DateAdd("h",8 ,MDthursdayMorning_day)><!--- 8a thu morning: print MD -->changed it to 5a --->
 <CFSET thisOrdersDeadline1055  = DateAdd("n",-5,thisOrdersDeadline)><!--- 1055a on tue --->
 
 
