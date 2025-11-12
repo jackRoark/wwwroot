@@ -5,7 +5,8 @@ Author:             Tony Bilbao (tbilbao@BuyHardwareSupplies.com)
 Site:               buyHardwareSupplies.com
 Date:
 
-Description:
+Description:        look up sku
+                    send sku, qty to form in admin_item_WOF_bottom
 
 Notes:
 
