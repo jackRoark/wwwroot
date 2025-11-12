@@ -4,34 +4,21 @@ Template:           admin_item_WOF_bottom.cfm
 Author:             Tony Bilbao (tony@tonybilbao.com)
 Site:               opa
 Date:               2/22/2009
- 
+
+Description:        bottom of ***wof.aceopa.com***
+                    INSERT INTO tb_opaWOF
 
 Notes:              5/30/19 4:14A Thursday
                     level1 replacing aceRetail
 
 =========================================================================== --->
-<!---
-<CFINCLUDE TEMPLATE="notPublic.inc">
-<CFIF NOT IsDefined("SESSION.papLoggedIn")>
-    <CFSET SESSION.papLoggedIn = false>
-</CFIF>
-<CFIF CGI.REMOTE_ADDR NEQ "71.229.98.160">
-    <CFIF SESSION.papLoggedIn EQ false>
-        <CFLOCATION url="admin_item_WOF_login.cfm" addtoken="no">
-    </CFIF>
-</CFIF> ---><!---
-<CFDUMP VAR="#URL#"> --->
-
 <CFINCLUDE TEMPLATE="udf_cleanFormat.cfm">
 <CFINCLUDE TEMPLATE="opa/nextTuesday.inc">
 <CFPARAM NAME="insertQ" DEFAULT="no">
 <CFPARAM NAME="alreadyInserted" DEFAULT="no">
 <CFPARAM NAME="SESSION.desiredSorder" DEFAULT="dt_lineInserted DESC">
 <CFPARAM NAME="SESSION.showWhatLines" DEFAULT="all">
-<!---
-<CFSET tuesdayOrder = "8/25/09"> ---><!---
-this was supposed to be "1/4/11"!--update database
-<CFSET tuesdayOrder = "1/4/10"> --->
+
 <CFIF IsDefined("URL.thisTuesdayOrder")>
     <CFSET application.nextWeeksWOFdueDate = URL.thisTuesdayOrder>
 </CFIF>
@@ -72,12 +59,9 @@ this was supposed to be "1/4/11"!--update database
     <CFSET thisOrdersDeadline      = DateAdd("h",11,tuesdayOrder)><!--- 11a on tue --->
 </CFIF> 
 
-<CFSET MDthursdayMorning_day   = DateAdd("d",2 ,tuesdayOrder)><!--- 2 days after tue: thu ---><!--- 
-<CFSET MDthursdayMorning_day   = DateAdd("d",5 ,tuesdayOrder)> ---><!--- 4 days after tue: sat (christmas) --->
+<CFSET MDthursdayMorning_day   = DateAdd("d",2 ,tuesdayOrder)><!--- 2 days after tue: thu --->
 <CFSET MDthursdayMorning_hour  = DateAdd("h",8 ,MDthursdayMorning_day)><!--- 8a thu morning: print MD -->changed it to 5a --->
 <CFSET thisOrdersDeadline1055  = DateAdd("n",-5,thisOrdersDeadline)><!--- 1055a on tue --->
-
-
 
 <TITLE>WOF bottom</TITLE>
 <STYLE>
@@ -86,12 +70,18 @@ this was supposed to be "1/4/11"!--update database
     TD  {padding:4;font-family:tahoma;font-size:11px;xtext-align:center;border:1px solid gray}
     .TDmoney{padding-left:10px; padding-right:4;font-family:tahoma;font-size:11px;text-align:right}
     .TDlastRetail{padding-left:5;padding-top:5;width:142px}
-    .textBox_small,.textBox_smallQOO{font-size:11px;font-family:tahoma;text-align:right;
+    .textBox_small,.textBox_smallQOO,.qoo-input{font-size:11px;font-family:tahoma;text-align:right;
                             border-left:1px solid black;
                             border-top:1px solid black;
                             border-right:1px solid #cccccc;
                             border-bottom:1px solid #cccccc}
 </STYLE>
+<!--- 
+███████  ██████ ██████  ██ ██████  ████████ 
+██      ██      ██   ██ ██ ██   ██    ██    
+███████ ██      ██████  ██ ██████     ██    
+     ██ ██      ██   ██ ██ ██         ██    
+███████  ██████ ██   ██ ██ ██         ██     --->
 <SCRIPT src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></SCRIPT>
 <SCRIPT><!--- 
     from http://stackoverflow.com/questions/1217929 --->
@@ -111,6 +101,73 @@ this was supposed to be "1/4/11"!--update database
         var timeout = (then.getTime() - now.getTime());
         setTimeout(function() { window.location.reload(true); }, timeout);
     }
+    // QOO ---------------------------------------------------------------------
+    $(document).ready(function() {
+        // listen for focus
+        $(".qoo-input").on("focus", function() {
+            handleQOOFocusBlur("focus", this);
+        });
+        // listen for blur
+        $(".qoo-input").on("blur", function() {
+            handleQOOFocusBlur("blur", this);
+        });
+    });
+    // when focus or blur is heard
+    function handleQOOFocusBlur(stage, thisElement) {
+        var rowId = $(thisElement).data("rowid");
+        var pk    = $(thisElement).data("pk");
+        var sku   = $(thisElement).data("sku");
+        if (stage === "focus") {
+            // 1.) alert if disabled
+            if ($(thisElement).prop("disabled")) {
+                alert("This field is locked and cannot be edited.");
+                return false;
+            }
+            $(thisElement).select(); // select all when clicked
+            // 2.) change bg color
+            $(".qoo-input[data-rowid='" + rowId + "']").css("background-color", "#ffffcc");
+            // 3.) load this sku in top frame
+            window.top.frames["frame_top"].location.href = "admin_item_WOF_top.cfm?lookup=" + sku;
+        }
+        if (stage === "blur") {
+            // Validation --------------------------------------
+            var qooVal = $(thisElement).val().trim();
+            var qooInt = parseInt(qooVal, 10);
+            // must be (whole number and <= 9999) OR (spaces or empty string)
+            if (qooVal !== "" && (!/^\d+$/.test(qooVal) || qooInt > 9999)) {
+                $(thisElement).val(""); // clear invalid input
+                $(thisElement).select(); // focus and select
+                setTimeout(function() {
+                   alert("You entered:\n         " + qooVal + "\nTry again or leave blank!")
+                }, 100);
+                setTimeout(function() {
+                    $(thisElement).css("background-color", "pink"); // highlight invalid
+                }, 100);
+                return;
+            }
+            // turn green when leaving it
+            $(".qoo-input[data-rowid='" + rowId + "']").css("background-color", "lightgreen");
+
+            // upsert QOO------------------------------------------
+            var qooVal = $(thisElement).val();
+            $.ajax({
+                url: "admin_WOF_ajax_insertUpdate.cfm",
+                type: "POST",
+                data: {
+                    json_pk: pk,
+                    // sku: sku,
+                    json_QOO: qooVal
+                },
+                success: function(response) {
+                    console.log("7432 QOO updated for row " + rowId + ", sku " + sku);
+                },
+                error: function(xhr, status, error) {
+                    console.error("7432 Error updating QOO for row " + rowId + ": " + error);
+                }
+            });
+        }
+    }
+
 </SCRIPT>
 <!--- 
 refresh at appropriate times to trigger diabling for forms to prevent input on past orders
@@ -125,9 +182,13 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
     <BODY ONLOAD=refreshAt(8,00,0)>
 </CFIF>    
 
-<!--- when 'add' is attempted from admin_item_WOF_top.cfm    ADD    ADD    ADD    ADD    ADD     ADD   
-ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    
-ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD       --->
+<!--- when 'add' is attempted from admin_item_WOF_top.cfm
+ █████  ██████  ██████  
+██   ██ ██   ██ ██   ██ 
+███████ ██   ██ ██   ██ 
+██   ██ ██   ██ ██   ██ 
+██   ██ ██████  ██████  
+--->
 <CFIF IsDefined("FORM.hidden_sku_add")>
     <CFIF Now() GT thisOrdersDeadline1055>
         <DIV style="background-color:yellow;padding:50;">
@@ -155,11 +216,16 @@ ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    A
                 <CFSET alreadyInserted = "yes">
                 <CFSET moveItToTheTop = "#FORM.hidden_sku_add#">
                 <DIV ID="pmBox" ALIGN="left" STYLE="color:black;padding:10;font-size:13px;font-weight:bold;background-color:yellow">
-                    #FORM.hidden_sku_add# was already inserted on #DateFormat(dt_lineInserted,"mm/dd/yy")# at #TimeFormat(dt_lineInserted,"H:MM:tt")#!<BR>
+                    #FORM.hidden_sku_add# had already inserted on 
+                    #DateFormat(dt_lineInserted,"mm/dd/yy")# at 
+                    #TimeFormat(dt_lineInserted,"h:MM:tt")# but was moved out.<BR>
                     <CFIF q_checkFirst.b_moved EQ 1>
-                        It's in Moved Out items --> 
-                        <A HREF="?moveBackUp=#pk_orderLineID###movedOut#CurrentRow#" STYLE="font-weight:bold;color:green" TITLE="Move #FORM.hidden_sku_add# to this weeks order.">Move 
-                        #FORM.hidden_sku_add# to this weeks order now</A>
+                        <A HREF="?moveBackUp=#pk_orderLineID###movedOut#CurrentRow#" 
+                        STYLE="font-weight:bold;color:green" TITLE="Move #FORM.hidden_sku_add# back
+                        in to this weeks order.">Move 
+                        #FORM.hidden_sku_add# back in to this weeks order</A>
+                        <BR>
+                        or
                         <BR>
                     </CFIF>
 
@@ -245,9 +311,12 @@ ADD      ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    ADD    A
 
 
 <!--- 
-other action-----other action-----other action-----other action-----other action-----other action-----other action-----other action 
-other action-----other action-----other action-----other action-----other action-----other action-----other action-----other action  --->
-
+ ██████  ████████ ██   ██ ███████ ██████       █████   ██████ ████████ ██  ██████  ███    ██ ███████ 
+██    ██    ██    ██   ██ ██      ██   ██     ██   ██ ██         ██    ██ ██    ██ ████   ██ ██      
+██    ██    ██    ███████ █████   ██████      ███████ ██         ██    ██ ██    ██ ██ ██  ██ ███████ 
+██    ██    ██    ██   ██ ██      ██   ██     ██   ██ ██         ██    ██ ██    ██ ██  ██ ██      ██ 
+ ██████     ██    ██   ██ ███████ ██   ██     ██   ██  ██████    ██    ██  ██████  ██   ████ ███████ 
+ --->
 <!--- when "X" is clicked to delete--->
 <CFIF IsDefined("delete")>
     <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
@@ -257,7 +326,6 @@ other action-----other action-----other action-----other action-----other action
     </CFQUERY>
     eins
 </CFIF>
-
 <!--- when "M" is clicked to moveOUt--->
 <CFIF IsDefined("moveOut")>
     <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
@@ -278,47 +346,15 @@ other action-----other action-----other action-----other action-----other action
             dt_tuesdayOrder = '#tuesdayOrder#'
         WHERE pk_orderLineID = #URL.moveBackUp#
     </CFQUERY>
-    drei
 </CFIF>
-<!--- these two aren't even used, right?
-<!--- when quantity is changed --->
-<CFIF IsDefined("FORM.text_qtyNew")>
-    <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
-        UPDATE tb_opaWOF
-        SET in_qty = #FORM.text_qtyNew#
-        WHERE pk_orderLineID = #FORM.hidden_pk#
-    </CFQUERY>
-    <CFLOCATION URL="admin_item_WOF_bottom.cfm?##currentOrder#FORM.hidden_position#" ADDTOKEN="No">
-</CFIF>
-<!--- when opaRetail & min is changed --->
-<CFIF IsDefined("FORM.text_opaRetail")>
-    <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
-        UPDATE tb_opaWOF
-        SET vc_opaRetail = '#FORM.text_opaRetail#',
-            vc_min       = '#FORM.text_min#'
-        WHERE pk_orderLineID = #FORM.hidden_pk#
-    </CFQUERY>
-    <CFLOCATION URL="admin_item_WOF_bottom.cfm?##currentOrder#FORM.hidden_position#" ADDTOKEN="No">
-</CFIF> --->
-
-<!--- default: display this week's order*********************************** --->
-<!---
-<CFQUERY NAME="q_tuesdays" DATASOURCE="#application.bhsOrderInfo1#">
-    SELECT DISTINCT dt_tuesdayOrder
-    FROM tb_opaWOF
-    ORDER BY dt_tuesdayOrder
-</CFQUERY>
-if today is greater that the max dt_tuesdayOrder, add next tuesday to select list
-<CFSET tuesdayOrder = DateFormat(DateAdd("D",7,q_tuesdays.dt_tuesdayOrder),"mm/dd/yy")>
-<CFIF IsDefined("URL.thisTuesdayOrder")>
-    <CFSET tuesdayOrder = "#FORM.hidden_tuesdayOrder#">
-<CFELSE><!---
-    if today is not tues.. --->
-    <CFSET tuesdayOrder = "3/31/09">
-</CFIF> ---><!--- 
-DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    
-DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    
-DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY     --->
+<!--- 
+██████  ███████  █████  ███████ ██    ██ ██      ████████      ██████  ██    ██ ███████ ██████  ██    ██  
+██   ██ ██      ██   ██ ██      ██    ██ ██         ██        ██    ██ ██    ██ ██      ██   ██  ██  ██   
+██   ██ █████   ███████ █████   ██    ██ ██         ██        ██    ██ ██    ██ █████   ██████    ████    
+██   ██ ██      ██   ██ ██      ██    ██ ██         ██        ██ ▄▄ ██ ██    ██ ██      ██   ██    ██     
+██████  ███████ ██   ██ ██       ██████  ███████    ██         ██████   ██████  ███████ ██   ██    ██     
+                                                                  ▀▀   
+ --->
 <CFIF isDefined("URL.expiredBinTags") EQ true>
     <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
         -- SELECT *
@@ -381,23 +417,13 @@ DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUER
         ORDER BY vendor, #SESSION.desiredSorder#
     </CFQUERY>
 </CFIF>    
-<!--- default: display this week's order MOVED OUT-----------------------------><!--- 
-<CFIF IsDefined("URL.showMovedOut")>
-    <CFQUERY NAME="q_WOF_movedOut" DATASOURCE="#application.bhsOrderInfo1#">
-        SELECT *
-        FROM tb_opaWOF<!---
-        WHERE dt_tuesdayOrder = '#tuesdayOrder#' --->
-        WHERE 1 = 1
-        AND b_moved = 1
-        <!--- where view a SKU that was already inserted --->
-        <CFIF IsDefined("URL.moveItToTheTop") OR alreadyInserted IS "yes">
-            AND vc_sku = '#moveItToTheTop#'
-        </CFIF>
-        ORDER BY #SESSION.desiredSorder#
-    </CFQUERY>
-</CFIF> --->
-
-<!--- dates table---------------------------------------------------------- --->
+<!--- 
+██████   █████  ████████ ███████ ███████     ██████  ██████   ██████  ██████  ██████   ██████  ██     ██ ███    ██ 
+██   ██ ██   ██    ██    ██      ██          ██   ██ ██   ██ ██    ██ ██   ██ ██   ██ ██    ██ ██     ██ ████   ██ 
+██   ██ ███████    ██    █████   ███████     ██   ██ ██████  ██    ██ ██████  ██   ██ ██    ██ ██  █  ██ ██ ██  ██ 
+██   ██ ██   ██    ██    ██           ██     ██   ██ ██   ██ ██    ██ ██      ██   ██ ██    ██ ██ ███ ██ ██  ██ ██ 
+██████  ██   ██    ██    ███████ ███████     ██████  ██   ██  ██████  ██      ██████   ██████   ███ ███  ██   ████ 
+ --->                                                                                                
 <CFQUERY NAME="q_tuesdays" DATASOURCE="#application.bhsOrderInfo1#" CACHEDWITHIN="#CreateTimeSpan(1,0,0,0)#">
     SELECT DISTINCT dt_tuesdayOrder
     FROM tb_opaWOF
@@ -424,17 +450,8 @@ DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUER
                 </TR>
                 <TR>
                     <TD ALIGN=right nowrap style="padding:2;padding-bottom:1">
-                        Next order due on Tuesday,</TD>
-                    <TD style="padding:2;padding-left:7;padding-bottom:1"><!--- 
-                        <CFSET today =  DateAdd("d",0,Now())>
-                        <CFSET today = "10/12/16">
-                        <CFSET diff = DayOfWeek(DateAdd("d",-3,today))>
-                        <CFIF diff LT 0>
-                            <CFSET adder = 7 + diff>
-                        <CFELSE>
-                            <CFSET adder = 7 - diff>
-                        </CFIF>
-                        <CFSET nextTuesday = DateFormat((DateAdd("d",adder,today)),"mm/dd/yy")> --->
+                        Next order due on xxxxxx,</TD>
+                    <TD style="padding:2;padding-left:7;padding-bottom:1">
                         #DateFormat(nextTuesday,"mm/dd/yy")#
                         </CFOUTPUT></TD>
                   <TR>
@@ -444,34 +461,16 @@ DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUER
                         <Span style="position:absolute;left:146px;top:37px"><IMG src=/images/WOFcover.gif></Span> --->
                         <SELECT NAME="select_tuesdays" STYLE="font-family:tahoma;font-size:11px;border:0px solid white;background-color:yellow"
                                    ONCHANGE="location.href='?thisTuesdayOrder=' + this.options[this.selectedIndex].value;this.disable = true">
-
-                            <!---and this one not yet---><!--- 
-                            <CFOUTPUT QUERY="q_lastTuesday">
-                                <CFSET tuesdayOrder_new = DateFormat(DateAdd("D",7,dt_tuesdayOrder),"mm/dd/yy")>
-                                <OPTION VALUE="#tuesdayOrder_new#"<CFIF tuesdayOrder_new IS tuesdayOrder>SELECTED</CFIF> STYLE="color:gray">#tuesdayOrder_new#</OPTION>
-                            </CFOUTPUT>
-                            moved above to q_tuesdays --->
-                            <!---these are in db--->
                             <CFOUTPUT QUERY="q_tuesdays">
                                 <OPTION STYLE="border:solid 1px white" VALUE="#DateFormat(dt_tuesdayOrder,"mm/dd/yy")#"<CFIF dt_tuesdayOrder IS tuesdayOrder> SELECTED</CFIF>>#DateFormat(dt_tuesdayOrder,"mm/dd/yy")#</OPTION>
                             </CFOUTPUT>
-                        </SELECT><!--- 
-                        <CFOUTPUT><BR>
-                            tuesdayOrder_new  #tuesdayOrder_new#<BR>
-                            tuesdayOrder  #tuesdayOrder#<BR>
-                            nextTuesday  #nextTuesday#<BR>
-                       </CFOUTPUT> ---></TD>
+                        </SELECT></TD>
                       </TR>
                   </TABLE>
 
               </TD>
         <CFOUTPUT>
         <TD nowrap align=center>
-            <CFIF NOT IsDefined("URL.other")><!--- 
-                #DollarFormat(orderSubTotal)# + <A HREF="?other" TITLE="&quot;Other&quot;">#cleanFormat(other)#</A>  =  ---><!--- 
-                order total:<BR><B>#DollarFormat(q_WOF_math.orderTotal)#</B> ---><!--- 
-                <DIV align=center>(max: $?)</DIV> --->
-            </CFIF>
             <!--- new: --->&nbsp;<BR><!--- 
             <A HREF=?expiredBinTags>expired bin tags</A> --->
             <BR><BR>
@@ -492,13 +491,7 @@ DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUER
             </SPAN>         
         </TD>
         </CFOUTPUT>
-    </TR><!--- 
-        <CFIF tuesdayOrder NEQ nextTuesday>
-            <TR>
-                <TD colspan=3 align=center>            
-                      <B style=color:red;font-size:17px>  Careful! You are NOT looking at this coming Tuesday's order!</B>
-            </TR>
-        </CFIF>    --->
+    </TR>
 </TABLE>
 <!--- dates table end------------------------------------------------------ --->
 
@@ -509,11 +502,13 @@ DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUERY    DEFAULT QUER
         <BR><BR><BR><BR>
     </CFIF>
 </CFOUTPUT>
-<!--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-table   table   table   table   table   table   table   table   table   table   table   table   
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ --->
+<!---
+████████  █████  ██████  ██      ███████             ███████ ████████  █████  ██████  ████████ 
+   ██    ██   ██ ██   ██ ██      ██                  ██         ██    ██   ██ ██   ██    ██    
+   ██    ███████ ██████  ██      █████   █████ █████ ███████    ██    ███████ ██████     ██    
+   ██    ██   ██ ██   ██ ██      ██                       ██    ██    ██   ██ ██   ██    ██    
+   ██    ██   ██ ██████  ███████ ███████             ███████    ██    ██   ██ ██   ██    ██    
+ --->
 <CFIF isDefined("URL.otherVendors") IS true OR isDefined("URL.expiredBinTags")><DIV STYLE="padding:10"><A HREF="admin_item_WOF_bottom.cfm">back to WOF</A></DIV></CFIF>
 <BR>
 <STYLE>.id_oneSec {
@@ -598,20 +593,7 @@ off --->
             Xtabindex="#thisTabIndex_sku#">#vc_sku#</A></TD>
 
             <!--- min ----------------------------------------------------- --->
-            <!--- 
-            <CFIF vc_sku EQ "8888888" OR vc_min >
-                <CFSET this_vcMin = "">
-            <CFELSE>
-                <CFSET this_vcMin = "#this_vcMin#">
-            </CFIF>     --->
-            <TD align=center <!--- 
-                <CFIF this_vcMin EQ "N"> 
-                    title="N means min has never been entered."
-                <CFELSEIF this_vcMin EQ "B"> 
-                    title="B means a blank was previously entered for min."
-                <CFELSE>
-                </CFIF> --->
-                >
+            <TD align=center>
                 #vc_min#</TD>
             <!--- QOH ----------------------------------------------------- --->
             <TD align=center>#in_QOH#</TD>
@@ -620,41 +602,37 @@ off --->
             <TD STYLE="color:gray" align=center>#in_OM#</TD>
 
             <!--- QOO (input 1of3)----------------------------------------- --->
-            <xFORM>
+            <!--- send QOO to admin_WOF_ajax_insertUpdate to UPDATE in_qty 
+████████  █████  ██████  ██      ███████              ██████   ██████   ██████  
+   ██    ██   ██ ██   ██ ██      ██                  ██    ██ ██    ██ ██    ██ 
+   ██    ███████ ██████  ██      █████   █████ █████ ██    ██ ██    ██ ██    ██ 
+   ██    ██   ██ ██   ██ ██      ██                  ██ ▄▄ ██ ██    ██ ██    ██ 
+   ██    ██   ██ ██████  ███████ ███████              ██████   ██████   ██████  
+                                                         ▀▀                     
+--->
             <TD ID="id_cellWithQOO" CLASS="class_cellWithQOO">
+                <!--- old ---><!--- 
                 <INPUT TYPE="Text" NAME="text_qtyNew" VALUE="#in_qty#" CLASS="textBox_smallQOO" 
                 STYLE="width:28"
                 TABINDEX="#thisTabIndex_QOO#"
-                ID="id_QOO#currentRow#">
-            </TD>
+                ID="id_QOO#currentRow#"> --->
+
+                <!--- new --->
+                <input 
+                    type="text"
+                    class="qoo-input" <!--- 
+                    id="id_QOO#currentRow#"  --->
+                    STYLE="width:28"
+                    TABINDEX="#thisTabIndex_QOO#"
+                    data-rowid="#currentRow#"
+                    data-pk="#pk_orderLineID#" 
+                    data-sku="#vc_sku#" 
+                    value="#in_qty#">
+            </TD><!--- 
                 <INPUT TYPE="Hidden" NAME="hidden_pk" VALUE="#pk_orderLineID#">
-                <INPUT TYPE="Hidden" NAME="hidden_position" VALUE="#CurrentRow#">
+                <INPUT TYPE="Hidden" NAME="hidden_position" VALUE="#CurrentRow#"> --->
             </xFORM>
-            <!--- send QOO to admin_WOF_ajax_insertUpdate to UPDATE in_qty $$$$$$$$$$$$$$$$$$$$$$$$$
-            $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$--->
-            <SCRIPT>
-                $( "##id_QOO#CurrentRow#" ).focus(function() {
-                    $("##id_QOO#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                    $("##id_sku#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                    $(window.parent.frames["frame_top"].document.location).attr("href","admin_item_WOF_top.cfm?lookup=#vc_sku#");
-                    // $("##id_lastRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"}); works
-                    // $("##id_lastRetail#CurrentRow#").innerHTML('asdf'); doesn't works
-                    // document.getElementById('##id_lastRetail#CurrentRow#').innerHTML = 'hi'; doesn't work
-                    // $("##id_lastRetail#CurrentRow#").html('asdf'); works
-                });
-                $( "##id_QOO#CurrentRow#" ).blur(function() {
-                    var thisQOO = $("##id_QOO#CurrentRow#").val();
-                    var thisPk  = $("##id_hidden_pk#CurrentRow#").val();
-                    //how do I do this without the "stage"?
-                    $("##stage#CurrentRow#").load('admin_WOF_ajax_insertUpdate.cfm', {
-                        "json_QOO":thisQOO,
-                        "json_pk":thisPk
-                    } );
-                    
-                    $("##id_QOO#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
-                    $("##id_sku#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
-                });
-            </SCRIPT>
+
 
             <!--- desc ---------------------------------------------------- --->
             <TD STYLE="white-space: nowrap;">#vc_desc#</TD>
@@ -664,8 +642,13 @@ off --->
                 #DateFormat(dt_lineInserted,"m/d")#
                 #TimeFormat(dt_lineInserted,"hMMt")#</SPAN></TD>
 
-            <!--- opaRetail (input 2of3)----------------------------------- --->
-            <xFORM>
+            <!--- opaRetail (input 2of3)----------------------------------- 
+████████  █████  ██████  ██      ███████              ██████  ██████   █████  ██████  ███████ ████████  █████  ██ ██      
+   ██    ██   ██ ██   ██ ██      ██                  ██    ██ ██   ██ ██   ██ ██   ██ ██         ██    ██   ██ ██ ██      
+   ██    ███████ ██████  ██      █████   █████ █████ ██    ██ ██████  ███████ ██████  █████      ██    ███████ ██ ██      
+   ██    ██   ██ ██   ██ ██      ██                  ██    ██ ██      ██   ██ ██   ██ ██         ██    ██   ██ ██ ██      
+   ██    ██   ██ ██████  ███████ ███████              ██████  ██      ██   ██ ██   ██ ███████    ██    ██   ██ ██ ███████ 
+--->
             <TD ID="id_cellWithOpaRetail" CLASS="class_opaRetailAndMin">
                 <INPUT TYPE="Text" VALUE="#vc_opaRetail#" CLASS="textBox_small" 
                 STYLE="width:70"
@@ -673,9 +656,14 @@ off --->
                 TABINDEX="#thisTabIndex_opaRetail#"
                 ID="id_opaRetail#CurrentRow#">
             </TD>
-
-            <!--- min (input 3of3)----------------------------------------- --->
-             <TD ID="id_cellWithMin" CLASS="class_opaRetailAndMin">
+            <!--- min (input 3of3)-----------------------------------------
+████████  █████  ██████  ██      ███████             ███    ███ ██ ███    ██ 
+   ██    ██   ██ ██   ██ ██      ██                  ████  ████ ██ ████   ██ 
+   ██    ███████ ██████  ██      █████   █████ █████ ██ ████ ██ ██ ██ ██  ██ 
+   ██    ██   ██ ██   ██ ██      ██                  ██  ██  ██ ██ ██  ██ ██ 
+   ██    ██   ██ ██████  ███████ ███████             ██      ██ ██ ██   ████ 
+ --->
+            <TD ID="id_cellWithMin" CLASS="class_opaRetailAndMin">
                 <INPUT TYPE="Text" 
                 VALUE="#vc_min#" 
                 CLASS="textBox_small" 
@@ -697,72 +685,77 @@ off --->
             <!--- send opaRetail, min to admin_WOF_ajax_insertUpdate.cfm to UPDATE vc_min, vc_opaRetail
             $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ --->
             <SCRIPT>
-                $( "##id_opaRetail#CurrentRow#" ).focus(function() {
-                    $("##id_opaRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                    $("##id_min#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                    var thisAceRetail =  $("##id_aceRetail#CurrentRow#").html();
-                    // alert(thisAceRetail);
-                    //id_opaRetail#CurrentRow#.val() = thisAceRetail;
-                    //turning off $("##id_opaRetail#CurrentRow#").val(thisAceRetail)  ;
-                    $("##id_opaRetail#CurrentRow#").select(); //has to go before focus
-                    $(window.parent.frames["frame_top"].document.location).attr("href","admin_item_WOF_top.cfm?lookup=#vc_sku#");
-                });
-                $( "##id_min#CurrentRow#" ).focus(function() {
-                    $("##id_min#CurrentRow#").select();
-                });
-                $( "##id_min#CurrentRow#" ).blur(function() {
-                    var thisOpaRetail = $("##id_opaRetail#CurrentRow#").val();
-                    var thisMin       = $("##id_min#CurrentRow#").val();
-                    var thisPk        = $("##id_hidden_pk#CurrentRow#").val();
-                    $("##stage#CurrentRow#").load('admin_WOF_ajax_insertUpdate.cfm', {
-                        "json_opaRetail":thisOpaRetail,
-                        "json_min":thisMin,
-                        "json_pk":thisPk
-                    } );                    
-                    $("##id_opaRetail#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
-                    $("##id_min#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
-                });
+                // $( "##id_opaRetail#CurrentRow#" ).focus(function() {
+                //     $("##id_opaRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
+                //     $("##id_min#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
+                //     var thisAceRetail =  $("##id_aceRetail#CurrentRow#").html();
+                //     // alert(thisAceRetail);
+                //     //id_opaRetail#CurrentRow#.val() = thisAceRetail;
+                //     //turning off $("##id_opaRetail#CurrentRow#").val(thisAceRetail)  ;
+                //     $("##id_opaRetail#CurrentRow#").select(); //has to go before focus
+                //     $(window.parent.frames["frame_top"].document.location).attr("href","admin_item_WOF_top.cfm?lookup=#vc_sku#");
+                // });
+                // $( "##id_min#CurrentRow#" ).focus(function() {
+                //     $("##id_min#CurrentRow#").select();
+                // });
+                // $( "##id_min#CurrentRow#" ).blur(function() {
+                //     var thisOpaRetail = $("##id_opaRetail#CurrentRow#").val();
+                //     var thisMin       = $("##id_min#CurrentRow#").val();
+                //     var thisPk        = $("##id_hidden_pk#CurrentRow#").val();
+                //     $("##stage#CurrentRow#").load('admin_WOF_ajax_insertUpdate.cfm', {
+                //         "json_opaRetail":thisOpaRetail,
+                //         "json_min":thisMin,
+                //         "json_pk":thisPk
+                //     } );                    
+                //     $("##id_opaRetail#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
+                //     $("##id_min#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
+                // });
             </SCRIPT>
-            <!--- make level2 (formerly ace retail, level1 ) the opaRetail $$$$$$$$$$$$$$$$$$$$ --->
+            <!--- make level2 (formerly ace retail, level1 ) the opaRetail 
+████████  █████  ██████  ██      ███████             ██      ███████ ██    ██ ███████ ██      ██████       ██████  ██████  ██████  ██    ██ 
+   ██    ██   ██ ██   ██ ██      ██                  ██      ██      ██    ██ ██      ██           ██     ██      ██    ██ ██   ██  ██  ██  
+   ██    ███████ ██████  ██      █████   █████ █████ ██      █████   ██    ██ █████   ██       █████      ██      ██    ██ ██████    ████   
+   ██    ██   ██ ██   ██ ██      ██                  ██      ██       ██  ██  ██      ██      ██          ██      ██    ██ ██         ██    
+   ██    ██   ██ ██████  ███████ ███████             ███████ ███████   ████   ███████ ███████ ███████      ██████  ██████  ██         ██    
+                                                                                                                                            
+                                                                                                                                            
+ --->
             <SCRIPT>
-                $("##id_aceRetail#CurrentRow#").click(function () {
-                    var thisAceRetail =  $(this).html();
-                    //alert(thisAceRetail);
-                    //id_opaRetail#CurrentRow#.val() = thisAceRetail;
-                    $("##id_opaRetail#CurrentRow#").val(thisAceRetail)  ;
-                    $("##id_opaRetail#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
-                    $("##id_min#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                    $("##id_min#CurrentRow#").select(); //has to go before focus
-                    $("##id_min#CurrentRow#").focus();
-                });
+                // $("##id_aceRetail#CurrentRow#").click(function () {
+                //     var thisAceRetail =  $(this).html();
+                //     //alert(thisAceRetail);
+                //     //id_opaRetail#CurrentRow#.val() = thisAceRetail;
+                //     $("##id_opaRetail#CurrentRow#").val(thisAceRetail)  ;
+                //     $("##id_opaRetail#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
+                //     $("##id_min#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
+                //     $("##id_min#CurrentRow#").select(); //has to go before focus
+                //     $("##id_min#CurrentRow#").focus();
+                // });
             </SCRIPT>
-           
+
             <!--- eachCost ----------------------------- --->
             <TD CLASS="TDmoney">#cleanFormat(sm_eachCost)#</TD>
 
-<!--- $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ --->
-            <!--- last retail/cost/date------------------------------------ --->
+            <!--- last retail/cost/date------------------------------------ 
+████████  █████  ██████  ██      ███████             ██       █████  ███████ ████████     ██████  ███████ ████████  █████  ██ ██      
+   ██    ██   ██ ██   ██ ██      ██                  ██      ██   ██ ██         ██        ██   ██ ██         ██    ██   ██ ██ ██      
+   ██    ███████ ██████  ██      █████   █████ █████ ██      ███████ ███████    ██        ██████  █████      ██    ███████ ██ ██      
+   ██    ██   ██ ██   ██ ██      ██                  ██      ██   ██      ██    ██        ██   ██ ██         ██    ██   ██ ██ ██      
+   ██    ██   ██ ██████  ███████ ███████             ███████ ██   ██ ███████    ██        ██   ██ ███████    ██    ██   ██ ██ ███████ 
+--->
             <TD NOWRAP ID="id_lastRetail#CurrentRow#" class="TDlastRetail">
                 <!--- width managed in style css --->
                 <IFRAME width="100%" height="15" frameborder="0" 
                     marginheight="0" marginwidth="0" 
                     scrolling="no"
                     src="admin_WOF_historicalOpaRetails.cfm?thisSKU=#vc_sku#&thisTuesdayOrder=#dateFormat(tuesdayOrder, "m/d/yy")#">insdie iframe</iframe></TD>
-
-
             <!--- delete/move --------------------------------------------- --->
-            <TD ALIGN="center"><!--- 
-                <A NAME="currentOrder#CurrentRow#">
-                <A HREF="?delete=#pk_orderLineID###currentOrder#CurrentRow#" STYLE="font-weight:bold;color:red" 
-                TITLE="Delete from database.">X</A>&nbsp; --->
-
+            <TD ALIGN="center">
                 <!--- keeped deletes for now, to go back and fix bad SKUs, like 1501949 --->
                 <A HREF="?moveOut=#pk_orderLineID###currentOrder#CurrentRow#" STYLE="font-weight:bold;color:orange" 
                 TITLE="Move out of this week's order, but don't delete from database" ID="id_M" CLASS="class_M">M</A></TD>
-
             <!--- ahole --------------------------------------------------- --->
             <TD NOWRAP>#vc_ahole#</TD>
-
             <!--- line # -------------------------------------------------- --->
             <TD ALIGN="center">#CurrentRow#</TD><!--- 
             <TD><CFIF ch_articleStatus NEQ "A" AND ch_articleStatus NEQ "A">#ch_articleStatus#</CFIF></TD> --->
@@ -796,15 +789,7 @@ off --->
                 $('#id_table_main').show();
             </SCRIPT>
             <CFFLUSH>
-        </CFIF>    <!--- 
-                <CFIF CurrentRow EQ 25>
-                    <SCRIPT>
-                        //neither is working when currentRow is 20
-                        $('#id_11thRow').hide();//this one doesn't seem to work
-                        $('.id_11thRow').hide();
-                    </SCRIPT>
-                    <CFFLUSH>
-                </CFIF>     --->
+        </CFIF>
     </CFLOOP>
 
     <CFIF IsDefined("FORM.hidden_sku_add")>
@@ -847,12 +832,7 @@ off --->
                 <TD colspan=16 align=center>            
                       <B style=color:blue;font-size:bigger><A HREF="?thisTuesdayOrder=<CFOUTPUT>#tuesdayOrder#</CFOUTPUT>">show all <CFOUTPUT>#q_count.thisCount#</CFOUTPUT> lines </A></B>
             </TR>
-        <CFELSE><!--- 
-            <TR>
-                <TD colspan=16 align=center>            
-                      <B style=color:blue;font-size:bigger><A HREF="?thisTuesdayOrder=<CFOUTPUT>#tuesdayOrder#</CFOUTPUT>">wtf happened</A></B>
-                      <CFOUTPUT>#q_count.RecordCount#</CFOUTPUT>
-            </TR> --->
+        <CFELSE>
         </CFIF>
     </CFIF> 
 </TABLE>
@@ -890,113 +870,9 @@ off --->
     TP1 - The Tile Place<BR>
     WB1 - Wholesale Building Products LLC <BR>
     WM1 - World and Main (formerly Howard Berger)<BR>
-</CFIF>    
-<!--- 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~moved out~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ---><!--- 
-<BR><BR><BR><A NAME="movedOut">
-<DIV ID="id_iframe_printMoved">
-<TABLE CELLPADDING="0" CELLSPACING="0" BORDER="1" BORDERCOLORDARK="white" BORDERCOLORLIGHT="cccccc" BGCOLOR="Silver">
-<TR><TD COLSPAN="9">
-
-
-<TABLE CELLPADDING="0" CELLSPACING="0" BORDER="0" WIDTH="510" BGCOLOR="silver">
-    <TR>
-        <TD STYLE="color:charcoal;font-weight:bold;font-size:13px;">
-            Moved Out</TD>
-        <TD><!--- 
-            <CFIF NOT IsDefined("URL.other")>
-                <B STYLE="color:gray"><CFOUTPUT>#DollarFormat(orderTotal_movedOut)#</CFOUTPUT>  </B>
-            </CFIF> ---></TD>
-        <TD ALIGN="right" NOWRAP>
-            go up to <A HREF="#top">Current Order</A></TD>
-    </TR>
-</TABLE>
-
-</TD></TR>
-<TR><!---
-    <TD>update<BR>retail</TD> --->
-    <TD>qty</TD>
-    <TD>om</TD>
-    <TD><A HREF="?sortSKU#movedOut">sku</A></TD>
-    <TD>desc</TD>
-    <TD ALIGN="center">
-        date<BR>inserted<BR>
-        <A HREF="?sortDateA#movedOut">asc</A>
-        <A HREF="admin_item_WOF_bottom.cfm?sortDateD#movedOut">desc</A></TD>
-    <TD>OM cost</TD>
-    <TD>total cost</TD>
-    <TD NOWRAP ONMOUSEOVER="this.title='Delete or move back up to this week\'s order.'"><SPAN STYLE="color:red">delete</SPAN>/<BR>move <SPAN STYLE="color:green"><U>U</U></SPAN>p</TD>
-    <TD ALIGN="center">line<BR>#</TD>
-</TR><!--- 
-<CFIF IsDefined("URL.showMovedOut")>
-<CFLOOP QUERY="q_WOF_movedOut">
-    <CFQUERY NAME="q_detail" DATASOURCE="#application.bhs_inventory1#" CACHEDWITHIN="#CreateTimeSpan(15,0,0,0)#">
-        SELECT *
-        FROM tb_detail
-        WHERE stk_num = '#vc_sku#'
-    </CFQUERY><!--- 
-    <CFSET total_line = in_qty / in_OM * sm_OMcost> --->
-    <CFSET total_line = 1>
-    <CFOUTPUT>
-        <TR ONCLICK="this.style.backgroundColor = 'ffffc0'" ONDBLCLICK="this.style.backgroundColor = 'silver'">   <!---
-        <FORM>
-            <TD><INPUT TYPE="Text" VALUE="" CLASS="textBox_small" STYLE="width:32" ONCLICK="this.select()"></TD></FORM>   --->
-
-        <FORM METHOD="post">
-            <TD>
-                <INPUT TYPE="Text" NAME="text_qtyNew" VALUE="#in_qty#" CLASS="textBox_small" STYLE="width:28" ONCLICK="this.select();this.style.border='2px solid red'">
-                <INPUT TYPE="Hidden" NAME="hidden_qtyNew" VALUE="#pk_orderLineID#">
-            </TD></FORM>
-
-            <TD STYLE="color:gray">#in_OM#</TD>
-            <TD><A HREF="admin_item_WOF_top.cfm?lookup=#vc_sku#" TARGET="frame_top" STYLE="color:black">#vc_sku#</A></TD>
-            <TD>#vc_desc#</TD>
-            <TD STYLE="text-align:center;font-size:10px;color:gray">#DateFormat(dt_lineInserted,"m/d/yy")#<BR>#TimeFormat(dt_lineInserted,"h:MMt")#</SPAN></TD>
-            <TD CLASS="TDmoney">#cleanFormat(sm_OMcost)#</TD>
-            <TD CLASS="TDmoney">#cleanFormat(total_line)#</TD>
-            <TD ALIGN="center">
-                <A NAME="movedOut#CurrentRow#">
-                <A HREF="?delete=#pk_orderLineID###movedOut#CurrentRow#" STYLE="font-weight:bold;color:red" TITLE="Delete from database.">X</A>&nbsp;
-                <A HREF="?moveBackUp=#pk_orderLineID###movedOut#CurrentRow#" STYLE="font-weight:bold;color:green" TITLE="Move back up to this weeks order.">U</A></TD>
-            <TD>#CurrentRow#</TD>
-        </TR>
-    </CFOUTPUT>
-
-</CFLOOP>
-<CFELSE>
-        <TR ONCLICK="this.style.backgroundColor = 'ffffc0'" ONDBLCLICK="this.style.backgroundColor = 'silver'">
-            <TD colspan=15 align=center>
-                <A HREF="?showMovedOut#movedOut"><br /><B>show Moved Out items</B><br />&nbsp;</A></TD>
-        </TR>
-</CFIF> --->
-</TABLE>
-</DIV>
-<BR> --->
+</CFIF> 
 go to top of: <A HREF="<!--- admin_item_WOF_bottom.cfm --->#top">Current Order</A><BR><BR>
-<!--- 
-<A NAME="_print">
-<B>Printing:</B><BR>
-1.) Hide the table you don't want to print:<BR>
-&nbsp; Current Order
-&nbsp; &nbsp; <A HREF="#" ONCLICK="javascript:document.getElementById('id_iframe_printCurrent').style.display = 'none';">Hide</A>
-&nbsp; &nbsp; <A HREF="#" ONCLICK="javascript:document.getElementById('id_iframe_printCurrent').style.display = 'inline';">Show</A> <BR>
-&nbsp; Moved Out
-&nbsp; &nbsp; <A HREF="#" ONCLICK="javascript:document.getElementById('id_iframe_printMoved').style.display = 'none';">Hide</A>
-&nbsp; &nbsp; <A HREF="#" ONCLICK="javascript:document.getElementById('id_iframe_printMoved').style.display = 'inline';">Show</A> <BR>
-
-&nbsp; display <A HREF="admin_item_WOF_bottom.cfm">everything</A><BR><BR>
-
-
-
-2.) Click here to
-<a href="http://www.buyhardwaresupplies.com/admin_item_WOF_bottom.cfm" target="_top">show list only</a> before printing.
-<BR><BR>
-
-                <A HREF="admin_item_WOF_frameset.cfm" target="_top">show admin</A> again<BR> --->
 </BODY>
-
 
 <CFIF Now() GT MDthursdayMorning_hour>    
     <SCRIPT>
