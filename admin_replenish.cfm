@@ -37,14 +37,12 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
             ONCHANGE="location.href='?thisAhole=' + this.options[this.selectedIndex].value;this.disable = true"
             CLASS="select_aholes">
             <OPTION <CFIF SESSION.ahole IS "no_one"> SELECTED </CFIF>VALUE="no_one">(tap here)</OPTION>
-<!---             <OPTION <CFIF SESSION.ahole IS "Marlon">  SELECTED </CFIF>VALUE="Marlon">Marlon</OPTION> --->
-            <OPTION <CFIF SESSION.ahole IS "Eduardo">  SELECTED </CFIF>VALUE="Eduardo">Eduardo</OPTION>
-<!---             <OPTION <CFIF SESSION.ahole IS "Howie">  SELECTED </CFIF>VALUE="Howie">Howie</OPTION> --->
-            <!--- <OPTION <CFIF SESSION.ahole IS "KK">     SELECTED </CFIF>VALUE="KK">KK</OPTION> --->
+            <OPTION <CFIF SESSION.ahole IS "Andy">   SELECTED </CFIF>VALUE="Andy">Andy</OPTION>
+            <OPTION <CFIF SESSION.ahole IS "Eduardo">SELECTED </CFIF>VALUE="Eduardo">Eduardo</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Robert"> SELECTED </CFIF>VALUE="Robert">Robert</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Ele">    SELECTED </CFIF>VALUE="Ele">Ele</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Alex">   SELECTED </CFIF>VALUE="Alex">Alex</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "AlexJr">   SELECTED </CFIF>VALUE="AlexJr">AlexJr</OPTION>
+            <OPTION <CFIF SESSION.ahole IS "AlexJr"> SELECTED </CFIF>VALUE="AlexJr">AlexJr</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Boss">   SELECTED </CFIF>VALUE="Boss">Boss</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Tony">   SELECTED </CFIF>VALUE="Tony">Tony</OPTION>
             <OPTION <CFIF SESSION.ahole IS "trainee">SELECTED </CFIF>VALUE="trainee">trainee</OPTION>
