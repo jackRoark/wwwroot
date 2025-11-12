@@ -355,39 +355,61 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 ██████  ███████ ██   ██ ██       ██████  ███████    ██         ██████   ██████  ███████ ██   ██    ██     
                                                                   ▀▀   
  --->
-<CFIF isDefined("URL.expiredBinTags") EQ true>
-    <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
-        -- SELECT *
-        -- FROM tb_opaWOF
-        -- WHERE dt_tuesdayOrder = '#tuesdayOrder#'
-        -- AND vc_sku IS NULL
-        SELECT *
-        FROM tb_opaWOF
-        WHERE dt_tuesdayOrder = '#tuesdayOrder#'
-        AND vc_gtin NOT LIKE '%)'
-        AND (b_moved IS NUll OR b_moved <> 1)
-        AND (vc_sku IS  NULL OR vc_sku = '0')
-    </CFQUERY>
-<CFELSEIF isDefined("URL.otherVendors") EQ false>
-    <!--- DEFAULT QUERY  --->
-    <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
-        SELECT <CFIF IsDefined("FORM.hidden_sku_add")>TOP 10 </CFIF>*
-        FROM tb_opaWOF
-        WHERE dt_tuesdayOrder = '#tuesdayOrder#'
-        AND (b_moved <> 1 OR b_moved IS NULL)
+
+<!--- DEFAULT QUERY  --->
+<CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
+    DECLARE @OrderDate DATETIME = '2025-11-11';
+
+    SELECT TOP (1000)
+        m.vc_sku,
+        m.vc_min,
+        m.in_QOH,
+        m.in_OM,
+
+        m.pk_orderLineID,
+        m.in_qty, --QOO
+        m.vc_desc,
+        m.dt_lineInserted,
+        m.vc_opaRetail,
+
+        m.sm_aceRetail, -- level2,
+        m.sm_eachCost,
+  
+        -- the 3: last opaRetail/cost (date)	
+        lr.last_opaRetail,
+        lr.last_eachCost,
+        lr.last_tuesdayOrder,
+
+        m.vc_ahole
+
+    FROM dbo.tb_opaWOF AS m
+    OUTER APPLY (
+        SELECT TOP (1)
+            COALESCE(x.vc_min,'') AS last_min,
+            CASE WHEN x.in_QOH IS NULL THEN ' ' ELSE CAST(x.in_QOH AS CHAR(20)) END AS last_QOH,
+            x.in_qty        AS last_in_qty,
+            x.vc_opaRetail  AS last_opaRetail,
+            x.sm_eachCost   AS last_eachCost,
+            x.dt_tuesdayOrder AS last_tuesdayOrder
+        FROM bhs_orderInfo1.dbo.tb_opaWOF AS x
+        WHERE x.vc_sku = m.vc_sku
+        AND x.vc_opaRetail NOT IN ('raincheck',' ','0')
+        AND x.dt_tuesdayOrder < '#tuesdayOrder#'
+        ORDER BY x.dt_tuesdayOrder DESC
+    ) AS lr
+    WHERE m.dt_tuesdayOrder = '#tuesdayOrder#'
+        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
         <!--- where view a SKU that was already inserted --->
         <CFIF IsDefined("URL.moveItToTheTop") OR alreadyInserted IS "yes">
             AND vc_sku = '#moveItToTheTop#'
         </CFIF>
         -- ace items only
-        AND vc_sku IS NOT NULL
+        AND m.vc_sku IS NOT NULL
         --omit old upcs
-        AND vc_sku <> 0
-        --AND vc_desc IS NOT NULL
-
+        AND m.vc_sku <> 0
         -- only ones needing boss's input
         <CFIF SESSION.showWhatLines EQ "qtyNull">
-             AND in_qty IS NULL
+                AND in_qty IS NULL
         </CFIF>
         <CFIF SESSION.showWhatLines EQ "opaRetailNull">            
             AND (
@@ -404,19 +426,9 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                     )
                 )
         </CFIF>         
-        ORDER BY #SESSION.desiredSorder#
-    </CFQUERY>
-<CFELSE>
-    <!--- otherVendors --->
-    <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
-        SELECT *, Right(vc_GTIN,5) AS vendor
-        FROM tb_opaWOF
-        WHERE dt_tuesdayOrder = '#tuesdayOrder#'
-        AND (b_moved <> 1 OR b_moved IS NULL)
-        AND vc_gtin LIKE '%)'
-        ORDER BY vendor, #SESSION.desiredSorder#
-    </CFQUERY>
-</CFIF>    
+    ORDER BY #SESSION.desiredSorder#
+</CFQUERY>
+  
 <!--- 
 ██████   █████  ████████ ███████ ███████     ██████  ██████   ██████  ██████  ██████   ██████  ██     ██ ███    ██ 
 ██   ██ ██   ██    ██    ██      ██          ██   ██ ██   ██ ██    ██ ██   ██ ██   ██ ██    ██ ██     ██ ████   ██ 
@@ -474,7 +486,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
             <!--- new: --->&nbsp;<BR><!--- 
             <A HREF=?expiredBinTags>expired bin tags</A> --->
             <BR><BR>
-            <A HREF="?otherVendors">other vendors</A></TD>
+            <A HREF="##">other vendors</A></TD>
         <TD WIDTH="1%" NOWRAP><!--- 
             go down to: <A HREF="##movedOut">Moved Out</A>, <A HREF="##_print">Print</A><br />
             <A HREF="admin_item_WOF_frameset.cfm" target="_top">show admin</A>&nbsp;&nbsp;&nbsp;<a href="http://www.buyhardwaresupplies.com/admin_item_WOF_bottom.cfm" target="_top">show list only</a> --->
@@ -570,20 +582,10 @@ off --->
         <CFSET thisTabIndex_QOO       = CurrentRow & "2">
 
         <CFOUTPUT>
-            <!--- for otherVendors----------------------------------------- --->
-            <CFIF isDefined("URL.otherVendors") IS true>
-                <CFSET q_WOF.vc_sku = vc_GTIN>
-            <CFELSEIF isDefined("URL.expiredBinTags")>                
-                <CFSET q_WOF.vc_sku = "?">           
-                <CFSET q_WOF.vc_desc = vc_GTIN>
-            </CFIF>
     <!--- start subsequent rows================================================================ --->
             <TR ONCLICK="this.style.backgroundColor = 'ffffc0'" ONDBLCLICK="this.style.backgroundColor = 'FFFFFF'" 
-            <CFSET listOfSeconds = "188187,188223,188218,188219,188252,188254,188253,188222,188220,188221,188255,188256">
             <CFIF vc_ahole EQ "was in 12/20">
                 STYLE = "background-color:rgb(247, 202, 235);"
-            <CFELSEIF ListFind(listOfSeconds, PK_orderLineID) GT 0>
-                STYLE = "color:red"
             <CFELSEIF IsDefined("FORM.hidden_sku_add") AND CurrentRow EQ 1>
                 STYLE = "background-color:##ffffc0;"
             </CFIF>  
@@ -744,11 +746,13 @@ off --->
    ██    ██   ██ ██████  ███████ ███████             ███████ ██   ██ ███████    ██        ██   ██ ███████    ██    ██   ██ ██ ███████ 
 --->
             <TD NOWRAP ID="id_lastRetail#CurrentRow#" class="TDlastRetail">
-                <!--- width managed in style css --->
-                <IFRAME width="100%" height="15" frameborder="0" 
-                    marginheight="0" marginwidth="0" 
-                    scrolling="no"
-                    src="admin_WOF_historicalOpaRetails.cfm?thisSKU=#vc_sku#&thisTuesdayOrder=#dateFormat(tuesdayOrder, "m/d/yy")#">insdie iframe</iframe></TD>
+                <cfif last_tuesdayOrder IS ''>
+                    no history
+                <cfelse>
+                        <cfset dateFormatted = dateFormat(last_tuesdayOrder, "m/d/yy")>
+                        <cfset costFormatted = decimalFormat(last_eachCost)>
+                        <span style=" white-space: nowrap;">#last_opaRetail#<span style=color:blue>/#costFormatted#</span> (#dateFormatted#)</span>
+                </cfif></TD>
             <!--- delete/move --------------------------------------------- --->
             <TD ALIGN="center">
                 <!--- keeped deletes for now, to go back and fix bad SKUs, like 1501949 --->
