@@ -70,11 +70,29 @@ Notes:              5/30/19 4:14A Thursday
     TD  {padding:4;font-family:tahoma;font-size:11px;xtext-align:center;border:1px solid gray}
     .TDmoney{padding-left:10px; padding-right:4;font-family:tahoma;font-size:11px;text-align:right}
     .TDlastRetail{padding-left:5;padding-top:5;width:142px}
-    .textBox_small,.textBox_smallQOO,.qoo-input{font-size:11px;font-family:tahoma;text-align:right;
+    .textBox_small,.textBox_smallQOO,.class_inputs{font-size:11px;font-family:tahoma;text-align:right;
                             border-left:1px solid black;
                             border-top:1px solid black;
                             border-right:1px solid #cccccc;
                             border-bottom:1px solid #cccccc}
+    #error-banner {
+    text-align: center;   /* centers text horizontally */
+        position: fixed;       /* stays at top even when scrolling */
+        top: 10;
+        left: 50%;             /* start from middle */
+        transform: translateX(-50%); /* center horizontally */
+        background: #ffe6e6;
+        border: 1px solid red;
+        color: red;
+        padding: 10px 20px;
+<!---         font-size: 1.5em; --->
+        font-size: 18px;
+        border-radius: 3px;
+        z-index: 2000;         /* sits above everything */
+    }
+
+}
+
 </STYLE>
 <!--- 
 ███████  ██████ ██████  ██ ██████  ████████ 
@@ -103,20 +121,136 @@ Notes:              5/30/19 4:14A Thursday
     }
     // QOO ---------------------------------------------------------------------
     $(document).ready(function() {
-        // listen for focus
-        $(".qoo-input").on("focus", function() {
-            handleQOOFocusBlur("focus", this);
-        });
-        // listen for blur
-        $(".qoo-input").on("blur", function() {
-            handleQOOFocusBlur("blur", this);
-        });
+        // listen for ...
+        $(".class_inputs").on("focus", fn_focusActions);
+        $(".class_inputs").on("blur" , fn_blurActions);
+
+
+        <CFIF Now() GT MDthursdayMorning_hour>
+            $('input[type="text"]').prop("disabled", true);
+            $("[data-field='field_level2'], [data-field='field_opaRetail'], [data-field='feld_min']")
+                .off("click", fn_clickActions)
+                .on("click", function(e) {
+                    e.preventDefault();
+                    // remove any existing error banner
+                    $("#error-banner").remove();
+                    // create and insert a new banner at the top of the body
+                    $("body").prepend(
+                        "<div id='error-banner'>Too late to edit.<BR>Bin tags were already printed.</div>"
+                        "<div id='error-banner'>Too late to edit.<BR>Order already placed.</div>"
+                    );
+                    // optional: auto-remove after 3 seconds
+                    setTimeout(() => $("#error-banner").fadeOut(300, function() {
+                        $(this).remove();
+                    }), 3000);
+            });
+        <CFELSEIF Now() GT MDthursdayMorning_hour>
+        <CFELSE>
+            $("[data-field='field_level2']").on("click", fn_clickActions);
+        </CFIF>
+
+
+
+
     });
-    // when focus or blur is heard
+
+    function fn_clickActions(){
+        const $row = $(this).closest("tr.class_row[data-pk]");
+        const thisSKU  = $row.data("sku");
+        const thisField= $(this).data("field");
+
+        console.log("fn_clickActions::", thisSKU, "thisField::", thisField);
+
+        window.parent.frames["frame_top"].location.href = `admin_item_WOF_top.cfm?lookup=${thisSKU}`;
+        
+        // Grab the text from the span with data-field="opaRetailValue"
+        const thisLevel2 = $row.find("[data-field='field_level2']").text().trim();
+        // Set that value into the opaRetail input
+        $row.find("[data-field='field_opaRetail']").val(thisLevel2);
+
+        $row.find("[data-field='field_opaRetail']").css({"border":"1px solid green", "background-color":"lightgreen"});
+        $row.find("[data-field='feld_min']").css({"outline": "none", "background-color":"yellow"});
+        $row.find("[data-field='field_min']").select();
+        $row.find("[data-field='field_min']").focus();
+    }
+    function fn_focusActions(){
+        const $row = $(this).closest("tr.class_row[data-pk]");
+        // const pk   = $row.data("pk");
+        const thisSKU  = $row.data("sku");
+        const thisField= $(this).data("field");
+
+        console.log("fn_focusActions__sku::", thisSKU, "thisField::", thisField);
+
+        window.parent.frames["frame_top"].location.href = `admin_item_WOF_top.cfm?lookup=${thisSKU}`;
+        $(this).select();                         // 2.) select all when clicked
+        $(this).css({"outline": "none", "background-color":"yellow"});// 3.) change bg color
+
+        if (thisField === "field_opaRetail" || thisField === "field_min" ) {
+            $row.find("[data-field='field_opaRetail']").css("border-color", "red");
+            $row.find("[data-field='field_min']").css("border-color", "red");
+        }
+    }
+    function fn_blurActions(){
+        const $row = $(this).closest("tr.class_row[data-pk]");
+        const thisPK   = $row.data("pk");
+        const thisSKU  = $row.data("sku");
+        const thisField= $(this).data("field");
+
+        if (thisField === "field_qoo") {
+            const thisQOO = $(this).val().trim();
+            const payload = {
+                    json_pk: thisPK,
+                    json_QOO: thisQOO
+                }
+            console.log("Blur on field_qoo payload::", payload);
+            $(this).css({"border":"1px solid green", "background-color":"lightgreen"});
+            function_ajaxUpdate(payload)
+        } else if (thisField === "field_opaRetail") {
+            console.log("Blur on field_opaRetail field:", thisPK, thisSKU);
+        } else if (thisField === "field_min") {
+            const thisOpaRetail = $row.find("[data-field='field_opaRetail']").val();
+            const thisMin       = $row.find("[data-field='field_min']").val();
+            const payload = {
+                    json_pk: thisPK,
+                    json_opaRetail: thisOpaRetail,
+                    json_min: thisMin
+                }
+            console.log("Blur on field_min, payload::", payload);
+            $row.find("[data-field='field_opaRetail']").css({"border":"1px solid green", "background-color":"lightgreen"});
+            $row.find("[data-field='field_min']").css({"border":"1px solid green", "background-color":"lightgreen"});
+            function_ajaxUpdate(payload)
+        } else {
+            // default case
+            console.log("ERROR: Blur on some other field:", thisField, thisPK, thisSKU);
+        }        
+    }
+    function function_ajaxUpdate(payload) {
+        $.ajax({
+            url: "admin_WOF_ajax_insertUpdate.cfm",
+            method: "POST",
+            data: payload,
+            success: resp => console.log("Update success:", resp),
+            error: err => console.error("Update failed:", err)
+        });
+    }
+    // when focus or blur is heard------------------------------------------
     function handleQOOFocusBlur(stage, thisElement) {
-        var rowId = $(thisElement).data("rowid");
-        var pk    = $(thisElement).data("pk");
-        var sku   = $(thisElement).data("sku");
+        /* var rowId = $(thisElement).data("rowid"); */
+        const thisPk    = $(thisElement).data("pk");
+        const thisSku   = $(thisElement).data("sku");
+        const thisValue = $(thisElement).val();
+        if (stage === "click") { 
+            // 1.) alert if disabled
+            if ($(thisElement).prop("disabled")) {
+                alert("This field is locked and cannot be edited.");
+                return false;
+            }
+            $(thisElement).select(); // select all when clicked
+            // 2.) change bg color
+            $(thisElement).css('background-color', "yellow");
+            // 3.) load this sku in top frame
+            window.top.frames["frame_top"].location.href = "admin_item_WOF_top.cfm?lookup=" + thisSku;
+        }
         if (stage === "focus") {
             // 1.) alert if disabled
             if ($(thisElement).prop("disabled")) {
@@ -125,20 +259,20 @@ Notes:              5/30/19 4:14A Thursday
             }
             $(thisElement).select(); // select all when clicked
             // 2.) change bg color
-            $(".qoo-input[data-rowid='" + rowId + "']").css("background-color", "#ffffcc");
+            $(thisElement).css('background-color', "yellow");
             // 3.) load this sku in top frame
-            window.top.frames["frame_top"].location.href = "admin_item_WOF_top.cfm?lookup=" + sku;
+            window.top.frames["frame_top"].location.href = "admin_item_WOF_top.cfm?lookup=" + thisSku;
         }
         if (stage === "blur") {
             // Validation --------------------------------------
-            var qooVal = $(thisElement).val().trim();
-            var qooInt = parseInt(qooVal, 10);
-            // must be (whole number and <= 9999) OR (spaces or empty string)
-            if (qooVal !== "" && (!/^\d+$/.test(qooVal) || qooInt > 9999)) {
+            const trimmedValue = thisValue.trim();
+            // const qooInt = parseInt(qooVal, 10);
+            // must be (whole number <= 9999) OR (spaces or empty string)
+            if (trimmedValue !== "" && (!/^\d{1,4}$/.test(trimmedValue))) {
                 $(thisElement).val(""); // clear invalid input
                 $(thisElement).select(); // focus and select
                 setTimeout(function() {
-                   alert("You entered:\n         " + qooVal + "\nTry again or leave blank!")
+                   alert("You entered:\n         " + qooVal + "\nTry again or leave blank.")
                 }, 100);
                 setTimeout(function() {
                     $(thisElement).css("background-color", "pink"); // highlight invalid
@@ -146,7 +280,8 @@ Notes:              5/30/19 4:14A Thursday
                 return;
             }
             // turn green when leaving it
-            $(".qoo-input[data-rowid='" + rowId + "']").css("background-color", "lightgreen");
+            // $(".qoo-input[data-rowid='" + rowId + "']").css("background-color", "lightgreen");
+            $(thisElement).css("background-color", "lightgreen");
 
             // upsert QOO------------------------------------------
             var qooVal = $(thisElement).val();
@@ -154,15 +289,15 @@ Notes:              5/30/19 4:14A Thursday
                 url: "admin_WOF_ajax_insertUpdate.cfm",
                 type: "POST",
                 data: {
-                    json_pk: pk,
+                    json_pk: thisPk,
                     // sku: sku,
-                    json_QOO: qooVal
+                    json_QOO: thisValue
                 },
                 success: function(response) {
-                    console.log("7432 QOO updated for row " + rowId + ", sku " + sku);
+                    console.log("7432 QOO " + json_QOO + "updated for pk " + thisPk + ", sku ");
                 },
                 error: function(xhr, status, error) {
-                    console.error("7432 Error updating QOO for row " + rowId + ": " + error);
+                    console.error("7432 Error updating QOO for row " + thisValue + ": " + error);
                 }
             });
         }
@@ -436,7 +571,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 ██   ██ ██   ██    ██    ██           ██     ██   ██ ██   ██ ██    ██ ██      ██   ██ ██    ██ ██ ███ ██ ██  ██ ██ 
 ██████  ██   ██    ██    ███████ ███████     ██████  ██   ██  ██████  ██      ██████   ██████   ███ ███  ██   ████ 
  --->                                                                                                
-<CFQUERY NAME="q_tuesdays" DATASOURCE="#application.bhsOrderInfo1#" CACHEDWITHIN="#CreateTimeSpan(1,0,0,0)#">
+<CFQUERY NAME="q_tuesdays" DATASOURCE="#application.bhsOrderInfo1#">
     SELECT DISTINCT dt_tuesdayOrder
     FROM tb_opaWOF
     UNION 
@@ -462,7 +597,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                 </TR>
                 <TR>
                     <TD ALIGN=right nowrap style="padding:2;padding-bottom:1">
-                        Next order due on xxxxxx,</TD>
+                        Next order due on Monday,</TD>
                     <TD style="padding:2;padding-left:7;padding-bottom:1">
                         #DateFormat(nextTuesday,"mm/dd/yy")#
                         </CFOUTPUT></TD>
@@ -583,23 +718,25 @@ off --->
 
         <CFOUTPUT>
     <!--- start subsequent rows================================================================ --->
-            <TR ONCLICK="this.style.backgroundColor = 'ffffc0'" ONDBLCLICK="this.style.backgroundColor = 'FFFFFF'" 
+            <TR ONCLICK   ="this.style.backgroundColor = 'ffffc0'" 
+                ONDBLCLICK="this.style.backgroundColor = 'FFFFFF'" 
+                class="class_row"
+                data-pk="#pk_orderLineID#" 
+                data-sku="#vc_sku#"
             <CFIF vc_ahole EQ "was in 12/20">
                 STYLE = "background-color:rgb(247, 202, 235);"
             <CFELSEIF IsDefined("FORM.hidden_sku_add") AND CurrentRow EQ 1>
                 STYLE = "background-color:##ffffc0;"
-            </CFIF>  
-                >
+            </CFIF>
+            >
             <!--- SKU ----------------------------------------------------- --->
-            <TD ID="id_sku#CurrentRow#"<CFIF isDefined("URL.otherVendors") IS true> ALIGN="right"</CFIF>><<CFIF isDefined("URL.expiredBinTags")>x</CFIF>A HREF="admin_item_WOF_top.cfm?lookup=#vc_sku#" TARGET="frame_top" STYLE="color:black" 
-            Xtabindex="#thisTabIndex_sku#">#vc_sku#</A></TD>
-
+            <TD ID="id_sku#CurrentRow#"><A HREF="admin_item_WOF_top.cfm?lookup=#vc_sku#" 
+                TARGET="frame_top" STYLE="color:black" 
+                Xtabindex="#thisTabIndex_sku#">#vc_sku#</A></TD>
             <!--- min ----------------------------------------------------- --->
-            <TD align=center>
-                #vc_min#</TD>
+            <TD align=center>#vc_min#</TD>
             <!--- QOH ----------------------------------------------------- --->
             <TD align=center>#in_QOH#</TD>
-
             <!--- OM ------------------------------------------------------ --->            
             <TD STYLE="color:gray" align=center>#in_OM#</TD>
 
@@ -611,34 +748,23 @@ off --->
    ██    ██   ██ ██   ██ ██      ██                  ██ ▄▄ ██ ██    ██ ██    ██ 
    ██    ██   ██ ██████  ███████ ███████              ██████   ██████   ██████  
                                                          ▀▀                     
---->
-            <TD ID="id_cellWithQOO" CLASS="class_cellWithQOO">
-                <!--- old ---><!--- 
-                <INPUT TYPE="Text" NAME="text_qtyNew" VALUE="#in_qty#" CLASS="textBox_smallQOO" 
-                STYLE="width:28"
-                TABINDEX="#thisTabIndex_QOO#"
-                ID="id_QOO#currentRow#"> --->
-
-                <!--- new --->
+--->        <TD ID="id_cellWithQOO" CLASS="class_cellWithQOO">
+                <!--- new; see tr for sku, pk--->                
                 <input 
-                    type="text"
-                    class="qoo-input" <!--- 
+                    type="text"<!--- 
                     id="id_QOO#currentRow#"  --->
                     STYLE="width:28"
                     TABINDEX="#thisTabIndex_QOO#"
-                    data-rowid="#currentRow#"
-                    data-pk="#pk_orderLineID#" 
-                    data-sku="#vc_sku#" 
-                    value="#in_qty#">
-            </TD><!--- 
-                <INPUT TYPE="Hidden" NAME="hidden_pk" VALUE="#pk_orderLineID#">
-                <INPUT TYPE="Hidden" NAME="hidden_position" VALUE="#CurrentRow#"> --->
-            </xFORM>
-
+                    value="#in_qty#"
+                    <!--- for listening for focus/blur --->
+                    class="class_inputs" 
+                    <!--- disabled --->
+                    data-field="field_qoo"
+                    >
+            </TD>
 
             <!--- desc ---------------------------------------------------- --->
             <TD STYLE="white-space: nowrap;">#vc_desc#</TD>
-
             <!--- date inserted ------------------------------------------- --->
             <TD STYLE="text-align:center;font-size:10px;color:gray;white-space: nowrap;">
                 #DateFormat(dt_lineInserted,"m/d")#
@@ -652,11 +778,15 @@ off --->
    ██    ██   ██ ██████  ███████ ███████              ██████  ██      ██   ██ ██   ██ ███████    ██    ██   ██ ██ ███████ 
 --->
             <TD ID="id_cellWithOpaRetail" CLASS="class_opaRetailAndMin">
-                <INPUT TYPE="Text" VALUE="#vc_opaRetail#" CLASS="textBox_small" 
-                STYLE="width:70"
-                MAXLENGTH="12"
-                TABINDEX="#thisTabIndex_opaRetail#"
-                ID="id_opaRetail#CurrentRow#">
+                <!--- new; see tr for sku, pk--->                
+                <input 
+                    type="text"
+                    STYLE="width:70"
+                    TABINDEX="#thisTabIndex_opaRetail#" <!--- opaRetail --->                
+                    value="#vc_opaRetail#"              <!--- opaRetail --->   
+                    class="class_inputs" 
+                    data-field="field_opaRetail"
+                    <!--- disabled --->>         
             </TD>
             <!--- min (input 3of3)-----------------------------------------
 ████████  █████  ██████  ██      ███████             ███    ███ ██ ███    ██ 
@@ -665,76 +795,29 @@ off --->
    ██    ██   ██ ██   ██ ██      ██                  ██  ██  ██ ██ ██  ██ ██ 
    ██    ██   ██ ██████  ███████ ███████             ██      ██ ██ ██   ████ 
  --->
-            <TD ID="id_cellWithMin" CLASS="class_opaRetailAndMin">
-                <INPUT TYPE="Text" 
-                VALUE="#vc_min#" 
-                CLASS="textBox_small" 
-                STYLE="width:18;text-align:center"                 
-                MAXLENGTH="2"
-                TABINDEX="#thisTabIndex_min#"
-                ID="id_min#CurrentRow#">
+            <TD>
+                <input 
+                    type="text"
+                    STYLE="width:18;text-align:center"  
+                    TABINDEX="#thisTabIndex_min#"       <!--- MIN --->                
+                    value="#vc_min#"                    <!--- MIN --->   
+                    class="class_inputs" 
+                    data-field="field_min"
+                    <!--- disabled --->>
             </TD>
-                <INPUT TYPE="Hidden" NAME="hidden_pk" VALUE="#pk_orderLineID#"
-                ID="id_hidden_pk#CurrentRow#">                
-                <INPUT TYPE="Hidden" NAME="hidden_position" VALUE="#CurrentRow#">
-            </xFORM>
 
             <!--- level2 (formerly ace retail, level1)--------------------- --->
             <TD CLASS="TDmoney" TITLE="Click to accept 'level2' as opa retail."
-                bgcolor="##FDF2D3"><SPAN ID="id_aceRetail#CurrentRow#">#DecimalFormat(sm_aceRetail)#</SPAN><DIV 
-                ID=stage#CurrentRow# style="position:absolute;left:-1000px"></DIV></TD>
-           
-            <!--- send opaRetail, min to admin_WOF_ajax_insertUpdate.cfm to UPDATE vc_min, vc_opaRetail
-            $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ --->
-            <SCRIPT>
-                // $( "##id_opaRetail#CurrentRow#" ).focus(function() {
-                //     $("##id_opaRetail#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                //     $("##id_min#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                //     var thisAceRetail =  $("##id_aceRetail#CurrentRow#").html();
-                //     // alert(thisAceRetail);
-                //     //id_opaRetail#CurrentRow#.val() = thisAceRetail;
-                //     //turning off $("##id_opaRetail#CurrentRow#").val(thisAceRetail)  ;
-                //     $("##id_opaRetail#CurrentRow#").select(); //has to go before focus
-                //     $(window.parent.frames["frame_top"].document.location).attr("href","admin_item_WOF_top.cfm?lookup=#vc_sku#");
-                // });
-                // $( "##id_min#CurrentRow#" ).focus(function() {
-                //     $("##id_min#CurrentRow#").select();
-                // });
-                // $( "##id_min#CurrentRow#" ).blur(function() {
-                //     var thisOpaRetail = $("##id_opaRetail#CurrentRow#").val();
-                //     var thisMin       = $("##id_min#CurrentRow#").val();
-                //     var thisPk        = $("##id_hidden_pk#CurrentRow#").val();
-                //     $("##stage#CurrentRow#").load('admin_WOF_ajax_insertUpdate.cfm', {
-                //         "json_opaRetail":thisOpaRetail,
-                //         "json_min":thisMin,
-                //         "json_pk":thisPk
-                //     } );                    
-                //     $("##id_opaRetail#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
-                //     $("##id_min#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
-                // });
-            </SCRIPT>
+                bgcolor="##FDF2D3"
+                data-field="field_level2">#DecimalFormat(sm_aceRetail)#</TD>
+
             <!--- make level2 (formerly ace retail, level1 ) the opaRetail 
 ████████  █████  ██████  ██      ███████             ██      ███████ ██    ██ ███████ ██      ██████       ██████  ██████  ██████  ██    ██ 
    ██    ██   ██ ██   ██ ██      ██                  ██      ██      ██    ██ ██      ██           ██     ██      ██    ██ ██   ██  ██  ██  
    ██    ███████ ██████  ██      █████   █████ █████ ██      █████   ██    ██ █████   ██       █████      ██      ██    ██ ██████    ████   
    ██    ██   ██ ██   ██ ██      ██                  ██      ██       ██  ██  ██      ██      ██          ██      ██    ██ ██         ██    
    ██    ██   ██ ██████  ███████ ███████             ███████ ███████   ████   ███████ ███████ ███████      ██████  ██████  ██         ██    
-                                                                                                                                            
-                                                                                                                                            
  --->
-            <SCRIPT>
-                // $("##id_aceRetail#CurrentRow#").click(function () {
-                //     var thisAceRetail =  $(this).html();
-                //     //alert(thisAceRetail);
-                //     //id_opaRetail#CurrentRow#.val() = thisAceRetail;
-                //     $("##id_opaRetail#CurrentRow#").val(thisAceRetail)  ;
-                //     $("##id_opaRetail#CurrentRow#").css({"border":"1px solid green", "background-color":"lightgreen"});
-                //     $("##id_min#CurrentRow#").css({"border":"1px solid red", "background-color":"yellow"});
-                //     $("##id_min#CurrentRow#").select(); //has to go before focus
-                //     $("##id_min#CurrentRow#").focus();
-                // });
-            </SCRIPT>
-
             <!--- eachCost ----------------------------- --->
             <TD CLASS="TDmoney">#cleanFormat(sm_eachCost)#</TD>
 
@@ -878,7 +961,7 @@ off --->
 go to top of: <A HREF="<!--- admin_item_WOF_bottom.cfm --->#top">Current Order</A><BR><BR>
 </BODY>
 
-<CFIF Now() GT MDthursdayMorning_hour>    
+<CFIF Now() GT MDthursdayMorning_hour>
     <SCRIPT>
         $('input[type="text"]').prop("disabled", true);
         $('.class_cellWithQOO,.class_opaRetailAndMin,.class_M').click(function(){ 
