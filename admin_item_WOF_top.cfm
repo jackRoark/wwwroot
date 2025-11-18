@@ -111,34 +111,7 @@ Notes:
          goto acenet for replacement.   --->(<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go home</A>)  
         <BR>
         <BR>
-        <A href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" target="_blank" style="font-weight:bold;font-size:15px">check <CFOUTPUT>#thisSKU#</CFOUTPUT>on acenet</A>
-
-        <A HREF="https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22<CFOUTPUT>#thisSKU#</CFOUTPUT>%22%7D" 
-        target="_blank">acenet</A>
-
-
-                <CFSCRIPT>/* 
-                    this_sku  = "8888888"; */
-                    thisOnclick = "window.open(this.href, 'newwindow', 'left=10, top=20, width=400, height=300'); return false;";
-
-                    this_desc = "<A HREF=https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
-                                q_detail4.vc_sku & 
-                                "%22%7D target=_blank &
-                                thisOnclick>acenet</A>";
-
-                    thisHREF = "https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
-                                q_detail4.vc_sku & 
-                                "%22%7D"
-
-                    this_desc = "<A HREF=" & 
-                                thisURL &
-                                thisOnclick
-
-                </CFSCRIPT>
-
-                <B>Open this SKU in #this_desc#.
-                <a href="javascript:void(0)" id="myLink">Open windows</a>
-                </B>
+        <A href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" target="_blank" style="font-weight:bold;font-size:15px">go see what acenet says about <CFOUTPUT>#thisSKU#</CFOUTPUT></A>
      </DIV>
 
     <CFQUERY name="q_detail6" datasource="#application.bhs_inventory1#">
@@ -242,34 +215,16 @@ Notes:
                 <br />
                 <CFOUTPUT>
                     <IMG src="https://images.aceservices.com/#Left(q_detail4.vc_sku,2)#/#Mid(q_detail4.vc_sku,3,2)#/#Trim(q_detail4.vc_sku)#_A.eps_High.jpg" width="100"><BR><BR><!--- 
-██    ██ ███    ██ ██████  ███████ ██████      ██ ███    ███  █████   ██████  ███████ 
-██    ██ ████   ██ ██   ██ ██      ██   ██     ██ ████  ████ ██   ██ ██       ██      
-██    ██ ██ ██  ██ ██   ██ █████   ██████      ██ ██ ████ ██ ███████ ██   ███ █████   
-██    ██ ██  ██ ██ ██   ██ ██      ██   ██     ██ ██  ██  ██ ██   ██ ██    ██ ██      
- ██████  ██   ████ ██████  ███████ ██   ██     ██ ██      ██ ██   ██  ██████  ███████  --->
+                    <IMG SRC="http://assets.zuhof.com/#Trim(q_detail4.vc_sku)#a.jpg" BORDER="0" WIDTH="100" HEIGHT=""><BR> --->
 
-                    <CFSCRIPT>/* 
-                        this_sku  = "8888888"; */
-                        thisOnclick = "window.open(this.href, 'newwindow', 'left=10, top=20, width=400, height=300'); return false;";
-
+                    <CFSCRIPT>
+                        this_sku  = "8888888";
                         this_desc = "<A HREF=https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
                                     q_detail4.vc_sku & 
-                                    "%22%7D target=_blank &
-                                    thisOnclick>acenet</A>";
-
-                        thisHREF = "https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
-                                    q_detail4.vc_sku & 
-                                    "%22%7D"
-
-                        this_desc = "<A HREF=" & 
-                                    thisURL &
-                                    thisOnclick
-
+                                    "%22%7D target=_blank>acenet</A>";
                     </CFSCRIPT>
 
                     <B>Open this SKU in #this_desc#.</B>
-
-<a href="https://www.example.com" onclick="window.open(this.href, 'newwindow', 'left=10, top=20, width=400, height=300'); return false;">Open in new window</a>
                 </CFOUTPUT>
 
             </TD>
