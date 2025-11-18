@@ -310,7 +310,9 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 0800a on thu, when oa should print md --->
 <CFSET tue = 3>
 <CFSET thu = 5>
-<CFIF DatePart("w", Now()) EQ tue>
+<CFSET mon = 2>
+<CFSET wed = 4>
+<CFIF DatePart("w", Now()) EQ mon>
     <BODY ONLOAD=refreshAt(10,55,0)>
 </CFIF>    
 <CFIF DatePart("w", Now()) EQ thu>
