@@ -105,13 +105,50 @@ Notes:
     </CFQUERY>
 </CFIF>    
 
-<!--- NOT FOUND, show old info------------------------------------------------------------------------------ --->
+<!--- NOT FOUND, show old info------------------------------------------------------------------------------ ---><!--- 
+███    ██  ██████  ████████     ███████  ██████  ██    ██ ███    ██ ██████  
+████   ██ ██    ██    ██        ██      ██    ██ ██    ██ ████   ██ ██   ██ 
+██ ██  ██ ██    ██    ██        █████   ██    ██ ██    ██ ██ ██  ██ ██   ██ 
+██  ██ ██ ██    ██    ██        ██      ██    ██ ██    ██ ██  ██ ██ ██   ██ 
+██   ████  ██████     ██        ██       ██████   ██████  ██   ████ ██████   --->
 <CFIF q_detail4.RecordCount EQ 0>   
-    <DIV style="font-weight:bold;font-size:15px"><CFOUTPUT>"#thisSKU#"</CFOUTPUT> NOT FOUND in current database. <!---  !; 
-         goto acenet for replacement.   --->(<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go home</A>)  
+    <DIV style="font-weight:bold;font-size:15px">
+        <cfif thisSKU NEQ '8888888'>
+            <CFOUTPUT>"#thisSKU#"</CFOUTPUT>
+        </cfif>
+        NOT FOUND in current database.
+        (<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go back</A>)  
         <BR>
         <BR>
-        <A href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" target="_blank" style="font-weight:bold;font-size:15px">go see what acenet says about <CFOUTPUT>#thisSKU#</CFOUTPUT></A>
+        <A href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" target="_blank" style="font-weight:bold;font-size:15px">check <CFOUTPUT>#thisSKU#</CFOUTPUT>on acenet</A>
+
+        <A HREF="https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22<CFOUTPUT>#thisSKU#</CFOUTPUT>%22%7D" 
+        target="_blank">acenet</A>
+
+
+                <CFSCRIPT>/* 
+                    this_sku  = "8888888"; */
+                    thisOnclick = "window.open(this.href, 'newwindow', 'left=10, top=20, width=400, height=300'); return false;";
+
+                    this_desc = "<A HREF=https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
+                                q_detail4.vc_sku & 
+                                "%22%7D target=_blank &
+                                thisOnclick>acenet</A>";
+
+                    thisHREF = "https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
+                                q_detail4.vc_sku & 
+                                "%22%7D";
+
+                    this_desc = "<A HREF=" & 
+                                thisHREF &
+                                thisOnclick;
+
+                </CFSCRIPT>
+
++                   <A 
+                        href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" 
+                        target="_blank" 
+                        style="font-weight:bold;font-size:15px">go see what <CFOUTPUT>acenet</CFOUTPUT> says about #thisSKU#</A>
      </DIV>
 
     <CFQUERY name="q_detail6" datasource="#application.bhs_inventory1#">
@@ -209,22 +246,43 @@ Notes:
     <CFINCLUDE template="/opa/wof2/menu.inc">
     <TABLE BORDER="0" WIDTH="500">
         <TR>
-
-            <!--- image column ------------------------------------------------------------------------------------------- --->
+            <!--- image column ------------------------------------------------------------------------------------------- ---><!--- 
+██    ██ ███    ██ ██████  ███████ ██████      ██ ███    ███  █████   ██████  ███████ 
+██    ██ ████   ██ ██   ██ ██      ██   ██     ██ ████  ████ ██   ██ ██       ██      
+██    ██ ██ ██  ██ ██   ██ █████   ██████      ██ ██ ████ ██ ███████ ██   ███ █████   
+██    ██ ██  ██ ██ ██   ██ ██      ██   ██     ██ ██  ██  ██ ██   ██ ██    ██ ██      
+ ██████  ██   ████ ██████  ███████ ██   ██     ██ ██      ██ ██   ██  ██████  ███████  --->
             <TD VALIGN="top" WIDTH="280">
                 <br />
                 <CFOUTPUT>
-                    <IMG src="https://images.aceservices.com/#Left(q_detail4.vc_sku,2)#/#Mid(q_detail4.vc_sku,3,2)#/#Trim(q_detail4.vc_sku)#_A.eps_High.jpg" width="100"><BR><BR><!--- 
-                    <IMG SRC="http://assets.zuhof.com/#Trim(q_detail4.vc_sku)#a.jpg" BORDER="0" WIDTH="100" HEIGHT=""><BR> --->
+                    <IMG src="https://images.aceservices.com/#Left(q_detail4.vc_sku,2)#/#Mid(q_detail4.vc_sku,3,2)#/#Trim(q_detail4.vc_sku)#_A.eps_High.jpg" width="100"><BR><BR>
 
                     <CFSCRIPT>
-                        this_sku  = "8888888";
-                        this_desc = "<A HREF=https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
-                                    q_detail4.vc_sku & 
-                                    "%22%7D target=_blank>acenet</A>";
-                    </CFSCRIPT>
 
-                    <B>Open this SKU in #this_desc#.</B>
+                        thisHREF = "https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
+                                    q_detail4.vc_sku & 
+                                    "%22%7D";
+
+                        thisOnclick = "window.open(this.href, 'newwindow', 'left=10, top=20, width=400, height=300'); return false;";
+
+                        thisAtag = "<A HREF=https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
+                                    q_detail4.vc_sku & 
+                                    "%22%7D target=_blank &
+                                    thisOnclick>acenet</A>";
+
+                        // this_desc2 = "<A HREF=" & 
+                        //             thisHREF &
+                        //             thisOnclick;
+
+                        thisLink = 2;
+
+                    </CFSCRIPT><!--- 
++                   <A 
+                        href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" 
+                        target="_blank" 
+                        style="font-weight:bold;font-size:15px">go see what <CFOUTPUT>acenet</CFOUTPUT> says about #thisSKU#</A> --->
+                    <B>Open this SKU in #thisAtag#.</B>
+
                 </CFOUTPUT>
 
             </TD>
