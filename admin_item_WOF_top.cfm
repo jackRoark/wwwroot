@@ -11,8 +11,8 @@ Description:        look up sku
 Notes:
 
 =========================================================================== --->
-<!---
 <CFINCLUDE TEMPLATE="notPublic.inc">
+<!---
 <CFIF NOT IsDefined("SESSION.papLoggedIn")>
     <CFSET SESSION.papLoggedIn = false>
 </CFIF>
@@ -55,7 +55,12 @@ Notes:
     .skuDEsc{font-weight: bold;font-family: verdana;font-size:17px}
     .rightPad{padding-right:15px;}
     .hide{border:0px}
-</STYLE>
+</STYLE><!--- 
+███████  ██████ ██████  ██ ██████  ████████ 
+██      ██      ██   ██ ██ ██   ██    ██    
+███████ ██      ██████  ██ ██████     ██    
+     ██ ██      ██   ██ ██ ██         ██    
+███████  ██████ ██   ██ ██ ██         ██     --->
 <SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript" SRC="windowPopper.js"></SCRIPT>
 <SCRIPT>
     function copyToClipBoard(thisObject){
@@ -69,8 +74,138 @@ Notes:
     }
 </SCRIPT>
 <SCRIPT src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></SCRIPT>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const trigger = document.getElementById("open-both");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", function (e) {
+        e.preventDefault();
+        const sku = this.dataset.sku;
+        if (!sku) {
+        console.warn("SKU missing on trigger link");
+        return;
+        }
+
+        // Popup dimension and general options
+        const width = 1200;
+        const height = 1500;
+        const topOffset = 0; // top of current window
+
+        // Anchor to the current browser window's screen position (works better on multi-monitor)
+        const anchorX = (typeof window.screenX !== "undefined") ? window.screenX : (window.screenLeft || 0);
+        const anchorY = (typeof window.screenY !== "undefined") ? window.screenY : (window.screenTop || 0);
+
+        // Build URLs
+        const href1 = `https:\/\/acenet.aceservices.com/item-detail-direct-sku?SKU=${encodeURIComponent(sku)}`;
+        const href2 = `https:\/\/acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22${sku}%22%7D`;
+
+        // Helper to open or update a popup of a given type
+        const popupState = {}; // persists across this single click only — add globally if you want longer-lived state
+
+        function openOrUpdatePopup(linkType, href) {
+        const windowName = "newwindow_" + linkType; // distinct names: newwindow_link1, newwindow_link2
+
+        // Decide left/top relative to the anchor (left for link1, right for link2)
+        let left;
+        if (linkType === "link2") {
+            // place on the right edge of the current window/monitor
+            const currentWindowWidth = window.outerWidth || document.documentElement.clientWidth || 1024;
+            left = anchorX + Math.max(0, currentWindowWidth - width);
+        } else {
+            // place on the left edge of the current window/monitor
+            left = anchorX;
+        }
+        let top = anchorY + topOffset;
+
+        // Clamp to virtual screen bounds (best-effort)
+        const virtualScreenWidth = (screen && typeof screen.availWidth === "number") ? screen.availWidth : (screen.width || 0);
+        if (virtualScreenWidth && left + width > virtualScreenWidth) {
+            left = Math.max(0, virtualScreenWidth - width);
+        }
+
+        const features = `left=${Math.round(left)},top=${Math.round(top)},width=${width},height=${height},status=yes,menubar=yes,toolbar=yes,location=yes,resizable=yes`;
+
+        console.log("Opening/updating", windowName, "href:", href, "features:", features);
+
+        // Try to reuse existing popup reference if still present
+        let popup = popupState[windowName]?.window;
+        if (popup && !popup.closed) {
+            try {
+            if (popup.location && popup.location.href !== href) {
+                popup.location.href = href;
+                console.log("Updated existing popup", windowName);
+            } else {
+                console.log("Reusing existing popup (no URL change)", windowName);
+            }
+            popup.focus();
+            // store sku if desired: popupState[windowName].sku = sku;
+            return popup;
+            } catch (err) {
+            // cross-origin access to popup.location may throw; fall back to opening a new one
+            console.warn("Couldn't access existing popup (cross-origin?), opening new:", err);
+            }
+        }
+
+        // Open a new popup (may be blocked by popup blocker)
+        popup = window.open(href, windowName, features);
+        console.log("popup returned:", popup);
+        if (popup) {
+            try { popup.focus(); } catch (err) { /* ignore focus errors */ }
+            popupState[windowName] = { window: popup };
+
+
+            } else {
+                console.warn("Popup blocked (returned null). Attempting fallbacks...");
+
+                // 1) Try window.open with _blank (sometimes allowed even when features are blocked)
+                try {
+                    const blank = window.open(href, "_blank");
+                    console.log("window.open(href, '_blank') returned:", blank);
+                    if (blank) {
+                    try { blank.focus(); } catch (e) { console.warn("focus() on _blank failed:", e); }
+                    return; // success
+                    }
+                } catch (err) {
+                    console.warn("window.open(href, '_blank') threw:", err);
+                }
+
+                // 2) Try programmatic anchor click (most reliable when executed inside a user click handler)
+                try {
+                    const a = document.createElement("a");
+                    a.href = href;
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer"; // security best-practice
+                    a.style.display = "none";
+                    document.body.appendChild(a);
+                    a.click(); // user gesture context => should open new tab/window
+                    document.body.removeChild(a);
+                    console.log("Fallback anchor clicked (should open new tab):", href);
+                    return; // success (usually)
+                } catch (err) {
+                    console.warn("Fallback anchor click failed:", err);
+                }
+
+                // 3) Last-resort: navigate current window (worst UX, but guaranteed)
+                try {
+                    console.warn("All popup fallbacks failed — navigating current tab as last resort.");
+                    window.location.href = href;
+                } catch (err) {
+                    console.error("Final fallback navigation failed:", err);
+                }
+            }
+
+
+        return popup;
+        }
+
+        // Open both (left first then right — order is arbitrary)
+        openOrUpdatePopup("link1", href1);
+        openOrUpdatePopup("link2", href2);
+    });
+    });
+</script>
 </HEAD>
-</SCRIPT>
 <CFIF IsDefined("URL.submittedSKU")>
     <BODY ONLOAD="document.getElementById('id_text_qty').select();document.getElementById('id_text_qty').style.backgroundColor = 'ffffc0';"><!--- 
 <CFELSE>
@@ -112,43 +247,22 @@ Notes:
 ██  ██ ██ ██    ██    ██        ██      ██    ██ ██    ██ ██  ██ ██ ██   ██ 
 ██   ████  ██████     ██        ██       ██████   ██████  ██   ████ ██████   --->
 <CFIF q_detail4.RecordCount EQ 0>   
-    <DIV style="font-weight:bold;font-size:15px">
+    <DIV style="font-weight:bold;font-size:15px;padding:20px">
         <cfif thisSKU NEQ '8888888'>
             <CFOUTPUT>"#thisSKU#"</CFOUTPUT>
         </cfif>
-        NOT FOUND in current database.
-        (<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go back</A>)  
-        <BR>
-        <BR>
-        <A href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" target="_blank" style="font-weight:bold;font-size:15px">check <CFOUTPUT>#thisSKU#</CFOUTPUT>on acenet</A>
-
-        <A HREF="https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22<CFOUTPUT>#thisSKU#</CFOUTPUT>%22%7D" 
-        target="_blank">acenet</A>
-
-
-                <CFSCRIPT>/* 
-                    this_sku  = "8888888"; */
-                    thisOnclick = "window.open(this.href, 'newwindow', 'left=10, top=20, width=400, height=300'); return false;";
-
-                    this_desc = "<A HREF=https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
-                                q_detail4.vc_sku & 
-                                "%22%7D target=_blank &
-                                thisOnclick>acenet</A>";
-
-                    thisHREF = "https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
-                                q_detail4.vc_sku & 
-                                "%22%7D";
-
-                    this_desc = "<A HREF=" & 
-                                thisHREF &
-                                thisOnclick;
-
-                </CFSCRIPT>
-
-+                   <A 
-                        href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" 
-                        target="_blank" 
-                        style="font-weight:bold;font-size:15px">go see what <CFOUTPUT>acenet</CFOUTPUT> says about #thisSKU#</A>
+            NOT FOUND in current database.
+            (<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go back</A>)  
+        <cfif thisSKU NEQ '8888888'>
+            <BR>
+            <BR>
+            <cfoutput>
+                <!-- single trigger link -->
+                check 
+                <a id="open-both" href="##" data-sku="#thisSKU#"
+                style="font-weight:bold;font-size:16px;color:purple">#thisSKU# on acenet</a> 
+            </cfoutput>
+        </cfif>
      </DIV>
 
     <CFQUERY name="q_detail6" datasource="#application.bhs_inventory1#">
@@ -256,35 +370,16 @@ Notes:
                 <br />
                 <CFOUTPUT>
                     <IMG src="https://images.aceservices.com/#Left(q_detail4.vc_sku,2)#/#Mid(q_detail4.vc_sku,3,2)#/#Trim(q_detail4.vc_sku)#_A.eps_High.jpg" width="100"><BR><BR>
-
-                    <CFSCRIPT>
-
-                        thisHREF = "https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
-                                    q_detail4.vc_sku & 
-                                    "%22%7D";
-
-                        thisOnclick = "window.open(this.href, 'newwindow', 'left=10, top=20, width=400, height=300'); return false;";
-
-                        thisAtag = "<A HREF=https://acenet.aceservices.com/search/product?q=%7B%22QueryText%22%3A%22" & 
-                                    q_detail4.vc_sku & 
-                                    "%22%7D target=_blank &
-                                    thisOnclick>acenet</A>";
-
-                        // this_desc2 = "<A HREF=" & 
-                        //             thisHREF &
-                        //             thisOnclick;
-
-                        thisLink = 2;
-
-                    </CFSCRIPT><!--- 
-+                   <A 
-                        href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=<CFOUTPUT>#thisSKU#</CFOUTPUT>" 
+                    <!--- 
+                    <B>Open this SKU in <A 
+                        href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=#thisSKU#" 
                         target="_blank" 
-                        style="font-weight:bold;font-size:15px">go see what <CFOUTPUT>acenet</CFOUTPUT> says about #thisSKU#</A> --->
-                    <B>Open this SKU in #thisAtag#.</B>
-
+                        style="font-weight:bold;font-size:15px">acenet</A> --->
+                    <B>Open this SKU in <a href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=#thisSKU#"
+                        onclick="window.open(this.href, 'newwindow','left=5,top=5,width=1000,height=1500,status=yes,menubar=yes,toolbar=yes,location=yes,resizable=yes'); 
+                        return false;">acenet</a>
+                    </B>
                 </CFOUTPUT>
-
             </TD>
 
             <!--- detail table  column ------------------------------------------------------------------------------------ --->
