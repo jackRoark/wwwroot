@@ -12,6 +12,7 @@ Notes:              5/30/19 4:14A Thursday
                     level1 replacing aceRetail
 
 =========================================================================== --->
+<CFINCLUDE TEMPLATE="notPublic.inc">
 <CFINCLUDE TEMPLATE="udf_cleanFormat.cfm">
 <CFINCLUDE TEMPLATE="opa/nextTuesday.inc">
 <CFPARAM NAME="insertQ" DEFAULT="no">
@@ -85,11 +86,12 @@ Notes:              5/30/19 4:14A Thursday
         border: 1px solid red;
         color: red;
         padding: 10px 20px;
-<!---         font-size: 1.5em; --->
+        <!--- font-size: 1.5em; --->
         font-size: 18px;
         border-radius: 3px;
         z-index: 2000;         /* sits above everything */
     }
+
 
 }
 
@@ -119,16 +121,51 @@ Notes:              5/30/19 4:14A Thursday
         var timeout = (then.getTime() - now.getTime());
         setTimeout(function() { window.location.reload(true); }, timeout);
     }
-    // QOO ---------------------------------------------------------------------
     $(document).ready(function() {
         // listen for ...
         $(".class_inputs").on("focus", fn_focusActions);
         $(".class_inputs").on("blur" , fn_blurActions);
 
-
-        <CFIF Now() GT MDthursdayMorning_hour>
+        <CFIF Now() GT Now()>
+        <!--- <CFIF Now() GT MDthursdayMorning_hour> --->
             $('input[type="text"]').prop("disabled", true);
-            $("[data-field='field_level2'], [data-field='field_opaRetail'], [data-field='feld_min']")
+            $(".class_cellWithQOO, \
+                .class_inputs, \
+                [data-tr='tr_'], \
+                [data-field='field_qoo'], \
+                [data-field='td_opaRetail'], \
+                [data-field='td_min'], \
+                [data-field='field_level2'], \
+                [data-field='field_M']")
+                .off("click", fn_clickActions)
+                .on("click", function(e) {
+                
+                    console.log("=== CLICK HANDLER FIRED ===");
+                    console.log("MDthursdayMorning_hour - Clicked element:", this);
+                    console.log("Element tag name:", this.tagName);
+                    console.log("Element classes:", this.className);
+                    console.log("Element data-field:", $(this).data('field'));
+                    console.log("Is element disabled:", $(this).prop('disabled'));
+
+                    console.log("MDthursdayMorning_hour", this);
+                    e.preventDefault();
+                    // remove any existing error banner
+                    $("#error-banner").remove();
+                    // create and insert a new banner at the top of the body
+                    $("body").prepend(
+                        "<div id='error-banner'>Too late to edit.<BR>Bin tags were already printed.</div>"
+                        // "<div id='error-banner'>Too late to edit.<BR>Order already placed.</div>"
+                    );
+                    // optional: auto-remove after 3 seconds
+                    setTimeout(() => $("#error-banner").fadeOut(300, function() {
+                        $(this).remove();
+                    }), 3000);
+                });
+        <CFELSEIF Now() GT Now()>
+        <!--- <CFELSEIF Now() GT thisOrdersDeadline1055> --->
+            $('input[type="text"]').prop("disabled", true);
+            $("[data-field='field_qoo'], \
+                [data-field='field_M']")
                 .off("click", fn_clickActions)
                 .on("click", function(e) {
                     e.preventDefault();
@@ -136,7 +173,7 @@ Notes:              5/30/19 4:14A Thursday
                     $("#error-banner").remove();
                     // create and insert a new banner at the top of the body
                     $("body").prepend(
-                        "<div id='error-banner'>Too late to edit.<BR>Bin tags were already printed.</div>"
+                        // "<div id='error-banner'>Too late to edit.<BR>Bin tags were already printed.</div>"
                         "<div id='error-banner'>Too late to edit.<BR>Order already placed.</div>"
                     );
                     // optional: auto-remove after 3 seconds
@@ -144,12 +181,8 @@ Notes:              5/30/19 4:14A Thursday
                         $(this).remove();
                     }), 3000);
             });
-        <CFELSEIF Now() GT MDthursdayMorning_hour>
         <CFELSE>
-            $("[data-field='field_level2']").on("click", fn_clickActions);
         </CFIF>
-
-
 
 
     });
@@ -315,8 +348,8 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 <CFIF DatePart("w", Now()) EQ mon>
     <BODY ONLOAD=refreshAt(10,55,0)>
 </CFIF>    
-<CFIF DatePart("w", Now()) EQ thu>
-    <BODY ONLOAD=refreshAt(8,00,0)>
+<CFIF DatePart("w", Now()) EQ wed>
+    <BODY ONLOAD=refreshAt(4,00,0)>
 </CFIF>    
 
 <!--- when 'add' is attempted from admin_item_WOF_top.cfm
@@ -657,30 +690,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
    ██    ███████ ██████  ██      █████   █████ █████ ███████    ██    ███████ ██████     ██    
    ██    ██   ██ ██   ██ ██      ██                       ██    ██    ██   ██ ██   ██    ██    
    ██    ██   ██ ██████  ███████ ███████             ███████    ██    ██   ██ ██   ██    ██    
- --->
-<CFIF isDefined("URL.otherVendors") IS true OR isDefined("URL.expiredBinTags")><DIV STYLE="padding:10"><A HREF="admin_item_WOF_bottom.cfm">back to WOF</A></DIV></CFIF>
-<BR>
-<STYLE>.id_oneSec {
-    height: 400px;
-    width: 575px;
-    background-color: powderblue;
-    font-family:verdana;
-    font-size:17px;
-    font-weight:bold;
-    text-align:center;
-    vertical-align:middle;/*doesn't work*/
-    padding-top: 100px;
-    }
-</STYLE>
-<!--- lock past orders' tables--------------------------------------------- --->
-<!--- thisOrdersDeadline = tuesdayOrder + 11a --->
-<!--- moved to top --->
-
-<!--- only show this for past orders, to prevent editing before they get switched 
-off --->
-<CFIF Now() GT thisOrdersDeadline1055>
-    <DIV CLASS="id_oneSec" Xstyle="display:none;">one sec...</DIV>
-</CFIF>
+ ---><BR>
 <TABLE CELLPADDING="0" CELLSPACING="0" ID="id_table_main" style="display:none;">
     <!--- start top row======================================================================== --->
     <TR>
@@ -725,6 +735,7 @@ off --->
                 class="class_row"
                 data-pk="#pk_orderLineID#" 
                 data-sku="#vc_sku#"
+                data-tr="tr_"
             <CFIF vc_ahole EQ "was in 12/20">
                 STYLE = "background-color:rgb(247, 202, 235);"
             <CFELSEIF IsDefined("FORM.hidden_sku_add") AND CurrentRow EQ 1>
@@ -760,7 +771,7 @@ off --->
                     value="#in_qty#"
                     <!--- for listening for focus/blur --->
                     class="class_inputs" 
-                    <!--- disabled --->
+                    <CFIF Now() GT MDthursdayMorning_hour>disabled</CFIF>
                     data-field="field_qoo"
                     >
             </TD>
@@ -779,7 +790,7 @@ off --->
    ██    ██   ██ ██   ██ ██      ██                  ██    ██ ██      ██   ██ ██   ██ ██         ██    ██   ██ ██ ██      
    ██    ██   ██ ██████  ███████ ███████              ██████  ██      ██   ██ ██   ██ ███████    ██    ██   ██ ██ ███████ 
 --->
-            <TD ID="id_cellWithOpaRetail" CLASS="class_opaRetailAndMin">
+            <TD ID="id_cellWithOpaRetail" CLASS="class_opaRetailAndMin" data-field='field_opaRetailTD'>
                 <!--- new; see tr for sku, pk--->                
                 <input 
                     type="text"
@@ -842,7 +853,8 @@ off --->
             <TD ALIGN="center">
                 <!--- keeped deletes for now, to go back and fix bad SKUs, like 1501949 --->
                 <A HREF="?moveOut=#pk_orderLineID###currentOrder#CurrentRow#" STYLE="font-weight:bold;color:orange" 
-                TITLE="Move out of this week's order, but don't delete from database" ID="id_M" CLASS="class_M">M</A></TD>
+                TITLE="Move out of this week's order, but don't delete from database" ID="id_M" CLASS="class_M"
+                data-field="field_M">M</A></TD>
             <!--- ahole --------------------------------------------------- --->
             <TD NOWRAP>#vc_ahole#</TD>
             <!--- line # -------------------------------------------------- --->
@@ -854,7 +866,7 @@ off --->
         </DIV>
         </CFOUTPUT>
         <CFIF CurrentRow EQ 10>
-            <CFIF Now() GT MDthursdayMorning_hour>    
+            <CFIF Now() GT MDthursdayMorning_hour>    <!--- 
                 <SCRIPT>
                     $('input[type="text"]').prop("disabled", true);
                     $('.class_cellWithQOO,.class_opaRetailAndMin,.class_M').click(function(){ 
@@ -862,8 +874,8 @@ off --->
                                + "YO! You can't edit a past order! :::::::::\n:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
                         return false; //for link only
                     });
-                </SCRIPT>
-            <CFELSEIF Now() GT thisOrdersDeadline1055>
+                </SCRIPT> --->
+            <CFELSEIF Now() GT thisOrdersDeadline1055><!--- 
                 <SCRIPT>
                     $('.textBox_smallQOO').prop("disabled", true);
                     $('.class_cellWithQOO,.class_M').click(function(){ 
@@ -871,10 +883,10 @@ off --->
                                + "YO! You can't edit a past order! :::::::::\n:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
                         return false; //for link only
                     });
-                </SCRIPT>
+                </SCRIPT> --->
             </CFIF>    
             <SCRIPT>
-                $('.id_oneSec').hide();
+                // $('.id_oneSec').hide();
                 $('#id_table_main').show();
             </SCRIPT>
             <CFFLUSH>
@@ -926,43 +938,9 @@ off --->
     </CFIF> 
 </TABLE>
 
-<CFIF isDefined("URL.otherVendors") IS true>
-    AC1 - AC1 Supply<BR>
-    AF1 - Anchor Fence wholesal<BR>
-    AL1 - Altocraft<BR>
-    AS1 - All States Distributors, Inc<BR>
-    BK1 - bartonKramer<BR>
-    BT1 - BonToolCo<BR>
-    CE1 - City Electric Supply (CES)<BR>
-    DC1 - Deako Coating & Chemical<BR>
-    DC2 - Daniel R Cutie<BR>
-    DJ1 - Dajisali Corp.<BR>
-    EB1 - ebay<BR>
-    ES1 - El Sport Corporation<BR>
-    FC1 - Flanderscorp.com<BR>
-    FP1 - fpg wholesale<BR>
-    HB1 - Howard Berger Co Inc (now WM1)<BR>
-    HC1 - Huerta Chemical Corp<BR>
-    JN1 - J.N.R. Tuma<BR>
-    LP1 - Lion Plumbing<BR>
-    MF1 - Midwest Fasteners<BR>
-    MG1 - Manny's General Fasteners, Corp.<BR>
-    MM1 - M & M Hardware Inc <BR>
-    NI1 - Niagara Industries<BR>
-    NT1 - Nebo Tools (Alliance Sports Group)<BR>
-    OS1 - oscar self-adjusting knee pads<BR>
-    PI1 - Patbest International Corp<BR>
-    PS1 - PrimeSource Building Products Inc<BR>
-    RC1 - rexChemical<BR>
-    RM1 - Rosselle's Metals<BR>
-    SD1 - Sky Distributors Inc<BR>
-    TP1 - The Tile Place<BR>
-    WB1 - Wholesale Building Products LLC <BR>
-    WM1 - World and Main (formerly Howard Berger)<BR>
-</CFIF> 
-go to top of: <A HREF="<!--- admin_item_WOF_bottom.cfm --->#top">Current Order</A><BR><BR>
+<A HREF="#top">back to top</A><BR><BR>
 </BODY>
-
+<!--- 
 <CFIF Now() GT MDthursdayMorning_hour>
     <SCRIPT>
         $('input[type="text"]').prop("disabled", true);
@@ -981,7 +959,7 @@ go to top of: <A HREF="<!--- admin_item_WOF_bottom.cfm --->#top">Current Order</
             return false; //for link only
         });
     </SCRIPT>
-</CFIF>    
+</CFIF>  --->   
 <CFOUTPUT><PRE>
     now                      : #Now()#
     tuesdayOrder             : #tuesdayOrder#
@@ -991,7 +969,7 @@ go to top of: <A HREF="<!--- admin_item_WOF_bottom.cfm --->#top">Current Order</
     2 thisOrdersDeadline1055 : #thisOrdersDeadline1055#|1055a
 </CFOUTPUT>
 <SCRIPT>
-    $('.id_oneSec').hide();
+    // $('.id_oneSec').hide();
     $('#id_table_main').show();
     $('#id_11thRow').hide();//this one doesn't seem to work
     $('.id_11thRow').hide();
