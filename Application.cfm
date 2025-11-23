@@ -17,25 +17,24 @@ Notes:
     <CFAPPLICATION NAME="bhs" CLIENTMANAGEMENT="Yes" SESSIONMANAGEMENT="Yes" SETCLIENTCOOKIES="yes" SESSIONTIMEOUT="#CreateTimeSpan(0,  0,  20,  0)#">
 </CFIF>
 
-<CFSET application.bhs_inventory1   = "dsn_bhsInventory1">
+<CFSET application.bhs_inventory1   = "dsn_bhsInventory1"><!--- 
 <CFSET application.bhs_inventory1_AMZ = "bhs_inventory1_AMZ">
 <CFSET application.bhs_cart1        = "dsn_bhsCart1">
 <CFSET application.np2003cart1      = "bhs_cart1">
-<CFSET application.bhsMarketing1    = "bhs_marketing1">
+<CFSET application.bhsMarketing1    = "bhs_marketing1"> --->
 <CFSET application.bhsOrderInfo1    = "dsn_bhsOrderInfo1"><!---
 <CFSET application.IP_2528massAve   = "24.128.48.238"> ---><!---
 <CFSET application.IP_2528massAve   = "10.1.10.12"> ---><!---
 <CFSET application.IP_condo         = "98.203.59.105"> ---><!---
 <CFSET application.IP_condo         = "174.48.144.52"> ---><!--- now match this in cfadmin on t06 ---><!---
 <CFSET application.mamsIP           = "10.1.10.162"> ---><!--- also server --->
-<!--- <CFSET application.mamsIP           = "174.61.55.179"><!---also server --->  --->
+<!--- <CFSET application.mamsIP           = "174.61.55.179">  ---><!---also server --->
 <CFSET application.mamsIP           = "76.108.19.186"><!---8/12/21 8:23A Thursday---> 
 <CFSET application.opasIPatt        = "104.48.216.232"><!--- att --->
 <CFSET application.opasIPcomcast    = "71.229.98.140"><!--- comcast ---><!--- 
 <CFSET application.myCurrentIP      = "50.140.204.23"> ---><!--- 
 <CFSET application.myCurrentIP      = "66.176.96.203">
 <CFSET application.myCurrentIP      = "172.11.243.197"> --->
-
 
 <CFSET application.myCurrentIP_opera   = "107.167.108.185">
 <!--- 
