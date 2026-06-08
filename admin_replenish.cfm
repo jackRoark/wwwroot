@@ -18,7 +18,7 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
 .buttons_number2{width:150px;height:150px;font-size:100px}
 .select_aholes  {width:670px;height:150px;font-size:100px}
 .link,TD{font-size:60px}
-.ahole  {font-size:30px}
+.ahole,BODY  {font-size:30px}
 </STYLE>
 <CFPARAM NAME="SESSION.ahole" DEFAULT="no_one">
 <CFINCLUDE TEMPLATE="opa/nextTuesday.inc">
@@ -27,17 +27,19 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
 
 <DIV ID="divWait" style="background-color:beige;font-size:60px;position:absolute;width:900px;height:500px;visibility:hidden">one sec...</DIV>
 
+<A href="http://scan.aceopa.com" class=link>scan.aceopa.com</a><BR>
+<cfoutput>SESSION.ahole before assignment::#SESSION.ahole#</cfoutput><BR>
+
 <CFIF IsDefined("URL.thisAhole")>
     <CFSET SESSION.ahole = "#URL.thisAhole#">
 </CFIF>
-
+<cfoutput>SESSION.ahole after assignment::#SESSION.ahole#</cfoutput><BR>
 <CFIF SESSION.ahole IS "no one" OR SESSION.ahole IS "no_one" OR IsDefined("URL.thisAhole")>
     <SPAN CLASS=link>select your name below:</SPAN><BR>
     <SELECT NAME="select_ahole"    
-            ONCHANGE="location.href='?thisAhole=' + this.options[this.selectedIndex].value;this.disable = true"
+            ONCHANGE="location.href='?thisAhole=' + this.options[this.selectedIndex].value;"
             CLASS="select_aholes">
             <OPTION <CFIF SESSION.ahole IS "no_one"> SELECTED </CFIF>VALUE="no_one">(tap here)</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "Andy">   SELECTED </CFIF>VALUE="Andy">Andy</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Eduardo">SELECTED </CFIF>VALUE="Eduardo">Eduardo</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Robert"> SELECTED </CFIF>VALUE="Robert">Robert</OPTION>
             <OPTION <CFIF SESSION.ahole IS "Ele">    SELECTED </CFIF>VALUE="Ele">Ele</OPTION>
@@ -47,7 +49,11 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
             <OPTION <CFIF SESSION.ahole IS "Tony">   SELECTED </CFIF>VALUE="Tony">Tony</OPTION>
             <OPTION <CFIF SESSION.ahole IS "trainee">SELECTED </CFIF>VALUE="trainee">trainee</OPTION>
     </SELECT><BR>    <BR><BR>
-    <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>START</a><!--- 
+    <CFIF SESSION.ahole IS NOT "no_one" and SESSION.ahole IS NOT "no one">
+        <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>START</a><BR>
+        <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fdebug_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>zxing debug</a><BR>
+        <A href="debug_replenish.cfm?u=123456789012" class=link>u= debug</a>
+    </CFIF><!--- 
     <cfdump var="#FORM#">        
     </cfdump>
     <cfdump var="#SESSION#">        
@@ -149,9 +155,10 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
  <CFELSE>
     <DIV class=link ALIGN=CENTER>
     <CFOUTPUT>#SESSION.ahole#</CFOUTPUT>    <BR><BR>
-            <A href="?thisAhole=no one">sign out</A><BR><BR><!--- 
-            <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com      %2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>start scanning</a> --->
-            <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>start scanning</a>
+            <A href="?thisAhole=no one">sign out</A><BR><BR>
+            <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>start scanning</a><BR>
+            <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%debug_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>start scanning</a><BR>
+            <A href="debug_replenish.cfm?u=123456789012" class=link>start scanning</a>
 </CFIF>  
 
 <!--- when QOH is submitted X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X
