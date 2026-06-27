@@ -8,68 +8,77 @@ Date:           Tony 10/26/14 7:23P Sunday
 Description:    ***scan.aceopa.com***
                 goto this after scanning a barcode
 
-Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D';"
+Notes:          see onenote zxing
 
 =========================================================================== ---><!--- 
 <CFINCLUDE TEMPLATE="notPublic.inc"> --->
-<TITLE><cfoutput>#GetFileFromPath(GetCurrentTemplatePath())#</cfoutput></TITLE>
+<TITLE>scan.aceopa.com</TITLE>
 <STYLE>
-.buttons_number {width:100px;height:100px;font-size:80px;}
-.buttons_number2{width:150px;height:150px;font-size:100px}
-.select_aholes  {width:670px;height:150px;font-size:100px}
-.link,TD{font-size:60px}
-.ahole  {font-size:30px}
+    .buttons_number {width:100px;height:100px;font-size:80px;}
+    .buttons_number2{width:150px;height:150px;font-size:100px}
+    .select_aholes  {width:670px;height:150px;font-size:100px}
+    .link,TD{font-size:60px}
+    .ahole  {font-size:30px}
 </STYLE>
-<CFPARAM NAME="SESSION.ahole" DEFAULT="no_one">
+
+<CFPARAM NAME="URL.thisAhole" DEFAULT="nobody">
+<CFPARAM NAME="URL.u"         DEFAULT="none">
+
 <CFINCLUDE TEMPLATE="opa/nextTuesday.inc">
-<CFSET currentTuesday = nextTuesday><!--- 
-<CFSET currentTuesday = '2016-10-11 00:00:00.000'> --->
+<CFSET currentTuesday = nextTuesday>
 
 <DIV ID="divWait" style="background-color:beige;font-size:60px;position:absolute;width:900px;height:500px;visibility:hidden">one sec...</DIV>
 
-<CFIF IsDefined("URL.thisAhole")>
-    <CFSET SESSION.ahole = "#URL.thisAhole#">
-</CFIF>
+<!--- url for scanning --->
+<cfscript>
+    url1 = 'binaryeye://scan/?ret=';
+    url2 = 'http://wof.aceopa.com/admin_replenish.cfm?u={CODE}&thisAhole=';
+    url3 = URL.thisAhole;
+    url4 = url2 & url3;
+    url5 = urlEncodedFormat(url4);
+    url6 = url1 & url5;
+    // writeOutput(url6);
+</cfscript>
 
-<CFIF SESSION.ahole IS "no one" OR SESSION.ahole IS "no_one" OR IsDefined("URL.thisAhole")>
+<CFIF URL.thisAhole IS "nobody" or URL.thisAhole IS 'no_one'>
     <SPAN CLASS=link>select your name below:</SPAN><BR>
     <SELECT NAME="select_ahole"    
             ONCHANGE="location.href='?thisAhole=' + this.options[this.selectedIndex].value;this.disable = true"
             CLASS="select_aholes">
-            <OPTION <CFIF SESSION.ahole IS "no_one"> SELECTED </CFIF>VALUE="no_one">(tap here)</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "Eduardo">SELECTED </CFIF>VALUE="Eduardo">Eduardo</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "Robert"> SELECTED </CFIF>VALUE="Robert">Robert</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "Ele">    SELECTED </CFIF>VALUE="Ele">Ele</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "Alex">   SELECTED </CFIF>VALUE="Alex">Alex</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "AlexJr"> SELECTED </CFIF>VALUE="AlexJr">AlexJr</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "Boss">   SELECTED </CFIF>VALUE="Boss">Boss</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "Tony">   SELECTED </CFIF>VALUE="Tony">Tony</OPTION>
-            <OPTION <CFIF SESSION.ahole IS "trainee">SELECTED </CFIF>VALUE="trainee">trainee</OPTION>
-    </SELECT><BR>    <BR><BR>
-    <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>START</a><!--- 
-    <cfdump var="#FORM#">        
-    </cfdump>
-    <cfdump var="#SESSION#">        
-    </cfdump> --->
-    <CFEXIT>
-</CFIF>
-
-<SCRIPT>
-    function submitAndBlock(){
-
-    }
-</SCRIPT>
-<!--- when upc is scanned --->
-<CFIF IsDefined("URL.u")>
+            <OPTION <CFIF URL.thisAhole IS "no_one"> SELECTED </CFIF>VALUE="no_one">(tap here)</OPTION>
+            <OPTION <CFIF URL.thisAhole IS "Eduardo">SELECTED </CFIF>VALUE="Eduardo">Eduardo</OPTION>
+            <OPTION <CFIF URL.thisAhole IS "Robert"> SELECTED </CFIF>VALUE="Robert">Robert</OPTION>
+            <OPTION <CFIF URL.thisAhole IS "Ele">    SELECTED </CFIF>VALUE="Ele">Ele</OPTION>
+            <OPTION <CFIF URL.thisAhole IS "Alex">   SELECTED </CFIF>VALUE="Alex">Alex</OPTION>
+            <OPTION <CFIF URL.thisAhole IS "AlexJr"> SELECTED </CFIF>VALUE="AlexJr">AlexJr</OPTION>
+            <OPTION <CFIF URL.thisAhole IS "Boss">   SELECTED </CFIF>VALUE="Boss">Boss</OPTION>
+            <OPTION <CFIF URL.thisAhole IS "Tony">   SELECTED </CFIF>VALUE="Tony">Tony</OPTION>
+            <OPTION <CFIF URL.thisAhole IS "trainee">SELECTED </CFIF>VALUE="trainee">trainee</OPTION>
+    </SELECT>
+    
+<!--- ahole but no upc======================================================================== --->
+ <CFELSEIF URL.u IS "none">
+    <DIV class=link ALIGN=CENTER><BR>
+        <CFOUTPUT>
+            #URL.thisAhole# is signed in<BR><BR>
+            <A href="#url6#" class=link>start scanning</a><BR><BR>
+            <A href="?thisAhole=nobody">sign out</A>
+        </CFOUTPUT>
+    </DIV>
+<!--- when upc is scanned ======================================================================--->
+<CFELSEIF IsDefined("URL.u")>
 
     <!--- bad scan --->
     <CFIF Len(URL.u) LT 9>
-        <DIV class="link" align=center>
-            UPC came back as:
-            <DIV style="color: red;"><CFOUTPUT>#URL.u#</CFOUTPUT></DIV>
-            <DIV style="font-size: 30;">(too short!)</DIV>
-        <BR>
-        <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>go back, try again</a>
+        <CFOUTPUT>
+            <DIV class="link" align=center>
+                UPC came back as:
+                <DIV style="color: red;">#URL.u#</DIV>
+                <DIV style="font-size: 30;">(too short!)</DIV>
+                <BR>
+            </DIV>
+            <A href="#url6#" class=link>go back, try again</a>
+        </CFOUTPUT>
         <cfexit>
     </CFIF>    
 
@@ -106,56 +115,42 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
         </cfSCRIPT>
     </CFIF>    
 
-    <FORM method='POST' xonsubmit="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D'">
+    <FORM method='POST'>
     <DIV class=link ALIGN=CENTER>
         <table border="1"><TR><TD>
-            <A href="?thisAhole=no one"><SPAN CLASS="ahole"><CFOUTPUT>#SESSION.ahole#</CFOUTPUT></SPAN></A><BR>
+            <A href="?thisAhole=nobody"><SPAN CLASS="ahole"><CFOUTPUT>#URL.thisAhole#</CFOUTPUT></SPAN></A><BR>
             <CFOUTPUT>#URL.u#</CFOUTPUT></TD>
-    <TD>
-        <BUTTON type="submit" value="0"  ID="name_QOH" NAME="name_QOH" class="buttons_number2" onclick="this.submit;getElementById('divWait').style.visibility='visible'">0</BUTTON>
-        <BUTTON type="submit" value="1"  ID="name_QOH" NAME="name_QOH" class="buttons_number2" onclick="this.submit;getElementById('divWait').style.visibility='visible'">1</BUTTON>
-        <BUTTON type="submit" value="2"  ID="name_QOH" NAME="name_QOH" class="buttons_number2" onclick="this.submit;getElementById('divWait').style.visibility='visible'">2</BUTTON><BR></TD>
-     <TR><TD colspan=2>
-        <BUTTON type="submit" value="3"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">3</BUTTON>
-        <BUTTON type="submit" value="4"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">4</BUTTON>
-        <BUTTON type="submit" value="5"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">5</BUTTON>
-        <BUTTON type="submit" value="6"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">6</BUTTON>
-        <BUTTON type="submit" value="7"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">7</BUTTON>
-        <BUTTON type="submit" value="8"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">8</BUTTON>
-        <BUTTON type="submit" value="9"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">9</BUTTON><br />
-        <!--- 
-        <BUTTON type="submit" value="11" ID="eleven" class="buttons_number">11</BUTTON>
-        <BUTTON type="submit" value="12" ID="zwolf" class="buttons_number">12</BUTTON>
-        <BUTTON type="submit" value="13" ID="dreisen" class="buttons_number">13</BUTTON>
-        <BUTTON type="submit" value="14" ID="fiersen" class="buttons_number">14</BUTTON>
-        <INPUT type="submit" value="15" ID="funfsen" class="buttons_number"> --->
-        <DIV align="center">
+            <TD>
+                <BUTTON type="submit" value="0"  ID="name_QOH" NAME="name_QOH" class="buttons_number2" onclick="this.submit;getElementById('divWait').style.visibility='visible'">0</BUTTON>
+                <BUTTON type="submit" value="1"  ID="name_QOH" NAME="name_QOH" class="buttons_number2" onclick="this.submit;getElementById('divWait').style.visibility='visible'">1</BUTTON>
+                <BUTTON type="submit" value="2"  ID="name_QOH" NAME="name_QOH" class="buttons_number2" onclick="this.submit;getElementById('divWait').style.visibility='visible'">2</BUTTON><BR></TD>
+            <TR><TD colspan=2>
+                <BUTTON type="submit" value="3"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">3</BUTTON>
+                <BUTTON type="submit" value="4"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">4</BUTTON>
+                <BUTTON type="submit" value="5"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">5</BUTTON>
+                <BUTTON type="submit" value="6"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">6</BUTTON>
+                <BUTTON type="submit" value="7"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">7</BUTTON>
+                <BUTTON type="submit" value="8"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">8</BUTTON>
+                <BUTTON type="submit" value="9"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">9</BUTTON><br />
+                <DIV align="center">
             <BUTTON type="button" onclick='document.getElementById("zen").value --;' class="buttons_number2">-</BUTTON>
 
             <INPUT  type="submit" value="10" ID="zen" 
                     name="name_QOH" class="buttons_number2" 
-                    Xonclick="location.href='zxing://scan/?ret=http%3A%2F%2F52.7.2.148%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D';"
                     onclick="this.submit;getElementById('divWait').style.visibility='visible'">
 
             <BUTTON type="button" onclick='document.getElementById("zen").value ++;' class="buttons_number2">+</BUTTON>
         </DIV>
-        <INPUT type="hidden" name="hidden_upc" value=<CFOUTPUT>#URL.u#</CFOUTPUT>>
-        <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>cancel, scan again</a>
-    </FORM>                           <!--- 
-    <A href="zxing://scan/?ret=http%3A%2F%2Ffoo.com%2Fproducts%2F%7BCODE%7D%2Fdescription&SCAN_FORMATS=UPC_A,EAN_13">654</a>
-    <A href="http%3A%2F%2Fzxing.appspot.com%2Fscan%3Fret%3Dhttp%3A%2F%2Fwww.buyhardwaresupplies.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>222</a>
-     --->    
- <CFELSE>
-    <DIV class=link ALIGN=CENTER>
-    <CFOUTPUT>#SESSION.ahole#</CFOUTPUT>    <BR><BR>
-            <A href="?thisAhole=no one">sign out</A><BR><BR><!--- 
-            <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com      %2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>start scanning</a> --->
-            <A href="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D" class=link>start scanning</a>
+        <CFOUTPUT>
+            <INPUT type="hidden" name="hidden_upc" value=#URL.u#>
+            <A href="#url6#" class=link>cancel, scan again</a>
+        </CFOUTPUT>
+    </FORM> 
+
+
 </CFIF>  
 
-<!--- when QOH is submitted X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X
-   X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X
-   X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X    X--->
+<!--- when QOH is submitted=====================================================================--->
 <CFIF IsDefined("FORM.name_QOH")>
     <CFSCRIPT>
         originalScannedUPC = FORM.hidden_upc;
@@ -372,7 +367,7 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
                                     UPDATE 
                                         tb_opaWOF
                                     SET 
-                                        vc_ahole = '#SESSION.ahole#',
+                                        vc_ahole = '#URL.thisAhole#',
                                         in_QOH   = #FORM.name_QOH#
                                     WHERE 
                                         vc_sku = '#this_sku#'
@@ -437,7 +432,7 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
                                          #this_aceRetail#,--sm_level1 is coming in here
                                          #this_eachCost#, 
 
-                                        '#SESSION.ahole#',
+                                        '#URL.thisAhole#',
                                         '#FORM.hidden_upc#',               
                                         #CreateODBCDateTime(Now())#,
                                         '#currentTuesday#',
@@ -448,7 +443,7 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
                                         )
                                 </CFQUERY>                                
                             </CFIF>    
-         ----------------------------------------------------------------------------------------------------------------------------------yes in this weeks WOF via UPC, so update qty and date and ahole only
+         ------------------------------------------------yes in this weeks WOF via UPC, so update qty and date and ahole only
     <CFELSE>
                             FIER
                             <CFQUERY NAME="u_opaWOF" DATASOURCE="#application.bhsOrderInfo1#">
@@ -457,25 +452,12 @@ Notes:          onclick="location.href='zxing://scan/?ret=http%3A%2F%2Fwof.aceop
                                     in_QOH = #FORM.name_QOH#,
                                     dt_lineInserted = #CreateODBCDateTime(Now())#,
                                     b_moved = 0,
-                                    vc_ahole = '#SESSION.ahole#'
+                                    vc_ahole = '#URL.thisAhole#'
 
                                 WHERE vc_gtin = '#FORM.hidden_upc#'
                                 AND dt_tuesdayOrder = '#currentTuesday#'
                             </CFQUERY>
     </CFIF>
     <!--- since came here after scanning, send them back to scan another --->
-    <CFLOCATION URL="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D">
+    <CFLOCATION URL="#url6#">
 </CFIF>
-
-<!--- 
-    <CFDUMP VAR="#variables#" EXPAND="yes">
-    <cfdump var="#FORM#">        
-    </cfdump>
-    <cfdump var="#SESSION#">        
-    </cfdump>
-    <BR><BR><BR><BR>
-    <A HREF="zxing://scan/?ret=http%3A%2F%2Fwof.aceopa.com%2Fadmin_replenish.cfm%3Fu%3D%7BCODE%7D">test iphone1 zxing</A><BR>
-    <A HREF="qrcode://">test iphone2</A>
---->
-
-
