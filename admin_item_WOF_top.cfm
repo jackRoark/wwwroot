@@ -11,7 +11,6 @@ Description:        look up sku
 Notes:
 
 =========================================================================== --->
-<CFINCLUDE TEMPLATE="notPublic.inc">
 <!---
 <CFIF NOT IsDefined("SESSION.papLoggedIn")>
     <CFSET SESSION.papLoggedIn = false>
@@ -153,48 +152,11 @@ Notes:
         if (popup) {
             try { popup.focus(); } catch (err) { /* ignore focus errors */ }
             popupState[windowName] = { window: popup };
-
-
-            } else {
-                console.warn("Popup blocked (returned null). Attempting fallbacks...");
-
-                // 1) Try window.open with _blank (sometimes allowed even when features are blocked)
-                try {
-                    const blank = window.open(href, "_blank");
-                    console.log("window.open(href, '_blank') returned:", blank);
-                    if (blank) {
-                    try { blank.focus(); } catch (e) { console.warn("focus() on _blank failed:", e); }
-                    return; // success
-                    }
-                } catch (err) {
-                    console.warn("window.open(href, '_blank') threw:", err);
-                }
-
-                // 2) Try programmatic anchor click (most reliable when executed inside a user click handler)
-                try {
-                    const a = document.createElement("a");
-                    a.href = href;
-                    a.target = "_blank";
-                    a.rel = "noopener noreferrer"; // security best-practice
-                    a.style.display = "none";
-                    document.body.appendChild(a);
-                    a.click(); // user gesture context => should open new tab/window
-                    document.body.removeChild(a);
-                    console.log("Fallback anchor clicked (should open new tab):", href);
-                    return; // success (usually)
-                } catch (err) {
-                    console.warn("Fallback anchor click failed:", err);
-                }
-
-                // 3) Last-resort: navigate current window (worst UX, but guaranteed)
-                try {
-                    console.warn("All popup fallbacks failed — navigating current tab as last resort.");
-                    window.location.href = href;
-                } catch (err) {
-                    console.error("Final fallback navigation failed:", err);
-                }
-            }
-
+        } else {
+            // *** FALLBACK: open normal window/tab ***
+            window.open(href, "_blank");  // behaves like target="_blank"
+            console.warn("Popup blocked (returned null). Falling back to regular window/tab…", href);
+        }
 
         return popup;
         }
@@ -252,18 +214,19 @@ Notes:
             <CFOUTPUT>"#thisSKU#"</CFOUTPUT>
         </cfif>
             NOT FOUND in current database.
-            (<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go back</A>)  
         <cfif thisSKU NEQ '8888888'>
             <BR>
             <BR>
             <cfoutput>
-                <!-- single trigger link -->
-                check 
-                <a id="open-both" href="##" data-sku="#thisSKU#"
-                style="font-weight:bold;font-size:16px;color:purple">#thisSKU# on acenet</a> 
+                <a href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=#thisSKU#"
+                    style="font-weight:bold;font-size:16px;color:purple"
+                    target="_blank">see #thisSKU# on acenet</a>
             </cfoutput>
+            <BR>
+            <BR>
+            (<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go back</A>)  
         </cfif>
-     </DIV>
+     </DIV><!--- this wasn't being used
 
     <CFQUERY name="q_detail6" datasource="#application.bhs_inventory1#">
         SELECT 
@@ -299,29 +262,22 @@ Notes:
             WHERE vc_sku = '#thisSKU#'
 
         ORDER BY [dt_tuesdayOrder] DESC
-    </CFQUERY>
+    </CFQUERY> --->
 
 
 <!--- FOUND, show table-------------------------------------------------------------------------------------------- --->    
-<CFELSE>
-    <cfscript>
-        rscXqty= 0;
-        rscYqty= 0;
-    </cfscript>
-    <CFQUERY name="q_rscX" datasource="#application.bhs_inventory1#">
-        SELECT si_rscQty from tb_detail4 WHERE ch_rsc = 'AL01' AND vc_sku = '#thisSKU#'
-    </CFQUERY>
-    <CFIF q_rscX.si_rscQty NEQ ''>
-        <CFSET rscXqty = q_rscX.si_rscQty>
-    </CFIF>    
-    <CFQUERY name="q_rscY" datasource="#application.bhs_inventory1#">
-        SELECT si_rscQty from tb_detail4 WHERE ch_rsc = 'FL02' AND vc_sku = '#thisSKU#'
-    </CFQUERY>
-    <CFIF q_rscY.si_rscQty NEQ ''>
-        <CFSET q_rscY = q_rscY.si_rscQty>
-    </CFIF>    
-
-
+<CFELSE><!--- 
+    https://grok.com/c/7df470c8-8d59-4046-9578-3a2e6389740b?rid=913e4514-5189-49da-9aa5-d6615092cf63 --->
+    <cfquery name="q_rsc" datasource="#application.bhs_inventory1#" timeout="10">
+        SELECT 
+            SUM(CASE WHEN ch_rsc = 'AL01' THEN si_rscQty ELSE 0 END) AS rscXqty,
+            SUM(CASE WHEN ch_rsc = 'FL02' THEN si_rscQty ELSE 0 END) AS rscYqty
+        FROM tb_detail4 
+        WHERE vc_sku = <cfqueryparam value="#thisSKU#" cfsqltype="cf_sql_varchar">
+        AND ch_rsc IN ('AL01', 'FL02')
+    </cfquery>
+    <cfset rscXqty = q_rsc.rscXqty>
+    <cfset rscYqty = q_rsc.rscYqty>
 
     <cfoutput query="q_detail4">
         <cfscript>
@@ -346,8 +302,9 @@ Notes:
             }
         </cfscript>
     </cfoutput>
-
-    <CFIF rscXqty + rscYqty EQ 0>
+<!--- 
+    <CFIF val(rscXqty) + val(rscYqty) EQ 0> --->
+    <CFIF                val(rscYqty) EQ 0>
         <SCRIPT>
             $(function(){
                 // $('body').css('background-color', 'blue');
@@ -368,17 +325,28 @@ Notes:
  ██████  ██   ████ ██████  ███████ ██   ██     ██ ██      ██ ██   ██  ██████  ███████  --->
             <TD VALIGN="top" WIDTH="280">
                 <br />
+<!--- 
+first choice
+                    <IMG src="https://cdn-itemimages.aceservices.com/#Left(q_detail4.vc_sku,2)#/#Mid(q_detail4.vc_sku,3,2)#/#Trim(q_detail4.vc_sku)#_A.eps_High.jpg" width="100">
+second choice
+                    <IMG src="https://cdn-itemimages.aceservices.com/#Left(q_detail4.vc_sku,2)#/#Mid(q_detail4.vc_sku,3,2)#/#Trim(q_detail4.vc_sku)#_LA.eps_High.jpg" width="100">
+ --->
+                <!--- https://grok.com/c/7df470c8-8d59-4046-9578-3a2e6389740b?rid=7d93e4eb-804b-4f8e-b4c1-de6eec5cfb16 --->
+                <cfset sku = Trim(q_detail4.vc_sku)>
+                <cfset basePath = "https://cdn-itemimages.aceservices.com/#Left(sku,2)#/#Mid(sku,3,2)#/">
+                <cfset primary  = "#basePath##sku#_A.eps_High.jpg">
+                <cfset fallback = "#basePath##sku#_LA.eps_High.jpg">
+                <cfoutput>
+                    <img src="#primary#" 
+                        width="100" 
+                        alt="Item Image"
+                        onerror="this.onerror=null; this.src='#fallback#';">
+                </cfoutput>
                 <CFOUTPUT>
-                    <IMG src="https://images.aceservices.com/#Left(q_detail4.vc_sku,2)#/#Mid(q_detail4.vc_sku,3,2)#/#Trim(q_detail4.vc_sku)#_A.eps_High.jpg" width="100"><BR><BR>
-                    <!--- 
+                    <BR><BR>
                     <B>Open this SKU in <A 
                         href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=#thisSKU#" 
-                        target="_blank" 
-                        style="font-weight:bold;font-size:15px">acenet</A> --->
-                    <B>Open this SKU in <a href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=#thisSKU#"
-                        onclick="window.open(this.href, 'newwindow','left=5,top=5,width=1000,height=1500,status=yes,menubar=yes,toolbar=yes,location=yes,resizable=yes'); 
-                        return false;">acenet</a>
-                    </B>
+                        target="_blank">acenet</A>
                 </CFOUTPUT>
             </TD>
 
@@ -396,7 +364,9 @@ Notes:
                         <TR><TD style="border: 1px solid black">level1</TD>                       <TD style="border: 1px solid black">#cleanFormat(sm_level1)#</TD>                       <TD style="border: 1px solid black">lastPurchaseDate</TD>       <TD style="border: 1px solid black">#ch_lastPurchaseDate#</TD></TR>          
                         <TR><TD style="border: 1px solid black;background-color:##FDF2D3">level2</TD><TD style="border: 1px solid black;background-color:##FDF2D3">#cleanFormat(sm_level2)#</TD><TD style="border: 1px solid black">expectedArrivalDate</TD>    <TD style="border: 1px solid black">#ch_expectedArrivalDate#</TD></TR>          
                         <TR><TD style="border: 1px solid black">ahCom</TD>                        <TD style="border: 1px solid black">#cleanFormat(sm_ahCom)#</TD>                        <TD style="border: 1px solid black">l x w x h</TD>              <TD style="border: 1px solid black" class="rightPad">#dc_length# x #dc_width# x #dc_height#</TD></TR>          
-                        <TR><TD style="border: 1px solid black">articleStatus</TD>                <TD style="border: 1px solid black">#ch_articleStatus#</TD>                             <TD style="border: 1px solid black">cubic</TD>                  <TD style="border: 1px solid black">#dc_cubic#</TD></TR> 
+                        <cfscript>thisArticleStatus = (listFind("9,C", ch_articleStatus)) ? "CANCELED" : ch_articleStatus;</cfscript>
+                        <cfscript>thisBGcolor       = (listFind("9,C", ch_articleStatus)) ? "yellow  " : "white";         </cfscript>
+                        <TR><TD style="border: 1px solid black">articleStatus</TD>                <TD style="border: 1px solid black" bgcolor="#thisBGcolor#">#thisArticleStatus#</TD>    <TD style="border: 1px solid black">cubic</TD>                  <TD style="border: 1px solid black">#dc_cubic#</TD></TR> 
                         <TR><TD style="border: 1px solid black">om</TD>                           <TD style="border: 1px solid black">#si_om#</TD>                                        <TD style="border: 1px solid black">weight</TD>                 <TD style="border: 1px solid black">#dc_weight#</TD></TR>            
                         <TR><TD style="border: 1px solid black">retailUnits</TD>                  <TD style="border: 1px solid black">#si_retailUnits#</TD>                               <TD style="border: 1px solid black">velocity</TD>               <TD style="border: 1px solid black">#ch_velocity#</TD></TR>                 
                         <TR><TD style="border: 1px solid black">GTIN</TD>                         <TD style="border: 1px solid black" class="rightPad">#vc_GTIN#</TD>                     <TD style="border: 1px solid black">countryOfOrigin</TD>        <TD style="border: 1px solid black">#ch_countryOfOrigin#</TD></TR>             
