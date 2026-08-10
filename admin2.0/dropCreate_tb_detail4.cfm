@@ -50,7 +50,7 @@ Notes:              like this:
             NAME     ="C:\Z\extractedCat2Cat1\runBcp_live_cat2.bat"<!--- 
             ARGUMENTS="/c C:\Z\extractedCat2Cat1\runBcp_live_cat2.bat"  ---><!--- 
             ARGUMENTS="C:\Z\extractedCat2Cat1\runBcp_live_cat2.bat"  --->
-            TIMEOUT  ="420" <!--- 
+            TIMEOUT  ="600" <!--- 
             VARIABLE ="var_cmdLineResults" --->
             errorVariable="errorv">
         </CFEXECUTE>
@@ -141,7 +141,12 @@ Notes:              like this:
             ch_discoveryItem       char     (1),
             ch_lastPurchaseDate    varchar (8),
             ch_countryOfOrigin     char (2)    
-        )
+        );
+
+        -- https://grok.com/c/7df470c8-8d59-4046-9578-3a2e6389740b?rid=91011e4e-2def-4c84-8437-159994878b60
+        CREATE NONCLUSTERED INDEX IX_tb_detail4_vc_sku_ch_rsc 
+        ON tb_detail4 (vc_sku, ch_rsc)
+        INCLUDE (si_rscQty);
     </CFQUERY> 
 
     <CFQUERY NAME="q_success" DATASOURCE="#application.bhs_inventory1#">
