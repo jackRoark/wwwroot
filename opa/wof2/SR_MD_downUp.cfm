@@ -239,6 +239,7 @@ Description:    download stock reserve (SR) and master cross reference (MD) from
                                 FROM tb_SR_current
                                 WHERE ExpectedDeliveryDate = FORMAT(                CURRENT_TIMESTAMP ,'MMM dd yyyy') --today
                                 OR    ExpectedDeliveryDate = FORMAT(DATEADD(hh, 24, CURRENT_TIMESTAMP),'MMM dd yyyy') --tomorrow
+                                OR    ExtractDate          = FORMAT(DATEADD(hh, -48, CURRENT_TIMESTAMP),'MMM dd yyyy') --mon (if now is wed)
                                 -- OR    ExpectedDeliveryDate = 'SEP 29 2022' --custom
                                 -- WHERE [Expected Delivery Date] = '12/28/2018'
                                 -- OR    [Expected Delivery Date] = FORMAT(DATEADD(hh, 24, '9/29/2022'),'MM/dd/yyyy') --tomorrow
