@@ -82,38 +82,6 @@ Notes:          see onenote zxing
         <cfexit>
     </CFIF>    
 
-    <!--- case gtin14, convert to 12 --->
-    <CFIF Len(URL.u) EQ 14>
-        <cfSCRIPT>
-            // from https://cflib.org/udf/UPCCheckDigit
-            gtin14 = "#URL.u#";
-            gtin11 = mid(gtin14, 3, 11);
-            odd = 0;
-            even = 0;
-            total = 0;
-
-            if (NOT IsNumeric(gtin11) OR Len(gtin11) NEQ 11)
-                return(-1);
-
-            for (i=1; i LT 12; i=i+1){
-                    if (i MOD 2)
-                        odd=odd+Mid(gtin11, i, 1);
-                    else
-                        even=even+Mid(gtin11, i, 1);
-                }
-
-            total=(odd*3)+even;
-            total=total mod 10;
-
-            if (total eq 0)
-                checkDigit = 0;
-            else
-                checkDigit = 10-total;
-
-            gtin12 = gtin11 & checkDigit;
-            URL.u = gtin12;
-        </cfSCRIPT>
-    </CFIF>    
 
     <FORM method='POST'>
     <DIV class=link ALIGN=CENTER>
@@ -131,7 +99,13 @@ Notes:          see onenote zxing
                 <BUTTON type="submit" value="6"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">6</BUTTON>
                 <BUTTON type="submit" value="7"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">7</BUTTON>
                 <BUTTON type="submit" value="8"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">8</BUTTON>
-                <BUTTON type="submit" value="9"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">9</BUTTON><br />
+                <BUTTON type="submit" value="9"  ID="name_QOH" NAME="name_QOH" class="buttons_number"  onclick="this.submit;getElementById('divWait').style.visibility='visible'">9</BUTTON>
+                <BUTTON type="submit" value="777" ID="name_QOH" NAME="name_QOH" class="buttons_number" onclick="this.submit;getElementById('divWait').style.visibility='visible'" 
+                style="
+                font-size: 22px; 
+                font-weight:bold;
+                line-height: 1; 
+                text-align: center;">BIN<BR>TAG<BR>ONLY</BUTTON><br />
                 <DIV align="center">
             <BUTTON type="button" onclick='document.getElementById("zen").value --;' class="buttons_number2">-</BUTTON>
 
@@ -150,20 +124,24 @@ Notes:          see onenote zxing
 
 </CFIF>  
 
-<!--- when QOH is submitted=====================================================================--->
-<CFIF IsDefined("FORM.name_QOH")>
+<!--- when QOH is submitted====================================================================================== UPC INCOMING =====================--->
+<CFIF IsDefined("FORM.name_QOH")><!--- 
+    why the fuck are we doing this if both tb4 and wof have multi-len upcs? 2of2 
+    this must've been when upcs printed as integers and were missing the leading zeros--->
     <CFSCRIPT>
-        originalScannedUPC = FORM.hidden_upc;
         if(LEN(FORM.hidden_upc) EQ 11){
-            FORM.hidden_upc = "0" & FORM.hidden_upc;
+            upc12 = "0" & FORM.hidden_upc;
         }
-        if (LEN(FORM.hidden_upc) EQ 10){
-            FORM.hidden_upc = "00" & FORM.hidden_upc;
+        else if (LEN(FORM.hidden_upc) EQ 10){
+            upc12 = "00" & FORM.hidden_upc;
         }
-        if (LEN(FORM.hidden_upc) EQ 9){
-            FORM.hidden_upc = "000" & FORM.hidden_upc;
+        else if (LEN(FORM.hidden_upc) EQ 9){
+            upc12 = "000" & FORM.hidden_upc;
         }
-    </CFSCRIPT> 
+        else {
+            upc12 = Right(FORM.hidden_upc, 12);
+        }    
+    </CFSCRIPT>
 
 
          ------------------------------------------------------------------------------------------------already in this weeks WOF via UPC?
@@ -174,7 +152,7 @@ Notes:          see onenote zxing
         AND dt_tuesdayOrder = '#currentTuesday#'
     </CFQUERY>
 
-         ------------------------------------------------------------------------------------------------not in this week's WOF via UPC, so insert (if not found already there by SKU)
+         -------------------------------------------------------------------------------not in this week's WOF via UPC, so insert (if not found already there by SKU)
     <CFIF q_checkFirst_WOF.RecordCount EQ 0>
                             <!--- first get sku and details with upc, cascading the source (for old UPCs) --->
                             
@@ -183,7 +161,7 @@ Notes:          see onenote zxing
                             <CFQUERY NAME="q_checkFirst_tbDetail4_rscF" DATASOURCE="#application.bhs_inventory1#">
                                 SELECT TOP 1 *
                                 FROM tb_detail4
-                                WHERE vc_gtin = '#FORM.hidden_upc#'
+                                WHERE Right(vc_GTIN,12) = '#upc12#'
                                 AND vc_shortDesc NOT LIKE 'NS%' --block displays, like 038398001040
                             </CFQUERY>
 
@@ -203,7 +181,7 @@ Notes:          see onenote zxing
                                     this_aceRetail        = q_checkFirst_tbDetail4_rscF.sm_level2;
                                     this_eachCost         = q_checkFirst_tbDetail4_rscF.sm_eachCost;          
                                 </CFSCRIPT>
-                             -------------------------------------------------------------------------------------------------not in tb4, so data from older WOFs, tb6, tb3, tb2, tb1
+                             -------------------------------------------------------------------------------------------------not in tb4, so data from older WOFs, tb6, tb3, tb2, tb1, tbg
                             <CFELSE>    
                                 zwei: older WOF--------------------------------------------------------------
                                 <!--- from D:\_\gitRepos\sqlCode\opa\wof.v.2.0\1_mon\UPCs_in_WOFs.sql --->
@@ -216,7 +194,7 @@ Notes:          see onenote zxing
                                         FROM 
                                             tb_opaWOF
                                         WHERE 
-                                            vc_gtin = '#FORM.hidden_upc#'
+                                            Right(vc_GTIN,12) = '#upc12#'
                                         AND 
                                             vc_desc NOT LIKE 'not found:%'
                                         AND 
@@ -232,7 +210,7 @@ Notes:          see onenote zxing
                                         FROM 
                                             tb_opaWOF_backup
                                         WHERE 
-                                            vc_gtin = '#FORM.hidden_upc#'
+                                            Right(vc_GTIN,12) = '#upc12#'
                                         AND 
                                             vc_desc NOT LIKE 'not found:%'
                                         AND 
@@ -248,7 +226,8 @@ Notes:          see onenote zxing
                                         vc_sku, 
                                         vc_shortDesc
                                     FROM tb_detail6
-                                    WHERE vc_GTIN = '#FORM.hidden_upc#'
+                                    WHERE 
+                                        Right(vc_GTIN,12) = '#upc12#'
                                 </CFQUERY>
 
                                 --fier: tb3--------------------------------------------------------------
@@ -257,7 +236,8 @@ Notes:          see onenote zxing
                                         vc_sku, 
                                         vc_shortDesc
                                     FROM tb_detail3
-                                    WHERE vc_GTIN = '#FORM.hidden_upc#'
+                                    WHERE 
+                                        Right(vc_GTIN,12) = '#upc12#'
                                 </CFQUERY>
 
                                 --funf: tb1--------------------------------------------------------------
@@ -272,17 +252,16 @@ Notes:          see onenote zxing
                                 --sechs: tbg--------------------------------------------------------------
                                 <CFQUERY name="q_tbg" datasource="#application.bhs_inventory1#">
                                     SELECT 
-                                        tbg.vc_sku as tbgSKU, 
-
+                                        tbg.vc_sku       as tbgSKU, 
                                         tb4.vc_shortDesc as tbgDesc
                                     FROM 
                                         tb_GTINmfg tbg
-                                    INNER JOIN
-                                        tb_detail4 tb4
-                                    ON
-                                        tbg.vc_sku = tb4.vc_sku
-                                    WHERE 
-                                        Right(tbg.vc_GTIN,12) = '#FORM.hidden_upc#'
+                                    INNER JOIN                  --  why this join? -->for the desc
+                                        tb_detail4 tb4          --  why this join? -->for the desc
+                                    ON                          --  why this join? -->for the desc
+                                        tbg.vc_sku = tb4.vc_sku --  why this join? -->for the desc
+                                    WHERE
+                                        Right(tbg.vc_GTIN,12) = '#upc12#'
                                 </CFQUERY>
 
                                 <CFIF q_wof.RecordCount GT 0>
@@ -312,9 +291,9 @@ Notes:          see onenote zxing
                                                 <CFIF q_tbg.RecordCount GT 0>
                                                     <CFSCRIPT>
                                                         this_sku    = q_tbg.tbgSKU;
-                                                        this_desc   = REPLACE(q_tbg.tbgDesc,'""', '"') & " tb1";
+                                                        this_desc   = REPLACE(q_tbg.tbgDesc,'""', '"') & " (tbg)";
                                                     </CFSCRIPT>
-                                                <CFELSE>
+                                                <CFELSE>    
                                                     <CFSCRIPT>
                                                         this_sku  = "8888888";
                                                         this_desc = "not found: " & 
@@ -368,7 +347,28 @@ Notes:          see onenote zxing
                                         tb_opaWOF
                                     SET 
                                         vc_ahole = '#URL.thisAhole#',
-                                        in_QOH   = #FORM.name_QOH#
+
+                                        in_QOH = CASE 
+                                                    WHEN #FORM.name_QOH# = 777 THEN 
+                                                        CASE 
+                                                            WHEN b_moved = 1 THEN 777      -- was moved out: allow 777 to overwrite
+                                                            ELSE in_QOH                    -- not moved: keep existing QOH
+                                                        END
+                                                    ELSE #FORM.name_QOH#                   -- real QOH: always overwrite
+                                                END,
+
+                                        dt_lineInserted = #CreateODBCDateTime(Now())#,
+                                        b_moved = 0,
+                                    -- in_qty = NULL
+                                    
+                                    
+                                    in_qty = CASE 
+                                                WHEN #FORM.name_QOH# = 777 THEN 
+                                                    CASE 
+                                                        WHEN b_moved = 1 THEN 777      -- was moved out: allow 777 to overwrite
+                                                    END
+                                                ELSE  NULL               -- empty it every time it's scanned
+                                            END
                                     WHERE 
                                         vc_sku = '#this_sku#'
                                     AND 
@@ -418,6 +418,7 @@ Notes:          see onenote zxing
                                         dt_tuesdayOrder,
 
                                         in_QOH,
+                                        in_qty,
                                         b_moved,
                                         vc_min
                                     )VALUES(
@@ -437,6 +438,7 @@ Notes:          see onenote zxing
                                         #CreateODBCDateTime(Now())#,
                                         '#currentTuesday#',
 
+                                        CASE WHEN #FORM.name_QOH# = 777 THEN 777 END,
                                         #FORM.name_QOH#,
                                         0,
                                         '#this_vcMin#'
@@ -447,15 +449,40 @@ Notes:          see onenote zxing
     <CFELSE>
                             FIER
                             <CFQUERY NAME="u_opaWOF" DATASOURCE="#application.bhsOrderInfo1#">
-                                UPDATE tb_opaWOF
+                                UPDATE 
+                                    tb_opaWOF
                                 SET 
-                                    in_QOH = #FORM.name_QOH#,
+                                    vc_ahole = '#URL.thisAhole#',
+                                    -- in_QOH = CASE 
+                                    --             WHEN #FORM.name_QOH# = 777 THEN in_QOH   -- when trying to update existing with 777, keep existing QOH...
+                                    --             ELSE #FORM.name_QOH#                     -- ...unless real QOH
+                                    --         END,
+
+                                    in_QOH = CASE 
+                                                WHEN #FORM.name_QOH# = 777 THEN 
+                                                    CASE 
+                                                        WHEN b_moved = 1 THEN 777      -- was moved out: allow 777 to overwrite
+                                                        ELSE in_QOH                    -- not moved: keep existing QOH
+                                                    END
+                                                ELSE #FORM.name_QOH#                   -- real QOH: always overwrite
+                                            END,
+
                                     dt_lineInserted = #CreateODBCDateTime(Now())#,
                                     b_moved = 0,
-                                    vc_ahole = '#URL.thisAhole#'
-
-                                WHERE vc_gtin = '#FORM.hidden_upc#'
-                                AND dt_tuesdayOrder = '#currentTuesday#'
+                                    -- in_qty = NULL
+                                    
+                                    
+                                    in_qty = CASE 
+                                                WHEN #FORM.name_QOH# = 777 THEN 
+                                                    CASE 
+                                                        WHEN b_moved = 1 THEN 777      -- was moved out: allow 777 to overwrite
+                                                    END
+                                                ELSE  NULL               -- empty it every time it's scanned
+                                            END
+                                WHERE 
+                                    vc_gtin = '#FORM.hidden_upc#'
+                                AND 
+                                    dt_tuesdayOrder = '#currentTuesday#'
                             </CFQUERY>
     </CFIF>
     <!--- since came here after scanning, send them back to scan another --->
