@@ -361,7 +361,6 @@ Notes:          see onenote zxing
                                         b_moved = 0,
                                     -- in_qty = NULL
                                     
-                                    
                                     in_qty = CASE 
                                                 WHEN #FORM.name_QOH# = 777 THEN 
                                                     CASE 
@@ -438,8 +437,8 @@ Notes:          see onenote zxing
                                         #CreateODBCDateTime(Now())#,
                                         '#currentTuesday#',
 
-                                        CASE WHEN #FORM.name_QOH# = 777 THEN 777 END,
                                         #FORM.name_QOH#,
+                                        CASE WHEN #FORM.name_QOH# = 777 THEN 777 END,
                                         0,
                                         '#this_vcMin#'
                                         )
