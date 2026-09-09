@@ -12,7 +12,6 @@ Notes:              5/30/19 4:14A Thursday
                     level1 replacing aceRetail
 
 =========================================================================== --->
-<CFINCLUDE TEMPLATE="notPublic.inc">
 <CFINCLUDE TEMPLATE="udf_cleanFormat.cfm">
 <CFINCLUDE TEMPLATE="opa/nextTuesday.inc">
 <CFPARAM NAME="insertQ" DEFAULT="no">
@@ -49,7 +48,7 @@ Notes:              5/30/19 4:14A Thursday
 </CFIF>
 
 <!--- closing WOF early on halloween to go to tillie's school --->
-<CFIF Now() LT "11/1/17" AND tuesdayOrder EQ "10/31/17">
+<CFIF Now() LT "11/1/17" AND tuesdayOrder EQ "10/31/17">A
     <CFSET thisOrdersDeadline      = DateAdd("h",4,tuesdayOrder)><!--- 4a on tue --->
     <DIV ONCLICK="$(this).hide()" style="background-color:yellow;color:blue;padding:30;border:1px solid black;position:absolute;left:100;top:100;font-size:13px;font-weight:bold">
         Weekly order entry closed early today!<BR><BR>
@@ -57,12 +56,12 @@ Notes:              5/30/19 4:14A Thursday
         (click to hide)
     </DIV>
 <CFELSE>
-    <CFSET thisOrdersDeadline      = DateAdd("h",11,tuesdayOrder)><!--- 11a on tue --->
+    <CFSET thisOrdersDeadline = DateAdd("h",11,tuesdayOrder)><!--- 11a on tue --->
 </CFIF> 
 
-<CFSET MDthursdayMorning_day   = DateAdd("d",2 ,tuesdayOrder)><!--- 2 days after tue: thu --->
-<CFSET MDthursdayMorning_hour  = DateAdd("h",8 ,MDthursdayMorning_day)><!--- 8a thu morning: print MD -->changed it to 5a --->
-<CFSET thisOrdersDeadline1055  = DateAdd("n",-5,thisOrdersDeadline)><!--- 1055a on tue --->
+<CFSET thisOrdersDeadline1055  = DateAdd("n", -5, thisOrdersDeadline)>   <!--- mon, 1055a --->
+<CFSET MDthursdayMorning_day   = DateAdd("d",  1, tuesdayOrder)>         <!--- tue --->
+<CFSET MDthursdayMorning_hour  = DateAdd("h", 17, MDthursdayMorning_day)><!--- tue, 500p --->
 
 <TITLE>WOF bottom</TITLE>
 <STYLE>
@@ -77,7 +76,7 @@ Notes:              5/30/19 4:14A Thursday
                             border-right:1px solid #cccccc;
                             border-bottom:1px solid #cccccc}
     #error-banner {
-    text-align: center;   /* centers text horizontally */
+        text-align: center;   /* centers text horizontally */
         position: fixed;       /* stays at top even when scrolling */
         top: 10;
         left: 50%;             /* start from middle */
@@ -123,88 +122,42 @@ Notes:              5/30/19 4:14A Thursday
     }
     $(document).ready(function() {
         // listen for ...
-        $(".class_inputs").on("focus", fn_focusActions);
-        $(".class_inputs").on("blur" , fn_blurActions);
-
-        <CFIF Now() GT Now()>
-        <!--- <CFIF Now() GT MDthursdayMorning_hour> --->
-            $('input[type="text"]').prop("disabled", true);
-            $(".class_cellWithQOO, \
-                .class_inputs, \
-                [data-tr='tr_'], \
-                [data-field='field_qoo'], \
-                [data-field='td_opaRetail'], \
-                [data-field='td_min'], \
-                [data-field='field_level2'], \
-                [data-field='field_M']")
-                .off("click", fn_clickActions)
-                .on("click", function(e) {
-                
-                    console.log("=== CLICK HANDLER FIRED ===");
-                    console.log("MDthursdayMorning_hour - Clicked element:", this);
-                    console.log("Element tag name:", this.tagName);
-                    console.log("Element classes:", this.className);
-                    console.log("Element data-field:", $(this).data('field'));
-                    console.log("Is element disabled:", $(this).prop('disabled'));
-
-                    console.log("MDthursdayMorning_hour", this);
-                    e.preventDefault();
-                    // remove any existing error banner
-                    $("#error-banner").remove();
-                    // create and insert a new banner at the top of the body
-                    $("body").prepend(
-                        "<div id='error-banner'>Too late to edit.<BR>Bin tags were already printed.</div>"
-                        // "<div id='error-banner'>Too late to edit.<BR>Order already placed.</div>"
-                    );
-                    // optional: auto-remove after 3 seconds
-                    setTimeout(() => $("#error-banner").fadeOut(300, function() {
-                        $(this).remove();
-                    }), 3000);
-                });
-        <CFELSEIF Now() GT Now()>
-        <!--- <CFELSEIF Now() GT thisOrdersDeadline1055> --->
-            $('input[type="text"]').prop("disabled", true);
-            $("[data-field='field_qoo'], \
-                [data-field='field_M']")
-                .off("click", fn_clickActions)
-                .on("click", function(e) {
-                    e.preventDefault();
-                    // remove any existing error banner
-                    $("#error-banner").remove();
-                    // create and insert a new banner at the top of the body
-                    $("body").prepend(
-                        // "<div id='error-banner'>Too late to edit.<BR>Bin tags were already printed.</div>"
-                        "<div id='error-banner'>Too late to edit.<BR>Order already placed.</div>"
-                    );
-                    // optional: auto-remove after 3 seconds
-                    setTimeout(() => $("#error-banner").fadeOut(300, function() {
-                        $(this).remove();
-                    }), 3000);
-            });
-        <CFELSE>
-        </CFIF>
-
-
+        $(".class_inputs")
+            .on("focus", fn_focusActions)
+            .on("blur" , fn_blurActions)
+            .on("click", fn_clickActions);
+        $("[data-field='field_level2']")
+            .on("click", fn_clickActions);
     });
 
     function fn_clickActions(){
         const $row = $(this).closest("tr.class_row[data-pk]");
         const thisSKU  = $row.data("sku");
         const thisField= $(this).data("field");
+        console.log("fn_clickActions__thisSKU::", thisSKU, "thisField::", thisField);
 
-        console.log("fn_clickActions::", thisSKU, "thisField::", thisField);
+        // update top frame from 3 inputs and level2 ---------------------------
+        window.parent.frames["frame_top"].location.href = `blank.htm`; //loading...
+        // Then navigate after fraction of second
+        setTimeout(() => {
+            window.parent.frames["frame_top"].location.href = `admin_item_WOF_top.cfm?lookup=${thisSKU}`;
+        }, 80); // 1000ms = 1 second
 
-        window.parent.frames["frame_top"].location.href = `admin_item_WOF_top.cfm?lookup=${thisSKU}`;
+        // only if level2 is clicked, copy to opaRetail-------------------------
+        if (thisField === "field_level2") {
+            const thisLevel2 = $row.find("[data-field='field_level2']").text().trim();
+            console.log("fn_clickActions__thisLevel2::", thisLevel2);
+
+            $row.find("[data-field='field_opaRetail']")
+                .val(thisLevel2)
+                .css({"border":"1px solid green", "background-color":"lightgreen"});
+
+            $row.find("[data-field='field_min']")
+                .css({"outline": "none", "background-color":"yellow"})
+                .select()
+                .focus();
+        }
         
-        // Grab the text from the span with data-field="opaRetailValue"
-        const thisLevel2 = $row.find("[data-field='field_level2']").text().trim();
-        // Set that value into the opaRetail input
-        $row.find("[data-field='field_opaRetail']").val(thisLevel2);
-
-        $row.find("[data-field='field_opaRetail']").css({"border":"1px solid green", "background-color":"lightgreen"});
-        $row.find("[data-field='feld_min']").css({"outline": "none", "background-color":"yellow"});
-        $row.find("[data-field='field_min']").select();
-        $row.find("[data-field='field_min']").focus();
     }
     function fn_focusActions(){
         const $row = $(this).closest("tr.class_row[data-pk]");
@@ -214,7 +167,17 @@ Notes:              5/30/19 4:14A Thursday
 
         console.log("fn_focusActions__sku::", thisSKU, "thisField::", thisField);
 
-        window.parent.frames["frame_top"].location.href = `admin_item_WOF_top.cfm?lookup=${thisSKU}`;
+
+
+        if (thisField === "field_opaRetail" || thisField === "field_qoo") {
+            window.parent.frames["frame_top"].location.href = `blank.htm`;
+            // Then navigate after 1 second
+            setTimeout(() => {
+                window.parent.frames["frame_top"].location.href = `admin_item_WOF_top.cfm?lookup=${thisSKU}`;
+            }, 100); // 1000ms = 1 second
+        }
+
+
         $(this).select();                         // 2.) select all when clicked
         $(this).css({"outline": "none", "background-color":"yellow"});// 3.) change bg color
 
@@ -235,11 +198,11 @@ Notes:              5/30/19 4:14A Thursday
                     json_pk: thisPK,
                     json_QOO: thisQOO
                 }
-            console.log("Blur on field_qoo payload::", payload);
+            console.log("fn_blurActions__payload::", payload);
             $(this).css({"border":"1px solid green", "background-color":"lightgreen"});
             function_ajaxUpdate(payload)
         } else if (thisField === "field_opaRetail") {
-            console.log("Blur on field_opaRetail field:", thisPK, thisSKU);
+            console.log("fn_blurActions__thisPK::, thisSKU::):", thisPK, thisSKU);
         } else if (thisField === "field_min") {
             const thisOpaRetail = $row.find("[data-field='field_opaRetail']").val();
             const thisMin       = $row.find("[data-field='field_min']").val();
@@ -248,7 +211,7 @@ Notes:              5/30/19 4:14A Thursday
                     json_opaRetail: thisOpaRetail,
                     json_min: thisMin
                 }
-            console.log("Blur on field_min, payload::", payload);
+            console.log("fn_blurActions__field_min, payload::", payload);
             $row.find("[data-field='field_opaRetail']").css({"border":"1px solid green", "background-color":"lightgreen"});
             $row.find("[data-field='field_min']").css({"border":"1px solid green", "background-color":"lightgreen"});
             function_ajaxUpdate(payload)
@@ -503,8 +466,8 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
         SET b_moved = 1
         WHERE pk_orderLineID = #URL.moveOut#
     </CFQUERY><!---
-    <CFLOCATION URL="admin_item_WOF_bottom.cfm##movedOut" ADDTOKEN="No"> --->
-    zwei
+    <CFLOCATION URL="admin_item_WOF_bottom.cfm##movedOut" ADDTOKEN="No"> ---><!--- 
+    zwei --->
 </CFIF>
 <!--- when "U" is clicked to moveBackUp --->
 <CFIF IsDefined("moveBackUp")>
@@ -550,7 +513,8 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
         lr.last_eachCost,
         lr.last_tuesdayOrder,
 
-        m.vc_ahole
+        m.vc_ahole,
+        m.ch_articleStatus
 
     FROM dbo.tb_opaWOF AS m
     OUTER APPLY (
@@ -568,9 +532,9 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
         ORDER BY x.dt_tuesdayOrder DESC
     ) AS lr
     WHERE m.dt_tuesdayOrder = '#tuesdayOrder#'
-        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
         <!--- where view a SKU that was already inserted --->
         <CFIF IsDefined("URL.moveItToTheTop") OR alreadyInserted IS "yes">
+        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
             AND vc_sku = '#moveItToTheTop#'
         </CFIF>
         -- ace items only
@@ -579,23 +543,56 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
         AND m.vc_sku <> 0
         -- only ones needing boss's input
         <CFIF SESSION.showWhatLines EQ "qtyNull">
+        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
                 AND in_qty IS NULL
         </CFIF>
         <CFIF SESSION.showWhatLines EQ "opaRetailNull">            
+        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
             AND (
                     (
                         vc_opaRetail IS NULL 
                         OR 
                         LTrim(RTrim(vc_opaRetail)) = '' 
                     )
-                    OR 
-                    (
-                        LTrim(RTrim(vc_opaRetail)) = '0'
-                        AND 
-                        in_qty > 0
-                    )
+                    -- OR 
+                    -- (
+                    --     LTrim(RTrim(vc_opaRetail)) = '0'
+                    --     AND 
+                    --     in_qty > 0
+                    -- )
                 )
+        </CFIF>
+        -- no history
+        <CFIF SESSION.showWhatLines EQ "noHistory">            
+        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
+            -- AND
+            --     NULLIF(LTRIM(RTRIM(vc_opaRetail)), '') IS NULL
+            AND
+                last_tuesdayOrder IS  NULL
         </CFIF>         
+        -- need case qty entered
+        <CFIF SESSION.showWhatLines EQ "needCaseQty">            
+        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
+            AND
+                NULLIF(LTRIM(RTRIM(vc_opaRetail)), '') IS NULL
+            AND
+                last_opaRetail LIKE '%/%'
+        </CFIF>         
+        -- after entering case qty
+        <CFIF SESSION.showWhatLines EQ "afterEnteringCaseQty">            
+        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
+            AND 
+                vc_opaRetail NOT LIKE '%.%'
+            AND
+                vc_opaRetail NOT IN ('raincheck', ' ', '0')
+        </CFIF>
+        -- b_moved
+        <CFIF SESSION.showWhatLines EQ "b_moved">        
+            AND
+                b_moved = 1
+        <CFELSE>
+            AND (m.b_moved <> 1 OR m.b_moved IS NULL)   
+        </CFIF>
     ORDER BY #SESSION.desiredSorder#
 </CFQUERY>
   
@@ -651,13 +648,15 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                   </TABLE>
 
               </TD>
-        <CFOUTPUT>
-        <TD nowrap align=center>
+        <CFOUTPUT><!--- 
+        <TD style="padding: 0px 15px;">
             <!--- new: --->&nbsp;<BR><!--- 
             <A HREF=?expiredBinTags>expired bin tags</A> --->
-            <BR><BR>
-            <A HREF="##">other vendors</A></TD>
-        <TD WIDTH="1%" NOWRAP><!--- 
+            <BR><BR><!--- 
+            <A HREF="##">other vendors</A> --->
+
+            </TD> --->
+        <TD WIDTH="1%" NOWRAP style="padding: 0px 15px;"><!--- 
             go down to: <A HREF="##movedOut">Moved Out</A>, <A HREF="##_print">Print</A><br />
             <A HREF="admin_item_WOF_frameset.cfm" target="_top">show admin</A>&nbsp;&nbsp;&nbsp;<a href="http://www.buyhardwaresupplies.com/admin_item_WOF_bottom.cfm" target="_top">show list only</a> --->
             only show lines that need:&nbsp;
@@ -671,6 +670,22 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                 STYLE="color:red"
             </CFIF>    ><CFOUTPUT>#SESSION.showWhatLines#</CFOUTPUT></SPAN><BR>
             </SPAN>         
+        </TD>
+        <TD style="padding: 0px 15px;">
+            
+            <TABLE CELLPADDING="0" CELLSPACING="0">
+                <TR>
+                    <TD style="white-space:nowrap; background-color:##DDE4FF;padding: 5px 4px;">
+                        ACE OUT-OF-STOCK LAST WEEK
+                    </TD>
+                </TR>
+                <TR>
+                    <TD style="white-space:nowrap; background-color:mistyrose;padding: 5px 4px;">
+                        CANCELED ITEM <span style="color:red">replacement sku</span></TD>
+                    </TD>
+                </TR>
+            </TABLE>
+
         </TD>
         </CFOUTPUT>
     </TR>
@@ -730,17 +745,23 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 
         <CFOUTPUT>
     <!--- start subsequent rows================================================================ --->
-            <TR ONCLICK   ="this.style.backgroundColor = 'ffffc0'" 
-                ONDBLCLICK="this.style.backgroundColor = 'FFFFFF'" 
+            <cfset out      = listFind("ö,†", ch_articleStatus)>
+            <cfset canceled = listFind("ç", ch_articleStatus)>
+            <cfif out>
+                <cfset origColor = "##DDE4FF"><!--- DEF2FF --->
+            <cfelseif canceled>
+                <cfset origColor = "mistyrose"><!--- lightpink --->
+            <cfelse>
+                <cfset origColor = "white">
+            </cfif>
+
+            <TR ONCLICK   ="this.style.backgroundColor = '##ffffc0'" 
+                ondblclick="this.style.backgroundColor=this.dataset.origcolor"
                 class="class_row"
                 data-pk="#pk_orderLineID#" 
                 data-sku="#vc_sku#"
-                data-tr="tr_"
-            <CFIF vc_ahole EQ "was in 12/20">
-                STYLE = "background-color:rgb(247, 202, 235);"
-            <CFELSEIF IsDefined("FORM.hidden_sku_add") AND CurrentRow EQ 1>
-                STYLE = "background-color:##ffffc0;"
-            </CFIF>
+                data-origcolor="#origColor#"
+                style="background-color:#origColor#;"
             >
             <!--- SKU ----------------------------------------------------- --->
             <TD ID="id_sku#CurrentRow#"><A HREF="admin_item_WOF_top.cfm?lookup=#vc_sku#" 
@@ -771,7 +792,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                     value="#in_qty#"
                     <!--- for listening for focus/blur --->
                     class="class_inputs" 
-                    <CFIF Now() GT MDthursdayMorning_hour>disabled</CFIF>
+                    <CFIF Now() GT thisOrdersDeadline1055>disabled</CFIF>
                     data-field="field_qoo"
                     >
             </TD>
@@ -799,7 +820,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                     value="#vc_opaRetail#"              <!--- opaRetail --->   
                     class="class_inputs" 
                     data-field="field_opaRetail"
-                    <!--- disabled --->>         
+                    <CFIF Now() GT MDthursdayMorning_hour>disabled</CFIF>
             </TD>
             <!--- min (input 3of3)-----------------------------------------
 ████████  █████  ██████  ██      ███████             ███    ███ ██ ███    ██ 
@@ -816,13 +837,8 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                     value="#vc_min#"                    <!--- MIN --->   
                     class="class_inputs" 
                     data-field="field_min"
-                    <!--- disabled --->>
+                    <CFIF Now() GT MDthursdayMorning_hour>disabled</CFIF>
             </TD>
-
-            <!--- level2 (formerly ace retail, level1)--------------------- --->
-            <TD CLASS="TDmoney" TITLE="Click to accept 'level2' as opa retail."
-                bgcolor="##FDF2D3"
-                data-field="field_level2">#DecimalFormat(sm_aceRetail)#</TD>
 
             <!--- make level2 (formerly ace retail, level1 ) the opaRetail 
 ████████  █████  ██████  ██      ███████             ██      ███████ ██    ██ ███████ ██      ██████       ██████  ██████  ██████  ██    ██ 
@@ -831,6 +847,15 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
    ██    ██   ██ ██   ██ ██      ██                  ██      ██       ██  ██  ██      ██      ██          ██      ██    ██ ██         ██    
    ██    ██   ██ ██████  ███████ ███████             ███████ ███████   ████   ███████ ███████ ███████      ██████  ██████  ██         ██    
  --->
+            <!--- level2 (formerly ace retail, level1)--------------------- --->
+            <TD 
+                bgcolor="##FDF2D3"
+                <CFIF Now() LT MDthursdayMorning_hour>
+                    CLASS="TDmoney" 
+                    data-field="field_level2"
+                </CFIF>
+                >#DecimalFormat(sm_aceRetail)#</TD>
+
             <!--- eachCost ----------------------------- --->
             <TD CLASS="TDmoney">#cleanFormat(sm_eachCost)#</TD>
 
@@ -852,9 +877,15 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
             <!--- delete/move --------------------------------------------- --->
             <TD ALIGN="center">
                 <!--- keeped deletes for now, to go back and fix bad SKUs, like 1501949 --->
-                <A HREF="?moveOut=#pk_orderLineID###currentOrder#CurrentRow#" STYLE="font-weight:bold;color:orange" 
-                TITLE="Move out of this week's order, but don't delete from database" ID="id_M" CLASS="class_M"
-                data-field="field_M">M</A></TD>
+                <A  <CFIF Now() GT thisOrdersDeadline1055>
+                        HREF="javascript:void(0)" 
+                    <cfelse>
+                        HREF="?moveOut=#pk_orderLineID###currentOrder#CurrentRow#" 
+                        ID="id_M" CLASS="class_M"
+                        data-field="field_M"
+                    </CFIF>
+                    STYLE="font-weight:bold;color:orange" 
+                    >M</A></TD>
             <!--- ahole --------------------------------------------------- --->
             <TD NOWRAP>#vc_ahole#</TD>
             <!--- line # -------------------------------------------------- --->
@@ -937,35 +968,22 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
         </CFIF>
     </CFIF> 
 </TABLE>
-
-<A HREF="#top">back to top</A><BR><BR>
+<DIV style="padding:2"></DIV>
+&nbsp;&nbsp;
+<A HREF="#top">back to top</A>
+  &nbsp;&nbsp; <A HREF="?showWhatLines=noHistory">noHistory</A>
+  &nbsp;&nbsp; <A HREF="?showWhatLines=needCaseQty">needCaseQty</A>
+  &nbsp;&nbsp; <A HREF="?showWhatLines=afterEnteringCaseQty">afterEnteringCaseQty</A>
+  &nbsp;&nbsp; <A HREF="?showWhatLines=b_moved">b_moved</A>
+<BR><BR>
 </BODY>
-<!--- 
-<CFIF Now() GT MDthursdayMorning_hour>
-    <SCRIPT>
-        $('input[type="text"]').prop("disabled", true);
-        $('.class_cellWithQOO,.class_opaRetailAndMin,.class_M').click(function(){ 
-            alert(":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\n:::::::::   "
-                   + "YO! You can't edit a past order! :::::::::\n:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
-            return false; //for link only
-        });
-    </SCRIPT>
-<CFELSEIF Now() GT thisOrdersDeadline1055>
-    <SCRIPT>
-        $('.textBox_smallQOO').prop("disabled", true);
-        $('.class_cellWithQOO,.class_M').click(function(){ 
-            alert(":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::\n:::::::::   "
-                   + "YO! You can't edit a past order! :::::::::\n:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
-            return false; //for link only
-        });
-    </SCRIPT>
-</CFIF>  --->   
+
 <CFOUTPUT><PRE>
     now                      : #Now()#
     tuesdayOrder             : #tuesdayOrder#
-    1 thisOrdersDeadline     : #thisOrdersDeadline#|11a on tue
-    1 MDthursdayMorning_day  : #MDthursdayMorning_day#|2 days after tue: thu
-    2 MDthursdayMorning_hour : #MDthursdayMorning_hour#|8a thu morning: print MD
+    1 thisOrdersDeadline     : #thisOrdersDeadline#|11a on "tue"
+    1 MDthursdayMorning_day  : #MDthursdayMorning_day#|2 days after "tue": "thu"
+    2 MDthursdayMorning_hour : #MDthursdayMorning_hour#|3p "wed" afternoon: print MD
     2 thisOrdersDeadline1055 : #thisOrdersDeadline1055#|1055a
 </CFOUTPUT>
 <SCRIPT>
