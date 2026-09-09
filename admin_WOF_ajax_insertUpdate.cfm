@@ -14,7 +14,7 @@ Notes:          still need to do validation
     <!--- boss oparetail, min----- --->
     <CFQUERY NAME="u_WOF" DATASOURCE="#application.bhsOrderInfo1#">
         UPDATE tb_opaWOF
-        SET vc_opaRetail     = '#FORM.json_opaRetail#',
+        SET vc_opaRetail     = <cfqueryparam value="#FORM.json_opaRetail#" cfsqltype="cf_sql_varchar">,
             vc_min           = '#FORM.json_min#'
         WHERE pk_orderLineID = #FORM.json_pk#
     </CFQUERY><!--- 
