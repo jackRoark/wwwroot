@@ -7,28 +7,29 @@ Date:               Tony 10/17/16 9:57A Monday
  
 
 Notes:              get and use nextTuesday
-
+                    test this over at \\25.18.124.16\wwwroot\opa\test_nextTuesday.cfm
+                    clever according to ai: https://www.meta.ai/prompt/906809495841504
 =========================================================================== --->
 <CFSET dateTimeNow = Now()><!--- 
-<CFSET dateTimeNow = "2016-10-11 12:50:00.000"> --->
+<CFSET dateTimeNow = "2016-10-11 12:50:00.000"> go test at test_nextTuesday.cfm --->
 <CFSET dateNow = DateFormat(Now(),"mm/dd/yy")>
 <CFSET todayNumber = DayOfWeek(dateTimeNow)>
 <CFSET timeNow = TimeFormat(dateTimeNow)>
 
 <!--- tue is 3, so --->
-<CFIF todayNumber LT 3>
+<CFIF todayNumber LT 2><!--- mon is 2 --->
     <!--- 
     if 1, add 2 (3-1)
     if 2, add 1 (3-2)
     --->
-    <CFSET adder = 3 - todayNumber> 
-<CFELSEIF todayNumber EQ 3>
+    <CFSET adder = 2 - todayNumber> 
+<CFELSEIF todayNumber EQ 2>
     <!--- latest time you can add to wof --->
     <CFIF timeNow LT "11:00 AM">
         <!--- add 0 --->
         <CFSET adder = 0>
     <CFELSE>
-        <!--- add 1 --->
+        <!--- add 1 week --->
         <CFSET adder = 7>
     </CFIF>
 <CFELSE>
@@ -41,7 +42,7 @@ Notes:              get and use nextTuesday
         if 7, add 3 (10-7=3)
         so: 
         --->
-        <CFSET adder = 10 - todayNumber>        
+        <CFSET adder = 9 - todayNumber>        
 </CFIF>    
 <!--- 
 <BR>
