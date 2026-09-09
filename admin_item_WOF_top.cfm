@@ -43,7 +43,7 @@ Notes:
 <TITLE>WOF top</TITLE>
 <LINK REL="StyleSheet" HREF="styleSheet.css" type="text/css">
 <STYLE>
-    BODY,TD{font-family:tahoma,arial;font-size:11px;padding-left:5}
+    BODY,TD{font-family:tahoma,arial;font-size:11px;padding-left:5;padding-right:5}
     TD{white-space: nowrap}
     .t5_details_header{color:navy}
     INPUT{font-family:tahoma,arial;font-size:11px;}
@@ -209,24 +209,51 @@ Notes:
 ██  ██ ██ ██    ██    ██        ██      ██    ██ ██    ██ ██  ██ ██ ██   ██ 
 ██   ████  ██████     ██        ██       ██████   ██████  ██   ████ ██████   --->
 <CFIF q_detail4.RecordCount EQ 0>   
-    <DIV style="font-weight:bold;font-size:15px;padding:20px">
-        <cfif thisSKU NEQ '8888888'>
-            <CFOUTPUT>"#thisSKU#"</CFOUTPUT>
-        </cfif>
-            NOT FOUND in current database.
-        <cfif thisSKU NEQ '8888888'>
-            <BR>
-            <BR>
-            <cfoutput>
-                <a href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=#thisSKU#"
-                    style="font-weight:bold;font-size:16px;color:purple"
-                    target="_blank">see #thisSKU# on acenet</a>
-            </cfoutput>
-            <BR>
-            <BR>
-            (<A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go back</A>)  
-        </cfif>
-     </DIV><!--- this wasn't being used
+    <DIV><!---  style="font-weight:bold;font-size:15px;padding:20px" --->
+
+        <TABLE BORDER="0" WIDTH="500">
+            <TR>
+                <TD style=padding-right:25px>
+                    <CFOUTPUT>
+                        <!--- see original code below --->
+                        <cfset sku = Trim(thisSKU)>
+                        <cfset basePath = "https://cdn-itemimages.aceservices.com/#Left(sku,2)#/#Mid(sku,3,2)#/">
+                        <cfset primary  = "#basePath##sku#_A.eps_High.jpg">
+                        <cfset fallback = "#basePath##sku#_LA.eps_High.jpg">
+                        <img src="#primary#" 
+                            width="100" 
+                            alt="Item Image"
+                            onerror="this.onerror=null; this.src='#fallback#';">
+                        <BR><BR><!--- 
+                        <B>Open this SKU in <A 
+                            href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=#thisSKU#" 
+                            target="_blank">acenet</A> --->
+                    </CFOUTPUT>
+                </TD>
+                <TD style="font-weight:bold;font-size:23px;color:black">
+                    <cfif thisSKU NEQ '8888888'>
+                        <CFOUTPUT>#thisSKU#</CFOUTPUT>
+                    </cfif>
+                        <BR><BR><SPAN style="font-weight:bold;font-size:14px;">CANCELED / RESTRICTED / Not Available via Ace RSC</SPAN>
+                    <cfif thisSKU NEQ '8888888'>
+                        <BR>
+                        <BR>
+                        <cfoutput>
+                            <a href="https://acenet.aceservices.com/item-detail-direct-sku?SKU=#thisSKU#"
+                                style="font-weight:bold;font-size:16px;color:purple"
+                                target="_blank">see #thisSKU# on acenet</a>
+                        </cfoutput>
+                        <BR>
+                        <BR>
+                        <A HREF="admin_item_WOF_top.cfm" style="font-weight:bold;">go back</A>
+                    </cfif>
+                </TD>
+            </TR>
+        </TABLE>
+
+
+
+            </DIV><!--- this wasn't being used
 
     <CFQUERY name="q_detail6" datasource="#application.bhs_inventory1#">
         SELECT 
@@ -364,8 +391,8 @@ second choice
                         <TR><TD style="border: 1px solid black">level1</TD>                       <TD style="border: 1px solid black">#cleanFormat(sm_level1)#</TD>                       <TD style="border: 1px solid black">lastPurchaseDate</TD>       <TD style="border: 1px solid black">#ch_lastPurchaseDate#</TD></TR>          
                         <TR><TD style="border: 1px solid black;background-color:##FDF2D3">level2</TD><TD style="border: 1px solid black;background-color:##FDF2D3">#cleanFormat(sm_level2)#</TD><TD style="border: 1px solid black">expectedArrivalDate</TD>    <TD style="border: 1px solid black">#ch_expectedArrivalDate#</TD></TR>          
                         <TR><TD style="border: 1px solid black">ahCom</TD>                        <TD style="border: 1px solid black">#cleanFormat(sm_ahCom)#</TD>                        <TD style="border: 1px solid black">l x w x h</TD>              <TD style="border: 1px solid black" class="rightPad">#dc_length# x #dc_width# x #dc_height#</TD></TR>          
-                        <cfscript>thisArticleStatus = (listFind("9,C", ch_articleStatus)) ? "CANCELED" : ch_articleStatus;</cfscript>
-                        <cfscript>thisBGcolor       = (listFind("9,C", ch_articleStatus)) ? "yellow  " : "white";         </cfscript>
+                        <cfscript>thisArticleStatus=listFind("T",ch_articleStatus)?"TEMP UNAVAILABLE":listFind("9,C",ch_articleStatus)?"CANCELED":ch_articleStatus;</cfscript>
+                        <cfscript>thisBGcolor       = (listFind("9,C,T", ch_articleStatus)) ? "yellow  " : "white";         </cfscript>
                         <TR><TD style="border: 1px solid black">articleStatus</TD>                <TD style="border: 1px solid black" bgcolor="#thisBGcolor#">#thisArticleStatus#</TD>    <TD style="border: 1px solid black">cubic</TD>                  <TD style="border: 1px solid black">#dc_cubic#</TD></TR> 
                         <TR><TD style="border: 1px solid black">om</TD>                           <TD style="border: 1px solid black">#si_om#</TD>                                        <TD style="border: 1px solid black">weight</TD>                 <TD style="border: 1px solid black">#dc_weight#</TD></TR>            
                         <TR><TD style="border: 1px solid black">retailUnits</TD>                  <TD style="border: 1px solid black">#si_retailUnits#</TD>                               <TD style="border: 1px solid black">velocity</TD>               <TD style="border: 1px solid black">#ch_velocity#</TD></TR>                 
