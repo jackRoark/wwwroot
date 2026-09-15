@@ -60,8 +60,8 @@ Notes:              5/30/19 4:14A Thursday
 </CFIF> 
 
 <CFSET thisOrdersDeadline1055  = DateAdd("n", -5, thisOrdersDeadline)>   <!--- mon, 1055a --->
-<CFSET MDthursdayMorning_day   = DateAdd("d",  1, tuesdayOrder)>         <!--- tue --->
-<CFSET MDthursdayMorning_hour  = DateAdd("h", 17, MDthursdayMorning_day)><!--- tue, 500p --->
+<CFSET MDthursdayMorning_day   = DateAdd("d",  2, tuesdayOrder)>         <!--- tue --->
+<CFSET MDthursdayMorning_hour  = DateAdd("h",  4, MDthursdayMorning_day)><!--- tue, 500p --->
 
 <TITLE>WOF bottom</TITLE>
 <STYLE>
