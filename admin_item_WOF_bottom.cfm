@@ -745,6 +745,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 
         <CFOUTPUT>
     <!--- start subsequent rows================================================================ --->
+            <!--- for outsAndExceptions.py --->
             <cfset out      = listFind("ö,†", ch_articleStatus)>
             <cfset canceled = listFind("ç", ch_articleStatus)>
             <cfif out>
@@ -793,6 +794,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                     <!--- for listening for focus/blur --->
                     class="class_inputs" 
                     <CFIF Now() GT thisOrdersDeadline1055>disabled</CFIF>
+                    <CFIF canceled>disabled</CFIF>
                     data-field="field_qoo"
                     >
             </TD>
