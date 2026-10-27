@@ -90,10 +90,26 @@ Notes:              5/30/19 4:14A Thursday
         border-radius: 3px;
         z-index: 2000;         /* sits above everything */
     }
-
-
-}
-
+    .stickyHeader {
+        position: sticky;
+        top: -1;
+        background-color: white;
+        z-index: 100;
+        box-shadow: inset 0 -1px 0 gray;
+    }
+    .backToTop {
+        display: none;
+        position: absolute;
+        left: 100%;
+        top: 4px;
+        margin-left: 8px;
+        white-space: nowrap;
+        font-weight: bold;
+        color: blue;
+    }
+    body.isFloating .backToTop {
+        display: inline;
+    }
 </STYLE>
 <!--- 
 ███████  ██████ ██████  ██ ██████  ████████ 
@@ -128,6 +144,11 @@ Notes:              5/30/19 4:14A Thursday
             .on("click", fn_clickActions);
         $("[data-field='field_level2']")
             .on("click", fn_clickActions);
+    });
+    $(window).on("scroll", function() {
+        // header is floating once the table's top edge has scrolled above the frame
+        const tableTop = document.getElementById("id_table_main").getBoundingClientRect().top;
+        $("body").toggleClass("isFloating", tableTop < 0);
     });
 
     function fn_clickActions(){
@@ -553,6 +574,8 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                         vc_opaRetail IS NULL 
                         OR 
                         LTrim(RTrim(vc_opaRetail)) = '' 
+                        OR
+                        vc_opaRetail = 'ask ele'
                     )
                     -- OR 
                     -- (
@@ -592,6 +615,10 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                 b_moved = 1
         <CFELSE>
             AND (m.b_moved <> 1 OR m.b_moved IS NULL)   
+        </CFIF>
+        <CFIF SESSION.showWhatLines EQ "askEle">
+        AND (m.b_moved <> 1 OR m.b_moved IS NULL)
+                AND vc_opaRetail = 'ask ele'
         </CFIF>
     ORDER BY #SESSION.desiredSorder#
 </CFQUERY>
@@ -662,7 +689,8 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
             only show lines that need:&nbsp;
             <A HREF="?showWhatLines=qtyNull">QOO</A>&nbsp;&nbsp;
             <A HREF="?showWhatLines=opaRetailNull">opa retail</A><BR>
-            <A HREF="?showWhatLines=all">show all lines</A><BR>
+            <A HREF="?showWhatLines=all">show all lines</A>&nbsp;&nbsp;
+            <A HREF="?showWhatLines=askEle">ask ele</A><BR>
             <SPAN style="color:gray">
                 current sort: <CFOUTPUT>#SESSION.desiredSorder#</CFOUTPUT><BR>
                 show what lines: <SPAN 
@@ -709,30 +737,29 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 <TABLE CELLPADDING="0" CELLSPACING="0" ID="id_table_main" style="display:none;">
     <!--- start top row======================================================================== --->
     <TR>
-        <TD><A HREF="?sortSKU">sku</A></TD>
-        <TD>min</TD>
-        <TD TITLE="Quantity On Hand">QOH</TD>
-        <TD>om</TD>
-        <TD TITLE="Quantity On Order"><A HREF="?sortQOO">QOO</A></TD>
-        <TD><A HREF="?sortDesc">desc</A></TD>
-        <TD ALIGN="center">
+        <TD  CLASS="stickyHeader"><A HREF="?sortSKU">sku</A></TD>
+        <TD  CLASS="stickyHeader">min</TD>
+        <TD  CLASS="stickyHeader" TITLE="Quantity On Hand">QOH</TD>
+        <TD  CLASS="stickyHeader">om</TD>
+        <TD  CLASS="stickyHeader" TITLE="Quantity On Order"><A HREF="?sortQOO">QOO</A></TD>
+        <TD  CLASS="stickyHeader"><A HREF="?sortDesc">desc</A></TD>
+        <TD  CLASS="stickyHeader" ALIGN="center">
             date<BR>inserted<BR>
             <A HREF="?sortDateA">asc</A>
             <A HREF="admin_item_WOF_bottom.cfm?sortDateD">desc</A></TD>
-        <TD align="right">opaRetail</TD>
-        <TD>min</TD>
+        <TD  CLASS="stickyHeader" align="right">opaRetail</TD>
+        <TD  CLASS="stickyHeader">min</TD>
     <CFIF tuesdayOrder GT '05/30/19'>
-        <TD  align="right" bgcolor="#FDF2D3">level2</TD>
+        <TD  CLASS="stickyHeader"  align="right" bgcolor="#FDF2D3">level2</TD>
     <CFELSE>
-        <TD  align="right" TITLE='chaged to level1 on 5/30/19' bgcolor="white">ace retail</TD>
+        <TD  CLASS="stickyHeader"  align="right" TITLE='chaged to level1 on 5/30/19' bgcolor="white">ace retail</TD>
     </CFIF>    
-        <TD align="right"><A HREF="?sortEachCost">each cost</A></TD>
-        <TD NOWRAP>last opaRetail<span style=color:blue>/cost</span> (date)</TD>
-        <TD NOWRAP><!--- <SPAN STYLE="color:red">delete</SPAN>/<BR><SPAN 
+        <TD  CLASS="stickyHeader" align="right"><A HREF="?sortEachCost">each cost</A></TD>
+        <TD  CLASS="stickyHeader" NOWRAP>last opaRetail<span style=color:blue>/cost</span> (date)</TD>
+        <TD  CLASS="stickyHeader" NOWRAP><!--- <SPAN STYLE="color:red">delete</SPAN>/<BR><SPAN 
         STYLE="color:orange"><U>M</U></SPAN>ove out ---></TD>
-        <TD><A HREF="?sortAhole">ahole</A></TD>
-        <TD ALIGN="center">line<BR>#</TD><!--- 
-        <TD>canceled?</TD> --->
+        <TD  CLASS="stickyHeader"><A HREF="?sortAhole">ahole</A></TD>
+        <TD  CLASS="stickyHeader" ALIGN="center">line<BR>#<A HREF="#top" CLASS="backToTop">top</A></TD>
     </TR>
     <!--- end top row========================================================================== --->
     <CFLOOP QUERY="q_WOF">
