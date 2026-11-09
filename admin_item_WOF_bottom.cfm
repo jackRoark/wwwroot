@@ -514,7 +514,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 <CFQUERY NAME="q_WOF" DATASOURCE="#application.bhsOrderInfo1#">
     DECLARE @OrderDate DATETIME = '2025-11-11';
 
-    SELECT TOP (1000)
+    SELECT TOP (2000)
         m.vc_sku,
         m.vc_min,
         m.in_QOH,
