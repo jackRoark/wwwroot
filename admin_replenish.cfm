@@ -256,10 +256,10 @@ Notes:          see onenote zxing
                                         tb4.vc_shortDesc as tbgDesc
                                     FROM 
                                         tb_GTINmfg tbg
-                                    INNER JOIN                  --  why this join? -->for the desc
-                                        tb_detail4 tb4          --  why this join? -->for the desc
-                                    ON                          --  why this join? -->for the desc
-                                        tbg.vc_sku = tb4.vc_sku --  why this join? -->for the desc
+                                    LEFT JOIN                   -- https://claude.ai/chat/7cecb974-3b4f-4211-9329-d6a8a7e0f7d7
+                                        tb_detail4 tb4          
+                                    ON                          
+                                        tbg.vc_sku = tb4.vc_sku 
                                     WHERE
                                         Right(tbg.vc_GTIN,12) = '#upc12#'
                                 </CFQUERY>
@@ -291,7 +291,9 @@ Notes:          see onenote zxing
                                                 <CFIF q_tbg.RecordCount GT 0>
                                                     <CFSCRIPT>
                                                         this_sku    = q_tbg.tbgSKU;
-                                                        this_desc   = REPLACE(q_tbg.tbgDesc,'""', '"') & " (tbg)";
+                                                        this_desc = Len(Trim(q_tbg.tbgDesc))
+                                                                    ? REPLACE(q_tbg.tbgDesc,'""', '"') & " (tbg)"
+                                                                    : "no longer available (tbg)"; //https://claude.ai/chat/7cecb974-3b4f-4211-9329-d6a8a7e0f7d7
                                                     </CFSCRIPT>
                                                 <CFELSE>    
                                                     <CFSCRIPT>
