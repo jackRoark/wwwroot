@@ -696,7 +696,7 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
                 show what lines: <SPAN 
             <CFIF SESSION.showWhatLines NEQ "all">
                 STYLE="color:red"
-            </CFIF>    ><CFOUTPUT>#SESSION.showWhatLines#</CFOUTPUT></SPAN><BR>
+            </CFIF>    ><CFOUTPUT>#SESSION.showWhatLines#</CFOUTPUT> (#q_WOF.RecordCount#)</SPAN><BR>
             </SPAN>         
         </TD>
         <TD style="padding: 0px 15px;">
