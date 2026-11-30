@@ -62,13 +62,13 @@
 <TR>
     <TD class="TD_menu"></TD>
     <TD class="TD_menu">
-        <A HREF="/opa/priceSheets/pvcLength.cfm" CLASS="linksInDiv" TARGET="_top">price sheet - pvc - by-the-lenght</A>
+        <A HREF="/opa/priceSheets/pvcLength.cfm" CLASS="linksInDiv" TARGET="_top">price sheet - pvc - by-the-length</A>
     </TD>
 </TR>
 <TR>
     <TD class="TD_menu">&nbsp;</TD>
     <TD class="TD_menu">
-        <A HREF="/opa/priceSheets/copper.cfm" CLASS="linksInDiv" TARGET="_top">price sheet - pvc - by-the-foot</A>
+        <A HREF="/opa/priceSheets/pvcFoot.cfm" CLASS="linksInDiv" TARGET="_top">price sheet - pvc - by-the-foot</A>
     </TD>
 </TR>
     </TABLE>
