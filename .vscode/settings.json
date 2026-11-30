@@ -1,0 +1,18 @@
+{
+    "git.statusLimit": 10,
+    "git.autofetch": false,
+    "git.scanRepositories": [
+        "\\\\25.18.124.16\\wwwroot"
+    ],
+    "git.repositoryScanMaxDepth": 0
+
+,
+  "[cfml]": {
+    "editor.autoIndent": "full",
+    "editor.formatOnType": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": true
+  }
+
+}
