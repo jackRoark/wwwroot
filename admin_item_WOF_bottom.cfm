@@ -120,6 +120,7 @@ Notes:              5/30/19 4:14A Thursday
 <SCRIPT src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></SCRIPT>
 <SCRIPT><!--- 
     from http://stackoverflow.com/questions/1217929 --->
+    // see more here that I didn't implement: https://claude.ai/chat/61061b33-ef49-4361-920d-d5ad72c69d01
     function refreshAt(hours, minutes, seconds) {
         var now = new Date();
         var then = new Date();
@@ -330,10 +331,10 @@ refresh at appropriate times to trigger diabling for forms to prevent input on p
 <CFSET mon = 2>
 <CFSET wed = 4>
 <CFIF DatePart("w", Now()) EQ mon>
-    <BODY ONLOAD=refreshAt(10,55,0)>
+    <BODY ONLOAD=refreshAt(10,55,30)>
 </CFIF>    
 <CFIF DatePart("w", Now()) EQ wed>
-    <BODY ONLOAD=refreshAt(4,00,0)>
+    <BODY ONLOAD=refreshAt(4,00,30)>
 </CFIF>    
 
 <!--- when 'add' is attempted from admin_item_WOF_top.cfm
